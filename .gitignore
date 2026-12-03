@@ -25,3 +25,6 @@ project-files/assets/
 *.njsproj
 *.sln
 *.sw?
+
+# Local ComfyUI icon-generation checkpoints / connection configs
+comfy-icon-artifacts/
