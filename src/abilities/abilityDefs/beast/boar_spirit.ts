@@ -4,14 +4,14 @@ const def: AbilityCatalogDef = {
   id: "boar_spirit",
   name: "Дух вепря",
   aspectId: "beast",
-  status: "черновик",
+  status: "одобрено",
   icon: "boar_spirit.png",
   hook: "столбец 1-4: база 36 физ, -15% урона за каждую задетую цель",
   description:
     "Герой выбирает столбец, и дух вепря несётся по нему от ближнего ряда к дальнему, тараня каждого на пути. Чем больше тел на пути, тем слабее каждый следующий удар.",
   cooldown: 8,
   manaCost: 34,
-  damage: 0,
+  damage: 36,
   application: "зона",
   zoneLabel: "столбец (клик выбирает столбец)",
   effect: "урон",
@@ -35,6 +35,15 @@ const def: AbilityCatalogDef = {
       "B / C / D - клетки того же столбца дальше от героя",
       "урон по порядку задетых целей: 36 / 30.6 / 25.2 / 19.8 (100% / 85% / 70% / 55%), пустые клетки пропускаются",
     ],
+  },
+  combat: {
+    aspect: "beast",
+    glyph: "🐗",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    damageChannel: "physical",
+    attackRange: "ranged",
   },
 };
 

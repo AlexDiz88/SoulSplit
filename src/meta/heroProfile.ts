@@ -50,7 +50,7 @@ export const STARTER_LOADOUT_BY_ASPECT: Record<Aspect, AbilityId[]> = {
   alchemy: [],
   arcane: [],
   air: ["wind_gust", "wind_speed", "squall", "tornado"],
-  beast: [],
+  beast: ["beast_bite", "claw_sweep", "pounce", "beast_hide"],
   earth: [],
   illusion: [],
   witchcraft: [],

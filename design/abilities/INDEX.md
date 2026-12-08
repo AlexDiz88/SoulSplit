@@ -58,12 +58,12 @@
 | ether_breach | illusion | Эфирный разлом | Иллюзии | зона | клик пустой, 34 эфир на кресте вокруг | черновик | `src/abilities/abilityDefs/illusion/ether_breach.ts` |
 | mirage_ripple | illusion | Зыбь миражей | Иллюзии | все враги | 22 эфир всем + скорость атаки -25% на 4 с | черновик | `src/abilities/abilityDefs/illusion/mirage_ripple.ts` |
 | blind_spot_strike | illusion | Удар слепого пятна | Иллюзии | цель | 36 эфир по цели + 22 эфир одному соседу манхэттен 1 | черновик | `src/abilities/abilityDefs/illusion/blind_spot_strike.ts` |
-| beast_bite | beast | Укус зверя | Дух Зверя | цель | 42 физ + метка добычи: входящий урон цели +25%, 6 с | черновик | `src/abilities/abilityDefs/beast/beast_bite.ts` |
-| beast_hide | beast | Шкура зверя | Дух Зверя | на себя | 5 с: входящий урон -35%, возврат 10% урона до снижения, кд 16 с | черновик | `src/abilities/abilityDefs/beast/beast_hide.ts` |
-| claw_sweep | beast | Когтистый взмах | Дух Зверя | зона | клик: 40 в клике, 26 на двух соседях по горизонтали, кд 8 с | черновик | `src/abilities/abilityDefs/beast/claw_sweep.ts` |
-| pack_roar | beast | Рев стаи | Дух Зверя | все враги | 20 физ всем + урон атаки врагов -25% на 3 с | черновик | `src/abilities/abilityDefs/beast/pack_roar.ts` |
-| pounce | beast | Прыжок на добычу | Дух Зверя | цель | 40 физ + оглушение 1.5 с при любом дебаффе (вкл. DoT) | черновик | `src/abilities/abilityDefs/beast/pounce.ts` |
-| boar_spirit | beast | Дух вепря | Дух Зверя | зона | столбец 1-4: база 36 физ, -15% урона за каждую задетую цель | черновик | `src/abilities/abilityDefs/beast/boar_spirit.ts` |
+| beast_bite | beast | Укус зверя | Дух Зверя | цель | 42 физ + метка добычи: входящий урон цели +25%, 6 с | одобрено | `src/abilities/abilityDefs/beast/beast_bite.ts` |
+| beast_hide | beast | Шкура зверя | Дух Зверя | на себя | 5 с: входящий урон -35%, возврат 10% урона до снижения, кд 16 с | одобрено | `src/abilities/abilityDefs/beast/beast_hide.ts` |
+| claw_sweep | beast | Когтистый взмах | Дух Зверя | зона | клик: 40 в клике, 26 на двух соседях по горизонтали, кд 8 с | одобрено | `src/abilities/abilityDefs/beast/claw_sweep.ts` |
+| pack_roar | beast | Рев стаи | Дух Зверя | все враги | 20 физ всем + урон атаки врагов -25% на 3 с | одобрено | `src/abilities/abilityDefs/beast/pack_roar.ts` |
+| pounce | beast | Прыжок на добычу | Дух Зверя | цель | 40 физ + оглушение 1.5 с при любом дебаффе (вкл. DoT) | одобрено | `src/abilities/abilityDefs/beast/pounce.ts` |
+| boar_spirit | beast | Дух вепря | Дух Зверя | зона | столбец 1-4: база 36 физ, -15% урона за каждую задетую цель | одобрено | `src/abilities/abilityDefs/beast/boar_spirit.ts` |
 | arcane_missiles | arcane | Чародейские стрелы | Аркан | цель | канал 3 с: 3 снаряда аркана по 26 урона, раз в 1 с по цели | одобрено | `src/abilities/abilityDefs/arcane/arcane_missiles.ts` |
 | acid_flask | alchemy | Кислотная склянка | Алхимия | цель | 38 кислота + 8/с кислота 4 с | черновик | `src/abilities/abilityDefs/alchemy/acid_flask.ts` |
 | vitality_elixir | alchemy | Эликсир оживления | Алхимия | на себя | регенерация 10/с на 5 с | черновик | `src/abilities/abilityDefs/alchemy/vitality_elixir.ts` |

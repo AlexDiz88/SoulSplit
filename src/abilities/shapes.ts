@@ -90,6 +90,29 @@ export function poisonBushCells(origin: GridPos): GridPos[] {
   return out;
 }
 
+/** Когтистый взмах: клик (полный урон) + соседи слева/справа на том же ряду. */
+export function clawSweepCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  const out: { pos: GridPos; full: boolean }[] = [];
+  if (inBounds(origin)) out.push({ pos: { ...origin }, full: true });
+  for (const dc of [-1, 1]) {
+    const pos = { col: origin.col + dc, row: origin.row };
+    if (inBounds(pos)) out.push({ pos, full: false });
+  }
+  return out;
+}
+
+/**
+ * Дух вепря: весь столбец клика, от ближнего ряда (row 3) к дальнему (row 0).
+ */
+export function boarSpiritColumn(col: number): GridPos[] {
+  const out: GridPos[] = [];
+  if (col < 0 || col >= GRID_SIZE) return out;
+  for (let row = GRID_SIZE - 1; row >= 0; row--) {
+    out.push({ col, row });
+  }
+  return out;
+}
+
 /**
  * Морозное дыхание: буква Т от клика на 1-м (ближнем) ряду.
  * Ствол на 3 клетки вдаль + бока на дальней клетке ствола. 4-й ряд не задевает.

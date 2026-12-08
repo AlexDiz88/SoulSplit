@@ -4,14 +4,14 @@ const def: AbilityCatalogDef = {
   id: "claw_sweep",
   name: "Когтистый взмах",
   aspectId: "beast",
-  status: "черновик",
+  status: "одобрено",
   icon: "claw_sweep.png",
   hook: "клик: 40 в клике, 26 на двух соседях по горизонтали, кд 8 с",
   description:
     "Дух проносится полосой когтей через ряд врагов: центр удара получает полный удар, соседи по клетке - ослабленный.",
   cooldown: 8,
   manaCost: 30,
-  damage: 0,
+  damage: 40,
   application: "зона",
   zoneLabel: "1-3",
   effect: "урон",
@@ -32,6 +32,16 @@ const def: AbilityCatalogDef = {
       "`X` - точка клика, 40 урона, (dcol 0, drow 0)",
       "A - 26 урона, (dcol -1, drow 0) и (dcol +1, drow 0)",
     ],
+  },
+  combat: {
+    aspect: "beast",
+    glyph: "🐾",
+    targetMode: "zone",
+    range: "any",
+    reach: 3,
+    damageChannel: "physical",
+    attackRange: "melee",
+    effects: { zoneSecondaryRatio: 0.65 },
   },
 };
 

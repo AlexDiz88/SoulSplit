@@ -13,6 +13,8 @@ import demoralizingShoutIconUrl from "../../assets/art/skills/demoralizing_shout
 import windSpeedIconUrl from "../../assets/art/skills/wind_speed.png";
 import shadowStrikeIconUrl from "../../assets/art/skills/shadow_strike.png";
 import haloRingIconUrl from "../../assets/art/skills/halo_ring.png";
+import beastBiteIconUrl from "../../assets/art/skills/beast_bite.png";
+import beastHideIconUrl from "../../assets/art/skills/beast_hide.png";
 import { ABILITIES, describeAbility } from "../abilities/definitions";
 import { ABILITY_ICON_URLS } from "../art/abilityIcons";
 import type { AbilityId, StatusEffect } from "../types";
@@ -160,6 +162,20 @@ const META: Record<StatusEffect["kind"], CombatStatusMeta> = {
     name: "Ослепление",
     description: "Снижает точность автоатак.",
     fallbackIconUrl: haloRingIconUrl,
+  },
+  prey_mark: {
+    kind: "prey_mark",
+    polarity: "debuff",
+    name: "Метка добычи",
+    description: "Входящий урон по цели повышен.",
+    fallbackIconUrl: beastBiteIconUrl,
+  },
+  beast_hide: {
+    kind: "beast_hide",
+    polarity: "buff",
+    name: "Шкура зверя",
+    description: "Входящий урон снижен, часть ударов возвращается атакующему.",
+    fallbackIconUrl: beastHideIconUrl,
   },
 };
 

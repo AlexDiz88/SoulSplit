@@ -25,6 +25,12 @@ import rejuvenationIconUrl from "../../assets/art/skills/rejuvenation.png";
 import rootGraspIconUrl from "../../assets/art/skills/root_grasp.png";
 import poisonBushIconUrl from "../../assets/art/skills/poison_bush.png";
 import arcaneMissilesIconUrl from "../../assets/art/skills/arcane_missiles.png";
+import beastBiteIconUrl from "../../assets/art/skills/beast_bite.png";
+import clawSweepIconUrl from "../../assets/art/skills/claw_sweep.png";
+import pounceIconUrl from "../../assets/art/skills/pounce.png";
+import packRoarIconUrl from "../../assets/art/skills/pack_roar.png";
+import beastHideIconUrl from "../../assets/art/skills/beast_hide.png";
+import boarSpiritIconUrl from "../../assets/art/skills/boar_spirit.png";
 import type { AbilityId } from "../types";
 
 /** Круглый плейсхолдер пустого слота панели способностей. */
@@ -58,4 +64,10 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   root_grasp: rootGraspIconUrl,
   poison_bush: poisonBushIconUrl,
   arcane_missiles: arcaneMissilesIconUrl,
+  beast_bite: beastBiteIconUrl,
+  claw_sweep: clawSweepIconUrl,
+  pounce: pounceIconUrl,
+  pack_roar: packRoarIconUrl,
+  beast_hide: beastHideIconUrl,
+  boar_spirit: boarSpiritIconUrl,
 };

@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "beast_hide",
   name: "Шкура зверя",
   aspectId: "beast",
-  status: "черновик",
+  status: "одобрено",
   icon: "beast_hide.png",
   hook: "5 с: входящий урон -35%, возврат 10% урона до снижения, кд 16 с",
   description:
@@ -20,6 +20,18 @@ const def: AbilityCatalogDef = {
     "возвращает атакующему 10% урона, который нанесли герою (считается до снижения от шкуры)",
   ],
   zone: null,
+  combat: {
+    aspect: "beast",
+    glyph: "🛡",
+    targetMode: "ally",
+    range: "any",
+    reach: 0,
+    effects: {
+      damageTakenReduceDuration: 5,
+      damageTakenReduceMult: 0.65,
+      reflectFraction: 0.1,
+    },
+  },
 };
 
 export default def;
