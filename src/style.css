@@ -1326,6 +1326,28 @@ textarea,
   height: 96px;
 }
 
+.icon-long-press-copy {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  cursor: var(--cur-default);
+}
+
+.icon-long-press-copy.icon-copy-ok {
+  outline: 2px solid #7ecf8a;
+  outline-offset: 2px;
+  filter: brightness(1.12);
+  transition: filter 0.15s ease, outline-color 0.15s ease;
+}
+
+.icon-long-press-copy.icon-copy-failed {
+  outline: 2px solid #c47a7a;
+  outline-offset: 2px;
+  filter: brightness(0.85);
+  transition: filter 0.15s ease, outline-color 0.15s ease;
+}
+
 .grimoire-copy {
   display: grid;
   gap: 4px;
