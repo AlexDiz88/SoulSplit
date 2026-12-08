@@ -49,6 +49,8 @@ export interface HubScreenHandlers {
   onStash: () => void;
   /** Тест: +1000 золота. */
   onAddTestGold: () => void;
+  /** Тест: XP до следующего уровня. */
+  onAddTestXpToLevel?: () => void;
   /** Debug: сдвиг времени (+6ч). */
   onDebugAdvanceTime?: () => void;
   /** Открыть окно выбора навыка / вторичного аспекта после level-up. */
@@ -230,6 +232,14 @@ export function mountHubScreen(handlers: HubScreenHandlers): HubScreenApi {
   addGoldBtn.hidden = !IS_DEV;
   addGoldBtn.addEventListener("click", () => handlers.onAddTestGold());
 
+  const addXpBtn = makeRoundBtn(
+    "hub-round-btn hub-add-xp-btn",
+    "Добавить опыт до следующего уровня",
+  );
+  addXpBtn.textContent = "+ур";
+  addXpBtn.hidden = !IS_DEV;
+  addXpBtn.addEventListener("click", () => handlers.onAddTestXpToLevel?.());
+
   const fsBtn = makeRoundBtn("hub-round-btn hub-fs-btn", "Полный экран");
   fsBtn.append(el("span", "hub-fs-icon"));
   fsBtn.setAttribute("aria-pressed", "false");
@@ -260,7 +270,7 @@ export function mountHubScreen(handlers: HubScreenHandlers): HubScreenApi {
   menu.append(btnItemGen, menuSep, btnSave, btnSettings, btnSlots, btnExit);
   menuWrap.append(menuBtn, menu);
 
-  tools.append(clockLabel, timeBtn, addGoldBtn, fsBtn, menuWrap);
+  tools.append(clockLabel, timeBtn, addGoldBtn, addXpBtn, fsBtn, menuWrap);
   root.append(tools);
 
   /* ---- Сумка + журнал: правый нижний угол ---- */

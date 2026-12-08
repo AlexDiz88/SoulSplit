@@ -566,6 +566,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+.hub-add-xp-btn {
+  color: #9fd0ff;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
 .hub-fs-icon {
   position: relative;
   width: 18px;

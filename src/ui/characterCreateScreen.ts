@@ -161,16 +161,16 @@ export function mountCharacterCreateScreen(
   body.append(aspectField);
 
   const abilityField = el("div", "create-field create-field-abilities");
-  abilityField.append(el("label", undefined, "Стартовая способность"));
+  abilityField.append(el("label", undefined, "Первая способность"));
   const abilityEmpty = el(
     "p",
     "create-ability-empty",
-    "Для этого аспекта пока нет способностей.",
+    "Для этого аспекта пока нет одобренных способностей.",
   );
   abilityEmpty.hidden = true;
   const abilityGrid = el("div", "ability-grid");
   abilityGrid.setAttribute("role", "group");
-  abilityGrid.setAttribute("aria-label", "Стартовая способность");
+  abilityGrid.setAttribute("aria-label", "Первая способность");
   const abilityTip = el("div", "skill-tooltip create-ability-tip");
   abilityTip.hidden = true;
   abilityField.append(abilityEmpty, abilityGrid, abilityTip);
@@ -359,7 +359,7 @@ export function mountCharacterCreateScreen(
     const fieldRect = abilityField.getBoundingClientRect();
     const isPhone = window.matchMedia("(max-width: 560px)").matches;
     if (isPhone) {
-      // Фиксированное место: над лейблом "Стартовая способность".
+      // Фиксированное место: над лейблом "Первая способность".
       const labelEl = abilityField.querySelector("label");
       const labelRect = labelEl?.getBoundingClientRect() ?? fieldRect;
       abilityTip.style.left = "0px";
@@ -407,22 +407,20 @@ export function mountCharacterCreateScreen(
     hideAbilityTip();
     const ids = approvedAbilitiesForAspect(aspect);
     abilityGrid.replaceChildren();
+    starterAbility = null;
     if (ids.length === 0) {
-      starterAbility = null;
       abilityEmpty.hidden = false;
       abilityGrid.hidden = true;
       return;
     }
     abilityEmpty.hidden = true;
     abilityGrid.hidden = false;
-    starterAbility = ids[0]!;
     for (const id of ids) {
       const def = ABILITIES[id];
       const btn = el("button", "ability-opt");
       btn.type = "button";
       btn.dataset.ability = id;
       btn.setAttribute("aria-label", def.name);
-      if (id === starterAbility) btn.classList.add("is-active");
       const face = el("span", "ability-opt-face");
       const img = el("img");
       img.src = ABILITY_ICON_URLS[id] ?? EMPTY_SKILL_ICON_URL;
@@ -506,7 +504,7 @@ export function mountCharacterCreateScreen(
     }
     const aspectAbilities = approvedAbilitiesForAspect(aspect);
     if (aspectAbilities.length > 0 && !starterAbility) {
-      error.textContent = "Выберите стартовую способность.";
+      error.textContent = "Выберите первую способность.";
       return;
     }
     if (starterAbility && !aspectAbilities.includes(starterAbility)) {
