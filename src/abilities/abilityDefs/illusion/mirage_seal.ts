@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "mirage_seal",
   name: "Печать миража",
   aspectId: "illusion",
-  status: "черновик",
+  status: "одобрено",
   icon: "mirage_seal.png",
   hook: "цель: без урона, печать 6 с: усиливает Срыв облика / Ореол лжи по цели",
   description:
@@ -23,6 +23,14 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Повтор печати на той же цели обновляет длительность. На цели одна печать.",
   zone: null,
+  combat: {
+    aspect: "illusion",
+    glyph: "☍",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { mirageSealDuration: 6 },
+  },
 };
 
 export default def;

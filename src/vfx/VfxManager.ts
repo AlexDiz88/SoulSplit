@@ -62,6 +62,16 @@ import { playStoneStanceVfx } from "./premium/StoneStanceVfx";
 import { playStoneRampartVfx } from "./premium/StoneRampartVfx";
 import { playRockfallArmVfx, playRockfallDetonateVfx } from "./premium/RockfallVfx";
 import { playStonePillarVfx } from "./premium/StonePillarVfx";
+import { playPhantomShotVfx } from "./premium/PhantomShotVfx";
+import { playImageReflectVfx, playImageReflectProcVfx } from "./premium/ImageReflectVfx";
+import { playEtherBreachVfx } from "./premium/EtherBreachVfx";
+import { playMirageRippleVfx } from "./premium/MirageRippleVfx";
+import { playBlindsideVfx } from "./premium/BlindsideVfx";
+import { playMirageSealVfx } from "./premium/MirageSealVfx";
+import { playGuiseShatterVfx } from "./premium/GuiseShatterVfx";
+import { playLieHaloVfx } from "./premium/LieHaloVfx";
+import { playDeceitVeilVfx } from "./premium/DeceitVeilVfx";
+import { playPhantomChoirVfx } from "./premium/PhantomChoirVfx";
 
 export class VfxManager {
   readonly layer = new Container();
@@ -934,6 +944,122 @@ export class VfxManager {
         label.scale.set(1 + (1 - t) * 0.15);
       })
       .then(() => label.destroy());
+  }
+
+  async phantomShot(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playPhantomShotVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async imageReflectAura(x: number, y: number, radius?: number): Promise<void> {
+    await playImageReflectVfx(this.layer, this.tweens, x, y, radius);
+  }
+
+  async imageReflectProc(x: number, y: number): Promise<void> {
+    await playImageReflectProcVfx(this.layer, this.tweens, x, y);
+  }
+
+  async etherBreach(
+    anchor: { x: number; y: number },
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onBurst?: () => void,
+  ): Promise<void> {
+    await playEtherBreachVfx(this.layer, this.tweens, anchor, cells, cellSize, onBurst, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async mirageRipple(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playMirageRippleVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async blindside(
+    from: { x: number; y: number },
+    primary: { x: number; y: number },
+    secondary: { x: number; y: number } | null,
+    onPrimary?: () => void,
+    onSecondary?: () => void,
+  ): Promise<void> {
+    await playBlindsideVfx(
+      this.layer,
+      this.tweens,
+      from,
+      primary,
+      secondary,
+      onPrimary,
+      onSecondary,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async mirageSeal(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onSeal?: () => void,
+  ): Promise<void> {
+    await playMirageSealVfx(this.layer, this.tweens, from, to, onSeal, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async guiseShatter(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    empowered: boolean,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playGuiseShatterVfx(
+      this.layer,
+      this.tweens,
+      from,
+      to,
+      empowered,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async lieHalo(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playLieHaloVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      ringCells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async deceitVeil(x: number, y: number, radius?: number): Promise<void> {
+    await playDeceitVeilVfx(this.layer, this.tweens, x, y, radius);
+  }
+
+  async phantomChoir(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playPhantomChoirVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
   }
 
   highlightCells(

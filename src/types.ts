@@ -92,7 +92,17 @@ export type AbilityId =
   | "stone_stance"
   | "stone_rampart"
   | "rockfall"
-  | "stone_pillar";
+  | "stone_pillar"
+  | "phantom_shot"
+  | "image_reflect"
+  | "ether_breach"
+  | "mirage_ripple"
+  | "blindside"
+  | "mirage_seal"
+  | "guise_shatter"
+  | "lie_halo"
+  | "deceit_veil"
+  | "phantom_choir";
 
 /** enemy - нужна живая цель-враг; cell - одна клетка (можно пустая); zone - форма из клеток; all_enemies - мгновенно по всем; passive - не кастуется. */
 export type TargetMode =
@@ -143,7 +153,11 @@ export interface StatusEffect {
     | "wind_cloak"
     | "exposed"
     | "friable"
-    | "granite_shell";
+    | "granite_shell"
+    | "next_auto_miss"
+    | "mirage_seal"
+    | "image_reflect"
+    | "deceit_veil";
   remaining: number;
   potency: number;
   /** Способность-источник (для DoT / регена на экране статистики). */
@@ -301,6 +315,22 @@ export interface AbilityEffects {
   damageTakenReduceMult?: number;
   /** Доля возврата урона атакующему от величины до снижения (0.1 → 10%). */
   reflectFraction?: number;
+  /** Ослепление: длительность и доля снижения точности автоатак (0.3 → −30 п.п.). */
+  blindDuration?: number;
+  blindPotency?: number;
+  /** Печать миража: длительность метки. */
+  mirageSealDuration?: number;
+  /** Срыв облика: урон по цели с Печатью миража (абсолютный). */
+  mirageSealMarkedDamage?: number;
+  /** Ореол лжи: доп. урон по цели с Печатью миража. */
+  lieHaloSealBonus?: number;
+  /** Урон по второстепенной цели (Удар вслепую и т.п.). */
+  splashDamage?: number;
+  /** Отражение образа: окно до первого поглощённого удара. */
+  imageReflectDuration?: number;
+  /** Завеса обмана: длительность и штраф точности автоатак по носителю. */
+  deceitVeilDuration?: number;
+  deceitVeilPotency?: number;
   /** При старте боя способность сразу на полном кулдауне (не 70-100%). */
   startOnFullCooldown?: boolean;
 }

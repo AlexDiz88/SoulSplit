@@ -11,10 +11,12 @@ import {
   chargedFissureCells,
   clawSweepCells,
   dragonBreathCells,
+  etherBreachCells,
   faultLineCells,
   frostBreathCells,
   GRID_SIZE,
   inBounds,
+  lieHaloCells,
   orthoNeighbors,
   chargedRingCells,
   harryingCells,
@@ -36,6 +38,7 @@ import {
   abilityCooldown,
   abilityPacketDamage,
   autoAttackDamage,
+  autoAttackHitChancePct,
   castDuration,
   critMultiplier,
   manaCost,
@@ -1200,7 +1203,9 @@ export class Battle {
         def.id === "reaction_ring" ||
         def.id === "charged_ring" ||
         def.id === "rift_star" ||
-        def.id === "harrying"
+        def.id === "harrying" ||
+        def.id === "ether_breach" ||
+        def.id === "lie_halo"
       ) {
         this.hud.showToast("Нужна пустая клетка");
         return;
@@ -1321,8 +1326,12 @@ export class Battle {
                             ? faultLineCells(cell)
                             : saltWedgeCells(cell)
                         ).map((h) => h.pos)
-                      : def.id === "reaction_ring" || def.id === "charged_ring"
-                        ? (def.id === "charged_ring" ? chargedRingCells(cell) : reactionRingCells(cell))
+                      : def.id === "reaction_ring" || def.id === "charged_ring" || def.id === "lie_halo"
+                        ? (def.id === "charged_ring"
+                            ? chargedRingCells(cell)
+                            : def.id === "lie_halo"
+                              ? lieHaloCells(cell)
+                              : reactionRingCells(cell))
                         : def.id === "charged_fissure"
                           ? chargedFissureCells(cell)
                           : def.id === "rockfall"
@@ -1336,7 +1345,9 @@ export class Battle {
                                   ).map((h) => h.pos)
                                 : def.id === "harrying"
                                   ? harryingCells(cell)
-                                  : [cell];
+                                  : def.id === "ether_breach"
+                                    ? etherBreachCells(cell)
+                                    : [cell];
     const centers = hits.map((pos) => {
       const c = this.cellCenter(pos);
       return { x: c.x, y: c.y, size: CELL - 6 };
@@ -1377,7 +1388,9 @@ export class Battle {
       def.id === "rift_star" ||
       def.id === "harrying" ||
       def.id === "charged_fissure" ||
-      def.id === "rockfall"
+      def.id === "rockfall" ||
+      def.id === "ether_breach" ||
+      def.id === "lie_halo"
     ) {
       const aim = this.aimCell(cell, clicked);
       if (!aim || this.unitAtCell(aim)) {
@@ -2772,6 +2785,200 @@ export class Battle {
         }
         break;
       }
+      case "phantom_shot": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const to = this.cellCenter(aim);
+        await this.vfx.phantomShot(from, to, () => {
+          const hit = this.occupantAtImpact(aim, to);
+          if (!hit) return;
+          this.dealAbilityDamage(caster, hit, def.damage, def);
+          hit.addStatus({
+            id: "next_auto_miss",
+            kind: "next_auto_miss",
+            remaining: 12,
+            potency: 1,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(hit.center.x, hit.center.y - 20, "СЛЕД", ASPECT_COLOR.illusion);
+        });
+        break;
+      }
+      case "image_reflect": {
+        const dur = def.effects?.imageReflectDuration ?? 5;
+        caster.addStatus({
+          id: "image_reflect",
+          kind: "image_reflect",
+          remaining: dur,
+          potency: 1,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ОБРАЗ", ASPECT_COLOR.illusion);
+        await this.vfx.imageReflectAura(caster.center.x, caster.center.y, caster.cardSize * 0.58);
+        break;
+      }
+      case "ether_breach": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        const hits = etherBreachCells(aim);
+        const centers = hits.map((pos) => this.cellCenter(pos));
+        await this.vfx.etherBreach(this.cellCenter(aim), centers, CELL, () => {
+          for (const pos of hits) {
+            const u = this.unitAtCell(pos);
+            if (!u) continue;
+            this.dealAbilityDamage(caster, u, def.damage, def);
+          }
+        });
+        break;
+      }
+      case "mirage_ripple": {
+        const slowDur = def.effects?.slowDuration ?? 4;
+        const slowPot = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.25);
+        const enemies = this.livingEnemies();
+        const centers = enemies.map((u) => ({ ...u.center }));
+        await this.vfx.mirageRipple(from, centers, () => {
+          for (const u of this.livingEnemies()) {
+            this.dealAbilityDamage(caster, u, def.damage, def);
+            u.addStatus({
+              id: "slow",
+              kind: "slow",
+              remaining: slowDur,
+              potency: slowPot,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "ЗЫБЬ", ASPECT_COLOR.illusion);
+          }
+        });
+        break;
+      }
+      case "blindside": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const splash = def.effects?.splashDamage ?? 22;
+        const neighbor =
+          orthoNeighbors(aim)
+            .map((pos) => this.unitAtCell(pos))
+            .find((u) => u && u !== clicked) ?? null;
+        const secondaryPt = neighbor ? { ...neighbor.center } : null;
+        await this.vfx.blindside(
+          from,
+          to,
+          secondaryPt,
+          () => {
+            if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+            this.dealAbilityDamage(caster, clicked, def.damage, def);
+          },
+          () => {
+            if (!neighbor || !neighbor.alive) return;
+            this.dealAbilityDamage(caster, neighbor, splash, def);
+          },
+        );
+        break;
+      }
+      case "mirage_seal": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const sealDur = def.effects?.mirageSealDuration ?? 6;
+        await this.vfx.mirageSeal(from, to, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          clicked.addStatus({
+            id: "mirage_seal",
+            kind: "mirage_seal",
+            remaining: sealDur,
+            potency: 1,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "ПЕЧАТЬ", ASPECT_COLOR.illusion);
+        });
+        break;
+      }
+      case "guise_shatter": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const sealed = clicked.hasStatus("mirage_seal");
+        const markedDmg = def.effects?.mirageSealMarkedDamage ?? 50;
+        await this.vfx.guiseShatter(from, to, sealed, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          const stillSealed = clicked.hasStatus("mirage_seal");
+          const dmg = stillSealed ? markedDmg : def.damage;
+          this.dealAbilityDamage(caster, clicked, dmg, def);
+          if (stillSealed) {
+            clicked.clearStatus("mirage_seal");
+            this.vfx.floatingText(clicked.center.x, clicked.center.y - 28, "СРЫВ", ASPECT_COLOR.illusion);
+          }
+        });
+        break;
+      }
+      case "lie_halo": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        const hits = lieHaloCells(aim);
+        const centers = hits.map((pos) => this.cellCenter(pos));
+        const blindDur = def.effects?.blindDuration ?? 3;
+        const blindPot = def.effects?.blindPotency ?? 0.3;
+        const sealBonus = def.effects?.lieHaloSealBonus ?? 10;
+        await this.vfx.lieHalo(this.cellCenter(aim), centers, CELL, () => {
+          for (const pos of hits) {
+            const u = this.unitAtCell(pos);
+            if (!u) continue;
+            let dmg = def.damage;
+            if (u.hasStatus("mirage_seal")) dmg += sealBonus;
+            this.dealAbilityDamage(caster, u, dmg, def);
+            u.addStatus({
+              id: "blind",
+              kind: "blind",
+              remaining: blindDur,
+              potency: blindPot,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "ЛОЖЬ", ASPECT_COLOR.illusion);
+          }
+        });
+        break;
+      }
+      case "deceit_veil": {
+        const dur = def.effects?.deceitVeilDuration ?? 5;
+        const pot = def.effects?.deceitVeilPotency ?? 0.35;
+        caster.addStatus({
+          id: "deceit_veil",
+          kind: "deceit_veil",
+          remaining: dur,
+          potency: pot,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ЗАВЕСА", ASPECT_COLOR.illusion);
+        await this.vfx.deceitVeil(caster.center.x, caster.center.y, caster.cardSize * 0.62);
+        break;
+      }
+      case "phantom_choir": {
+        const enemies = this.livingEnemies();
+        const centers = enemies.map((u) => ({ ...u.center }));
+        await this.vfx.phantomChoir(from, centers, () => {
+          for (const u of this.livingEnemies()) {
+            this.dealAbilityDamage(caster, u, def.damage, def);
+            u.addStatus({
+              id: "next_auto_miss",
+              kind: "next_auto_miss",
+              remaining: 12,
+              potency: 1,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "ХОР", ASPECT_COLOR.illusion);
+          }
+        });
+        break;
+      }
       default:
         break;
     }
@@ -3916,6 +4123,11 @@ export class Battle {
     const { dmg, crit } = this.scaleAbilityPacket(attacker, aspect, packetBase);
     const packet = this.abilityAttackPacket(def);
     const result = target.applyDamage(dmg, { packet });
+    if (result.imageReflected) {
+      this.vfx.floatingText(target.center.x, target.center.y - 20, "ОБРАЗ", ASPECT_COLOR.illusion);
+      void this.vfx.imageReflectProc(target.center.x, target.center.y);
+      return;
+    }
     target.flash(0xffffff);
     this.resolveHitFeedback(attacker, target, result, {
       crit,
@@ -4013,7 +4225,19 @@ export class Battle {
       if (applied || !attacker.alive || !target.alive || this.destroyed) return;
       applied = true;
 
-      if (!rollAttackHit(attacker.autoAttackHitChance(hand))) {
+      if (attacker.hasStatus("next_auto_miss")) {
+        attacker.clearStatus("next_auto_miss");
+        this.vfx.floatingText(attacker.center.x, attacker.center.y - 8, "Промах", 0x9aa3a0);
+        if (attacker.team === "player") this.statsTracker.noteHeroAutoMissed();
+        return;
+      }
+
+      let hitChance = attacker.autoAttackHitChance(hand);
+      const veil = target.statuses.find((s) => s.kind === "deceit_veil");
+      if (veil) {
+        hitChance = autoAttackHitChancePct(hitChance, veil.potency);
+      }
+      if (!rollAttackHit(hitChance)) {
         this.vfx.floatingText(attacker.center.x, attacker.center.y - 8, "Промах", 0x9aa3a0);
         if (attacker.team === "player") this.statsTracker.noteHeroAutoMissed();
         return;
@@ -4044,6 +4268,11 @@ export class Battle {
 
       const packet = this.autoAttackPacket(attacker, hand);
       const result = target.applyDamage(dmg, { packet });
+      if (result.imageReflected) {
+        this.vfx.floatingText(target.center.x, target.center.y - 20, "ОБРАЗ", ASPECT_COLOR.illusion);
+        void this.vfx.imageReflectProc(target.center.x, target.center.y);
+        return;
+      }
       this.resolveHitFeedback(attacker, target, result, {
         crit,
         source: "auto",

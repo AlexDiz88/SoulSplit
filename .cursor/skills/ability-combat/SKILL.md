@@ -122,6 +122,16 @@ description: >-
 | pack_roar | мгновенная | instant_frame | урон всем + atk −25% 3 с |
 | beast_hide | мгновенная | self_buff_sync | −35% входящего + reflect 10% |
 | boar_spirit | мгновенная | zone_after_vfx (по клеткам) | столбец, falloff −15%/цель |
+| phantom_shot | мгновенная | projectile_impact | next_auto_miss |
+| image_reflect | мгновенная | self_buff_sync | первый удар поглощён |
+| ether_breach | мгновенная | zone_after_vfx | крест, пустой клик |
+| mirage_ripple | мгновенная | multi_callback после волны | slow −25% 4 с |
+| blindside | мгновенная | projectile_impact | цель + ortho-сосед |
+| mirage_seal | мгновенная | projectile_impact | метка без урона |
+| guise_shatter | мгновенная | projectile_impact | 26 / 50 с печатью |
+| lie_halo | мгновенная | zone_after_vfx | кольцо + blind −30% |
+| deceit_veil | мгновенная | self_buff_sync | точность по герою −35% |
+| phantom_choir | каст 2.5 | multi_callback после волны | next_auto_miss всем |
 
 При добавлении строки - обнови таблицу в этом файле.
 

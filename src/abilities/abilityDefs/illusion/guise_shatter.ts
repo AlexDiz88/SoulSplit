@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "guise_shatter",
   name: "Срыв облика",
   aspectId: "illusion",
-  status: "черновик",
+  status: "одобрено",
   icon: "guise_shatter.png",
   hook: "цель: 26 эфир; с Печатью миража 50 и снятие метки",
   description:
@@ -21,6 +21,14 @@ const def: AbilityCatalogDef = {
     "если на цели Печать миража: 50 урона эфиром и снятие метки",
   ],
   zone: null,
+  combat: {
+    aspect: "illusion",
+    glyph: "✧",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { mirageSealMarkedDamage: 50 },
+  },
 };
 
 export default def;

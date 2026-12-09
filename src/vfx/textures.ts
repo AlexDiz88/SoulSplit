@@ -175,4 +175,19 @@ export const TEX = {
       { t: 0.75, color: "rgba(150, 110, 55, 0.4)" },
       { t: 1, color: "rgba(80, 50, 20, 0)" },
     ]),
+  illusionGlow: () =>
+    glowTexture("illusionGlow", 128, [
+      { t: 0, color: "rgba(232, 248, 255, 1)" },
+      { t: 0.22, color: "rgba(160, 210, 235, 0.9)" },
+      { t: 0.55, color: "rgba(120, 170, 210, 0.45)" },
+      { t: 0.85, color: "rgba(80, 120, 160, 0.18)" },
+      { t: 1, color: "rgba(20, 40, 60, 0)" },
+    ]),
+  illusionCore: () =>
+    glowTexture("illusionCore", 64, [
+      { t: 0, color: "rgba(255, 255, 255, 1)" },
+      { t: 0.35, color: "rgba(210, 235, 255, 0.95)" },
+      { t: 0.75, color: "rgba(150, 190, 230, 0.4)" },
+      { t: 1, color: "rgba(80, 120, 170, 0)" },
+    ]),
 };

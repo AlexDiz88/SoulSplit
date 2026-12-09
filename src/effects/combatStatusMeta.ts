@@ -25,6 +25,10 @@ import windCloakIconUrl from "../../assets/art/skills/wind_cloak.png";
 import frenzyIconUrl from "../../assets/art/skills/frenzy.png";
 import crumbleIconUrl from "../../assets/art/skills/crumble.png";
 import graniteShellIconUrl from "../../assets/art/skills/granite_shell.png";
+import phantomShotIconUrl from "../../assets/art/skills/phantom_shot.png";
+import mirageSealIconUrl from "../../assets/art/skills/mirage_seal.png";
+import imageReflectIconUrl from "../../assets/art/skills/image_reflect.png";
+import deceitVeilIconUrl from "../../assets/art/skills/deceit_veil.png";
 import { ABILITIES, describeAbility } from "../abilities/definitions";
 import { ABILITY_ICON_URLS } from "../art/abilityIcons";
 import type { AbilityId, StatusEffect } from "../types";
@@ -257,6 +261,34 @@ const META: Record<StatusEffect["kind"], CombatStatusMeta> = {
     description: "Входящий урон снижен.",
     fallbackIconUrl: graniteShellIconUrl,
   },
+  next_auto_miss: {
+    kind: "next_auto_miss",
+    polarity: "debuff",
+    name: "Ложный след",
+    description: "Следующая автоатака промахивается.",
+    fallbackIconUrl: phantomShotIconUrl,
+  },
+  mirage_seal: {
+    kind: "mirage_seal",
+    polarity: "debuff",
+    name: "Печать миража",
+    description: "Усиливает Срыв облика и Ореол лжи по цели.",
+    fallbackIconUrl: mirageSealIconUrl,
+  },
+  image_reflect: {
+    kind: "image_reflect",
+    polarity: "buff",
+    name: "Отражение образа",
+    description: "Первый удар по герою не наносит урона и не накладывает эффекты.",
+    fallbackIconUrl: imageReflectIconUrl,
+  },
+  deceit_veil: {
+    kind: "deceit_veil",
+    polarity: "buff",
+    name: "Завеса обмана",
+    description: "Точность автоатак по носителю снижена.",
+    fallbackIconUrl: deceitVeilIconUrl,
+  },
 };
 
 export const STATUS_BUFF_FRAME = 0x5a9e5a;
@@ -327,7 +359,16 @@ export function groupStatusesForDisplay(statuses: StatusEffect[]): StatusDisplay
           m.kind === "unstable",
       ) ??
       members.find((m) => m.kind === "freeze" || m.kind === "root" || m.kind === "stun" || m.kind === "blind") ??
-      members.find((m) => m.kind === "chill" || m.kind === "fragile" || m.kind === "reagent" || m.kind === "rift_seal" || m.kind === "friable") ??
+      members.find(
+        (m) =>
+          m.kind === "chill" ||
+          m.kind === "fragile" ||
+          m.kind === "reagent" ||
+          m.kind === "rift_seal" ||
+          m.kind === "friable" ||
+          m.kind === "mirage_seal" ||
+          m.kind === "next_auto_miss",
+      ) ??
       members.find((m) => statusPolarity(m.kind) === "buff") ??
       members[0]!;
     packages.push({ key, polarity, remaining, representative, members });
@@ -358,6 +399,13 @@ export function statusTooltipDesc(status: StatusEffect): string {
   if (status.kind === "blind") {
     const pct = Math.round(status.potency * 100);
     return `Точность автоатак снижена на ${pct}%. Осталось ${time} с.`;
+  }
+  if (status.kind === "deceit_veil") {
+    const pct = Math.round(status.potency * 100);
+    return `Точность автоатак по герою снижена на ${pct}%. Осталось ${time} с.`;
+  }
+  if (status.kind === "next_auto_miss") {
+    return `Следующая автоатака промахивается. Осталось ${time} с.`;
   }
   if (status.sourceAbilityId) {
     const def = ABILITIES[status.sourceAbilityId as AbilityId];

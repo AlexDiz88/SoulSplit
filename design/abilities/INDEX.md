@@ -112,16 +112,16 @@
 | shock_devour | lightning | Пожиратель шока | Молния | цель | цель: 22 молнии; снимает все стаки шока и +18 урона за каждый снятый стак | черновик | `src/abilities/abilityDefs/lightning/shock_devour.ts` |
 | static_field | lightning | Статическое поле | Молния | зона | зона: клик пустой, 4 угла; поле 4 с: 7 молнии/с; при первом тике по врагу +1 шок | черновик | `src/abilities/abilityDefs/lightning/static_field.ts` |
 | deafening_peal | lightning | Глухой раскат | Молния | все враги | каст 2.5 с, кд 14 с: 10 молнии всем + прерывание каста + оглушение 1.2 с | черновик | `src/abilities/abilityDefs/lightning/deafening_peal.ts` |
-| phantom_shot | illusion | Призрачный выстрел | Иллюзии | цель | 38 эфир + следующая автоатака врага промах | черновик | `src/abilities/abilityDefs/illusion/phantom_shot.ts` |
-| image_reflect | illusion | Отражение образа | Иллюзии | на себя | 5 с, первый удар по герою без урона и без эффектов, 1 раз | черновик | `src/abilities/abilityDefs/illusion/image_reflect.ts` |
-| ether_breach | illusion | Эфирный разлом | Иллюзии | зона | клик пустой, 34 эфир на кресте вокруг | черновик | `src/abilities/abilityDefs/illusion/ether_breach.ts` |
-| mirage_ripple | illusion | Зыбь миражей | Иллюзии | все враги | 22 эфир всем + скорость атаки -25% на 4 с | черновик | `src/abilities/abilityDefs/illusion/mirage_ripple.ts` |
-| blindside | illusion | Удар вслепую | Иллюзии | цель | 36 эфир по цели + 22 эфир одному соседу манхэттен 1 | черновик | `src/abilities/abilityDefs/illusion/blindside.ts` |
-| mirage_seal | illusion | Печать миража | Иллюзии | цель | цель: без урона, печать 6 с: усиливает Срыв облика / Ореол лжи по цели | черновик | `src/abilities/abilityDefs/illusion/mirage_seal.ts` |
-| guise_shatter | illusion | Срыв облика | Иллюзии | цель | цель: 26 эфир; с Печатью миража 50 и снятие метки | черновик | `src/abilities/abilityDefs/illusion/guise_shatter.ts` |
-| lie_halo | illusion | Ореол лжи | Иллюзии | зона | зона: клик пустой, кольцо 6 клеток 22 эфир + точность автоатак -30% на 3 с; по печати +10 | черновик | `src/abilities/abilityDefs/illusion/lie_halo.ts` |
-| deceit_veil | illusion | Завеса обмана | Иллюзии | на себя | на себя 5 с: точность автоатак по герою снижена на 35% | черновик | `src/abilities/abilityDefs/illusion/deceit_veil.ts` |
-| phantom_choir | illusion | Хор призраков | Иллюзии | все враги | каст 2.5 с, кд 14 с: 14 эфир всем + следующая автоатака каждого промах | черновик | `src/abilities/abilityDefs/illusion/phantom_choir.ts` |
+| phantom_shot | illusion | Призрачный выстрел | Иллюзии | цель | 38 эфир + следующая автоатака врага промах | одобрено | `src/abilities/abilityDefs/illusion/phantom_shot.ts` |
+| image_reflect | illusion | Отражение образа | Иллюзии | на себя | 5 с, первый удар по герою без урона и без эффектов, 1 раз | одобрено | `src/abilities/abilityDefs/illusion/image_reflect.ts` |
+| ether_breach | illusion | Эфирный разлом | Иллюзии | зона | клик пустой, 34 эфир на кресте вокруг | одобрено | `src/abilities/abilityDefs/illusion/ether_breach.ts` |
+| mirage_ripple | illusion | Зыбь миражей | Иллюзии | все враги | 22 эфир всем + скорость атаки -25% на 4 с | одобрено | `src/abilities/abilityDefs/illusion/mirage_ripple.ts` |
+| blindside | illusion | Удар вслепую | Иллюзии | цель | 36 эфир по цели + 22 эфир одному соседу манхэттен 1 | одобрено | `src/abilities/abilityDefs/illusion/blindside.ts` |
+| mirage_seal | illusion | Печать миража | Иллюзии | цель | цель: без урона, печать 6 с: усиливает Срыв облика / Ореол лжи по цели | одобрено | `src/abilities/abilityDefs/illusion/mirage_seal.ts` |
+| guise_shatter | illusion | Срыв облика | Иллюзии | цель | цель: 26 эфир; с Печатью миража 50 и снятие метки | одобрено | `src/abilities/abilityDefs/illusion/guise_shatter.ts` |
+| lie_halo | illusion | Ореол лжи | Иллюзии | зона | зона: клик пустой, кольцо 6 клеток 22 эфир + точность автоатак -30% на 3 с; по печати +10 | одобрено | `src/abilities/abilityDefs/illusion/lie_halo.ts` |
+| deceit_veil | illusion | Завеса обмана | Иллюзии | на себя | на себя 5 с: точность автоатак по герою снижена на 35% | одобрено | `src/abilities/abilityDefs/illusion/deceit_veil.ts` |
+| phantom_choir | illusion | Хор призраков | Иллюзии | все враги | каст 2.5 с, кд 14 с: 14 эфир всем + следующая автоатака каждого промах | одобрено | `src/abilities/abilityDefs/illusion/phantom_choir.ts` |
 | beast_bite | beast | Укус зверя | Дух Зверя | цель | 42 физ + метка добычи: входящий урон цели +25%, 6 с | одобрено | `src/abilities/abilityDefs/beast/beast_bite.ts` |
 | beast_hide | beast | Шкура зверя | Дух Зверя | на себя | 5 с: входящий урон -35%, возврат 10% урона до снижения, кд 16 с | одобрено | `src/abilities/abilityDefs/beast/beast_hide.ts` |
 | claw_sweep | beast | Взмах когтей | Дух Зверя | зона | клик: 40 в клике, 26 на двух соседях по горизонтали, кд 8 с | одобрено | `src/abilities/abilityDefs/beast/claw_sweep.ts` |

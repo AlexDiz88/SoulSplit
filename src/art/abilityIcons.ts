@@ -68,6 +68,16 @@ import stoneStanceIconUrl from "../../assets/art/skills/stone_stance.png";
 import stoneRampartIconUrl from "../../assets/art/skills/stone_rampart.png";
 import rockfallIconUrl from "../../assets/art/skills/rockfall.png";
 import stonePillarIconUrl from "../../assets/art/skills/stone_pillar.png";
+import phantomShotIconUrl from "../../assets/art/skills/phantom_shot.png";
+import imageReflectIconUrl from "../../assets/art/skills/image_reflect.png";
+import etherBreachIconUrl from "../../assets/art/skills/ether_breach.png";
+import mirageRippleIconUrl from "../../assets/art/skills/mirage_ripple.png";
+import blindsideIconUrl from "../../assets/art/skills/blindside.png";
+import mirageSealIconUrl from "../../assets/art/skills/mirage_seal.png";
+import guiseShatterIconUrl from "../../assets/art/skills/guise_shatter.png";
+import lieHaloIconUrl from "../../assets/art/skills/lie_halo.png";
+import deceitVeilIconUrl from "../../assets/art/skills/deceit_veil.png";
+import phantomChoirIconUrl from "../../assets/art/skills/phantom_choir.png";
 import type { AbilityId } from "../types";
 
 /** Круглый плейсхолдер пустого слота панели способностей. */
@@ -144,4 +154,14 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   stone_rampart: stoneRampartIconUrl,
   rockfall: rockfallIconUrl,
   stone_pillar: stonePillarIconUrl,
+  phantom_shot: phantomShotIconUrl,
+  image_reflect: imageReflectIconUrl,
+  ether_breach: etherBreachIconUrl,
+  mirage_ripple: mirageRippleIconUrl,
+  blindside: blindsideIconUrl,
+  mirage_seal: mirageSealIconUrl,
+  guise_shatter: guiseShatterIconUrl,
+  lie_halo: lieHaloIconUrl,
+  deceit_veil: deceitVeilIconUrl,
+  phantom_choir: phantomChoirIconUrl,
 };

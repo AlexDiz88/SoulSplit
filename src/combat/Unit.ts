@@ -1154,12 +1154,24 @@ export class Unit {
     blockedAmount?: number;
     /** Урон до снижения шкуры зверя (для возврата атакующему). */
     thornsBase?: number;
+    /** Первый удар поглощён Отражением образа. */
+    imageReflected?: boolean;
   } {
     if (!this.alive) {
       return { dealt: 0, absorbed: 0, castBroken: false, outcome: "none" };
     }
     if (this.hasStatus("invuln")) {
       return { dealt: 0, absorbed: raw, castBroken: false, outcome: "none" };
+    }
+    if (this.hasStatus("image_reflect")) {
+      this.clearStatus("image_reflect");
+      return {
+        dealt: 0,
+        absorbed: raw,
+        castBroken: false,
+        outcome: "none",
+        imageReflected: true,
+      };
     }
 
     const packet: AttackPacket = opts?.packet ?? {

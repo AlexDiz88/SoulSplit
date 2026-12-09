@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "phantom_choir",
   name: "Хор призраков",
   aspectId: "illusion",
-  status: "черновик",
+  status: "одобрено",
   icon: "phantom_choir.png",
   hook: "каст 2.5 с, кд 14 с: 14 эфир всем + следующая автоатака каждого промах",
   description:
@@ -22,6 +22,14 @@ const def: AbilityCatalogDef = {
     "следующая автоатака каждого поражённого врага промахивается (срывается после одной попытки)",
   ],
   zone: null,
+  combat: {
+    aspect: "illusion",
+    glyph: "♫",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 0,
+    effects: { castTime: 2.5 },
+  },
 };
 
 export default def;

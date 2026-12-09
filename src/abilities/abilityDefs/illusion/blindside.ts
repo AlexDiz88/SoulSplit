@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "blindside",
   name: "Удар вслепую",
   aspectId: "illusion",
-  status: "черновик",
+  status: "одобрено",
   icon: "blindside.png",
   hook: "36 эфир по цели + 22 эфир одному соседу манхэттен 1",
   description:
@@ -21,6 +21,14 @@ const def: AbilityCatalogDef = {
     "второй удар не проходит, если подходящего соседа нет",
   ],
   zone: null,
+  combat: {
+    aspect: "illusion",
+    glyph: "⚔",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { splashDamage: 22 },
+  },
 };
 
 export default def;

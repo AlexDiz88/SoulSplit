@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "lie_halo",
   name: "Ореол лжи",
   aspectId: "illusion",
-  status: "черновик",
+  status: "одобрено",
   icon: "lie_halo.png",
   hook: "зона: клик пустой, кольцо 6 клеток 22 эфир + точность автоатак -30% на 3 с; по печати +10",
   description:
@@ -35,6 +35,18 @@ const def: AbilityCatalogDef = {
       "A - 22 урона эфиром (+10 при Печати миража)",
       "A: (dcol -1, drow -2), (0, -2), (-2, -1), (+1, -1), (-1, +1), (0, +1)",
     ],
+  },
+  combat: {
+    aspect: "illusion",
+    glyph: "◯",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      blindDuration: 3,
+      blindPotency: 0.3,
+      lieHaloSealBonus: 10,
+    },
   },
 };
 

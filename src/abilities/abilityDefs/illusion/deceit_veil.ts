@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "deceit_veil",
   name: "Завеса обмана",
   aspectId: "illusion",
-  status: "черновик",
+  status: "одобрено",
   icon: "deceit_veil.png",
   hook: "на себя 5 с: точность автоатак по герою снижена на 35%",
   description:
@@ -21,6 +21,14 @@ const def: AbilityCatalogDef = {
     "не влияет на способности врагов",
   ],
   zone: null,
+  combat: {
+    aspect: "illusion",
+    glyph: "〰",
+    targetMode: "ally",
+    range: "any",
+    reach: 0,
+    effects: { deceitVeilDuration: 5, deceitVeilPotency: 0.35 },
+  },
 };
 
 export default def;

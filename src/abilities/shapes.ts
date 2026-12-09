@@ -55,6 +55,11 @@ export function squallCells(origin: GridPos): GridPos[] {
   return orthoNeighbors(origin);
 }
 
+/** Эфирный разлом: тот же крест, что у шквала. */
+export function etherBreachCells(origin: GridPos): GridPos[] {
+  return squallCells(origin);
+}
+
 /**
  * Воздушная завеса: клик + влево/вправо + ближе к герою (row+1).
  * Клетки за краем игнорируются.
@@ -138,6 +143,11 @@ export function skewBreachCells(origin: GridPos): { pos: GridPos; full: boolean 
 
 /** Заряженное кольцо: то же кольцо из 6 клеток. */
 export function chargedRingCells(origin: GridPos): GridPos[] {
+  return reactionRingCells(origin);
+}
+
+/** Ореол лжи: то же кольцо из 6 клеток. */
+export function lieHaloCells(origin: GridPos): GridPos[] {
   return reactionRingCells(origin);
 }
 
