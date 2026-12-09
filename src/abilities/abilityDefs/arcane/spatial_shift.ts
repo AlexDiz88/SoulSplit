@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "spatial_shift",
   name: "Пространственный сдвиг",
   aspectId: "arcane",
-  status: "черновик",
+  status: "одобрено",
   icon: "spatial_shift.png",
   hook: "цель: 36 аркана + телепорт на 1 шаг ближе к герою (если место свободно)",
   description:
@@ -21,6 +21,13 @@ const def: AbilityCatalogDef = {
     "цель перемещается на 1 шаг ближе к герою, если место свободно",
   ],
   extra: "Если место ближе занято или за краем поля, урон проходит, перемещения нет.",
+  combat: {
+    aspect: "arcane",
+    glyph: "⟷",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+  },
 };
 
 export default def;

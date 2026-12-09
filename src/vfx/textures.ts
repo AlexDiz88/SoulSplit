@@ -130,4 +130,19 @@ export const TEX = {
       { t: 0.4, color: "rgba(60, 30, 10, 0.45)" },
       { t: 1, color: "rgba(20, 8, 0, 0)" },
     ]),
+  arcaneGlow: () =>
+    glowTexture("arcaneGlow", 128, [
+      { t: 0, color: "rgba(255, 240, 255, 1)" },
+      { t: 0.22, color: "rgba(220, 140, 240, 0.9)" },
+      { t: 0.55, color: "rgba(160, 70, 210, 0.45)" },
+      { t: 0.85, color: "rgba(80, 30, 120, 0.18)" },
+      { t: 1, color: "rgba(20, 0, 40, 0)" },
+    ]),
+  arcaneCore: () =>
+    glowTexture("arcaneCore", 64, [
+      { t: 0, color: "rgba(255, 255, 255, 1)" },
+      { t: 0.35, color: "rgba(240, 200, 255, 0.95)" },
+      { t: 0.75, color: "rgba(180, 100, 230, 0.4)" },
+      { t: 1, color: "rgba(100, 40, 160, 0)" },
+    ]),
 };

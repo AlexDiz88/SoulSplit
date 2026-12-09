@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "rift_seal",
   name: "Печать разрыва",
   aspectId: "arcane",
-  status: "черновик",
+  status: "одобрено",
   icon: "rift_seal.png",
   hook: "цель: без урона, печать 6 с: усиливает Косой разрыв / Заряженное кольцо по цели",
   description:
@@ -23,6 +23,14 @@ const def: AbilityCatalogDef = {
     "Заряженное кольцо: дополнительно 12 урона аркана по этой цели и снятие печати",
   ],
   extra: "На цели одна Печать разрыва. Повторное применение обновляет срок.",
+  combat: {
+    aspect: "arcane",
+    glyph: "☍",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { riftSealDuration: 6 },
+  },
 };
 
 export default def;

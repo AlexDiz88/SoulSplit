@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "rift_star",
   name: "Звезда разлома",
   aspectId: "arcane",
-  status: "черновик",
+  status: "одобрено",
   icon: "rift_star.png",
   hook: "зона: клик пустой, 4 луча вокруг 26 аркана + прерывание каста на поражённых",
   description:
@@ -34,6 +34,14 @@ const def: AbilityCatalogDef = {
       "все A - 26 урона аркана + прерывание каста",
       "A: (dcol -1, drow -1), (+1, -1), (-1, +1), (+1, +1)",
     ],
+  },
+  combat: {
+    aspect: "arcane",
+    glyph: "✸",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: { interruptsCast: true },
   },
 };
 

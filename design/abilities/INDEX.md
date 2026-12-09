@@ -133,15 +133,15 @@
 | wolf_spirit | beast | Дух волка | Дух Зверя | на себя | призыв духа волка в свободный слот слева/справа от героя, кд 14 с | черновик | `src/abilities/abilityDefs/beast/wolf_spirit.ts` |
 | harrying | beast | Травля | Дух Зверя | зона | зона: углы вокруг пустого клика; через 1.5 с 24 физ + скорость атаки -25% на 3 с; по цели с меткой добычи +10 | черновик | `src/abilities/abilityDefs/beast/harrying.ts` |
 | arcane_missiles | arcane | Чародейские стрелы | Аркан | цель | канал 3 с: 3 снаряда аркана по 26 урона, раз в 1 с по цели | одобрено | `src/abilities/abilityDefs/arcane/arcane_missiles.ts` |
-| mana_ward | arcane | Манащит | Аркан | на себя | щит 58 на 6 с + восстановление маны 4/с на 6 с, без урона по врагам | черновик | `src/abilities/abilityDefs/arcane/mana_ward.ts` |
-| skew_breach | arcane | Косой разрыв | Аркан | зона | зона: диагональный клин от клика 40/28/28 аркана; по цели с Печатью разрыва +25% урона | черновик | `src/abilities/abilityDefs/arcane/skew_breach.ts` |
-| space_collapse | arcane | Коллапс пространства | Аркан | все враги | каст 2.5 с, кд 14 с: 14 аркана всем + сдвиг на 1 клетку ближе к герою | черновик | `src/abilities/abilityDefs/arcane/space_collapse.ts` |
-| unstable_charge | arcane | Нестабильный заряд | Аркан | цель | цель: 22 аркана + нестабильный урон 8/с на 5 с (DoT Аркана, слот школы) | черновик | `src/abilities/abilityDefs/arcane/unstable_charge.ts` |
-| spatial_shift | arcane | Пространственный сдвиг | Аркан | цель | цель: 36 аркана + телепорт на 1 шаг ближе к герою (если место свободно) | черновик | `src/abilities/abilityDefs/arcane/spatial_shift.ts` |
-| rift_star | arcane | Звезда разлома | Аркан | зона | зона: клик пустой, 4 луча вокруг 26 аркана + прерывание каста на поражённых | черновик | `src/abilities/abilityDefs/arcane/rift_star.ts` |
-| mana_overheat | arcane | Перегрев маны | Аркан | на себя | на себя 6 с: урон способностей Аркана +30%, стоимость маны этих способностей +40% | черновик | `src/abilities/abilityDefs/arcane/mana_overheat.ts` |
-| charged_ring | arcane | Заряженное кольцо | Аркан | зона | зона: клик пустой, кольцо 6 клеток; через 1.8 с 22 аркана; по цели с Печатью разрыва +12 | черновик | `src/abilities/abilityDefs/arcane/charged_ring.ts` |
-| rift_seal | arcane | Печать разрыва | Аркан | цель | цель: без урона, печать 6 с: усиливает Косой разрыв / Заряженное кольцо по цели | черновик | `src/abilities/abilityDefs/arcane/rift_seal.ts` |
+| mana_ward | arcane | Манащит | Аркан | на себя | щит 58 на 6 с + восстановление маны 4/с на 6 с, без урона по врагам | одобрено | `src/abilities/abilityDefs/arcane/mana_ward.ts` |
+| skew_breach | arcane | Косой разрыв | Аркан | зона | зона: диагональный клин от клика 40/28/28 аркана; по цели с Печатью разрыва +25% урона | одобрено | `src/abilities/abilityDefs/arcane/skew_breach.ts` |
+| space_collapse | arcane | Коллапс пространства | Аркан | все враги | каст 2.5 с, кд 14 с: 14 аркана всем + сдвиг на 1 клетку ближе к герою | одобрено | `src/abilities/abilityDefs/arcane/space_collapse.ts` |
+| unstable_charge | arcane | Нестабильный заряд | Аркан | цель | цель: 22 аркана + нестабильный урон 8/с на 5 с (DoT Аркана, слот школы) | одобрено | `src/abilities/abilityDefs/arcane/unstable_charge.ts` |
+| spatial_shift | arcane | Пространственный сдвиг | Аркан | цель | цель: 36 аркана + телепорт на 1 шаг ближе к герою (если место свободно) | одобрено | `src/abilities/abilityDefs/arcane/spatial_shift.ts` |
+| rift_star | arcane | Звезда разлома | Аркан | зона | зона: клик пустой, 4 луча вокруг 26 аркана + прерывание каста на поражённых | одобрено | `src/abilities/abilityDefs/arcane/rift_star.ts` |
+| mana_overheat | arcane | Перегрев маны | Аркан | на себя | на себя 6 с: урон способностей Аркана +30%, стоимость маны этих способностей +40% | одобрено | `src/abilities/abilityDefs/arcane/mana_overheat.ts` |
+| charged_ring | arcane | Заряженное кольцо | Аркан | зона | зона: клик пустой, кольцо 6 клеток; через 1.8 с 22 аркана; по цели с Печатью разрыва +12 | одобрено | `src/abilities/abilityDefs/arcane/charged_ring.ts` |
+| rift_seal | arcane | Печать разрыва | Аркан | цель | цель: без урона, печать 6 с: усиливает Косой разрыв / Заряженное кольцо по цели | одобрено | `src/abilities/abilityDefs/arcane/rift_seal.ts` |
 | acid_flask | alchemy | Кислотная склянка | Алхимия | цель | 38 кислота + 8/с кислота 4 с | одобрено | `src/abilities/abilityDefs/alchemy/acid_flask.ts` |
 | vitality_elixir | alchemy | Эликсир оживления | Алхимия | на себя | регенерация 10/с на 5 с | одобрено | `src/abilities/abilityDefs/alchemy/vitality_elixir.ts` |
 | resin_mire | alchemy | Смоляная заводь | Алхимия | зона | заводь на клике 5 с: скорость атаки на клетке -35% | одобрено | `src/abilities/abilityDefs/alchemy/resin_mire.ts` |

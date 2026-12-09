@@ -31,6 +31,15 @@ import { playSaltWedgeVfx } from "./premium/SaltWedgeVfx";
 import { playBrittleVialVfx } from "./premium/BrittleVialVfx";
 import { playReagentBurstVfx } from "./premium/ReagentBurstVfx";
 import { playReactionRingArmVfx, playReactionRingDetonateVfx } from "./premium/ReactionRingVfx";
+import { playManaWardVfx } from "./premium/ManaWardVfx";
+import { playSkewBreachVfx } from "./premium/SkewBreachVfx";
+import { playSpaceCollapseVfx } from "./premium/SpaceCollapseVfx";
+import { playUnstableChargeVfx } from "./premium/UnstableChargeVfx";
+import { playSpatialShiftVfx } from "./premium/SpatialShiftVfx";
+import { playRiftStarVfx } from "./premium/RiftStarVfx";
+import { playManaOverheatVfx } from "./premium/ManaOverheatVfx";
+import { playChargedRingArmVfx, playChargedRingDetonateVfx } from "./premium/ChargedRingVfx";
+import { playRiftSealVfx } from "./premium/RiftSealVfx";
 
 export class VfxManager {
   readonly layer = new Container();
@@ -486,6 +495,104 @@ export class VfxManager {
       cellSize,
       onDetonate,
       (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async manaWard(x: number, y: number, radius?: number): Promise<void> {
+    await playManaWardVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async skewBreach(
+    origin: { x: number; y: number },
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playSkewBreachVfx(this.layer, this.tweens, origin, cells, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async spaceCollapse(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+  ): Promise<void> {
+    await playSpaceCollapseVfx(this.layer, this.tweens, origin, targets, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async unstableCharge(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playUnstableChargeVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async spatialShift(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onHit?: () => void,
+  ): Promise<void> {
+    await playSpatialShiftVfx(this.layer, this.tweens, from, to, onHit, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async riftStar(
+    anchor: { x: number; y: number },
+    rays: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playRiftStarVfx(this.layer, this.tweens, anchor, rays, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async manaOverheat(x: number, y: number, radius?: number): Promise<void> {
+    await playManaOverheatVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async chargedRingArm(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playChargedRingArmVfx(this.layer, this.tweens, anchor, ringCells, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async chargedRingDetonate(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+    onDetonate?: () => void,
+  ): Promise<void> {
+    await playChargedRingDetonateVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      ringCells,
+      cellSize,
+      onDetonate,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async riftSeal(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onSeal?: () => void,
+  ): Promise<void> {
+    await playRiftSealVfx(this.layer, this.tweens, from, to, onSeal, (amp, dur) =>
+      this.screenShake(amp, dur),
     );
   }
 

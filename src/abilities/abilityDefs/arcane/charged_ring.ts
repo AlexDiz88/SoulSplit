@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "charged_ring",
   name: "Заряженное кольцо",
   aspectId: "arcane",
-  status: "черновик",
+  status: "одобрено",
   icon: "charged_ring.png",
   hook: "зона: клик пустой, кольцо 6 клеток; через 1.8 с 22 аркана; по цели с Печатью разрыва +12",
   description:
@@ -37,6 +37,14 @@ const def: AbilityCatalogDef = {
       "все A - через 1.8 с: 22 урона аркана (+12 при Печати разрыва)",
       "A: (dcol -1, drow -2), (0, -2), (-2, -1), (+1, -1), (-1, +1), (0, +1)",
     ],
+  },
+  combat: {
+    aspect: "arcane",
+    glyph: "◎",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: { reactionDelay: 1.8, chargedRingSealBonus: 12 },
   },
 };
 

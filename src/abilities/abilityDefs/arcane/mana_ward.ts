@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "mana_ward",
   name: "Манащит",
   aspectId: "arcane",
-  status: "черновик",
+  status: "одобрено",
   icon: "mana_ward.png",
   hook: "щит 58 на 6 с + восстановление маны 4/с на 6 с, без урона по врагам",
   description:
@@ -20,6 +20,19 @@ const def: AbilityCatalogDef = {
     "щит поглощает до 58 урона, держится 6 с",
     "восстановление маны 4 в секунду на 6 с",
   ],
+  combat: {
+    aspect: "arcane",
+    glyph: "✦",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: {
+      shieldAmount: 58,
+      shieldDuration: 6,
+      manaRegenPerSec: 4,
+      manaRegenDuration: 6,
+    },
+  },
 };
 
 export default def;

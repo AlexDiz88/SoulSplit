@@ -106,7 +106,7 @@ export function saltWedgeCells(origin: GridPos): { pos: GridPos; full: boolean }
 }
 
 /**
- * Кольцо реакции: клик без урона, шесть клеток кольца.
+ * Кольцо реакции / заряженное кольцо: клик без урона, шесть клеток кольца.
  * Оффсеты из карточки: (-1,-2), (0,-2), (-2,-1), (+1,-1), (-1,+1), (0,+1).
  */
 export function reactionRingCells(origin: GridPos): GridPos[] {
@@ -124,6 +124,21 @@ export function reactionRingCells(origin: GridPos): GridPos[] {
     if (inBounds(p)) out.push(p);
   }
   return out;
+}
+
+/** Звезда разлома: клик без эффекта, четыре диагонали (как ядовитый куст). */
+export function riftStarCells(origin: GridPos): GridPos[] {
+  return poisonBushCells(origin);
+}
+
+/** Косой разрыв: тот же диагональный клин, что соляной. */
+export function skewBreachCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  return saltWedgeCells(origin);
+}
+
+/** Заряженное кольцо: то же кольцо из 6 клеток. */
+export function chargedRingCells(origin: GridPos): GridPos[] {
+  return reactionRingCells(origin);
 }
 
 /** Взмах когтей: клик (полный урон) + соседи слева/справа на том же ряду. */

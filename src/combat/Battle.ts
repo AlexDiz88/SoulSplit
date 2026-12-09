@@ -14,9 +14,12 @@ import {
   GRID_SIZE,
   inBounds,
   orthoNeighbors,
+  chargedRingCells,
   poisonBushCells,
   reactionRingCells,
+  riftStarCells,
   saltWedgeCells,
+  skewBreachCells,
   squallCells,
 } from "../abilities/shapes";
 import { getBackgroundTexture, pickRandomBackgroundUrl } from "../art/backgrounds";
@@ -140,6 +143,15 @@ interface ReactionRingField {
   gfx: Graphics;
 }
 
+interface ChargedRingField {
+  pos: GridPos;
+  remaining: number;
+  delay: number;
+  damage: number;
+  sealBonus: number;
+  gfx: Graphics;
+}
+
 /** Один герой снизу, враги на сетке 4×4. Ближний ряд зачищен — остальные опускаются. */
 export class Battle {
   readonly app: Application;
@@ -191,6 +203,7 @@ export class Battle {
   private tornados: TornadoField[] = [];
   private resinMires: ResinMireField[] = [];
   private reactionRings: ReactionRingField[] = [];
+  private chargedRings: ChargedRingField[] = [];
   private readonly hud: BattleHudApi;
   private readonly background: Sprite;
   private readonly config: BattleConfig;
@@ -423,6 +436,7 @@ export class Battle {
     this.clearTornados();
     this.clearResinMires();
     this.clearReactionRings();
+    this.clearChargedRings();
     this.app.ticker.remove(this.onTick);
     this.app.canvas.removeEventListener("pointerdown", this.onPointer);
     this.app.canvas.removeEventListener("pointermove", this.onPointerMove);
@@ -1090,7 +1104,10 @@ export class Battle {
         this.hud.showToast("Только 1-й ряд");
         return;
       }
-      if (def.id === "reaction_ring" && this.unitAtCell(cell)) {
+      if (
+        (def.id === "reaction_ring" || def.id === "charged_ring" || def.id === "rift_star") &&
+        this.unitAtCell(cell)
+      ) {
         this.hud.showToast("Нужна пустая клетка");
         return;
       }
@@ -1116,7 +1133,7 @@ export class Battle {
         this.hud.showToast("Цель вне радиуса способности");
         return;
       }
-      if (def.id === "reaction_ring") {
+      if (def.id === "reaction_ring" || def.id === "charged_ring" || def.id === "rift_star") {
         this.hud.showToast("Нужна пустая клетка");
         return;
       }
@@ -1227,11 +1244,15 @@ export class Battle {
                   ? poisonBushCells(cell)
                   : def.id === "frost_breath"
                     ? frostBreathCells(cell)
-                    : def.id === "salt_wedge"
-                      ? saltWedgeCells(cell).map((h) => h.pos)
-                      : def.id === "reaction_ring"
-                        ? reactionRingCells(cell)
-                        : [cell];
+                    : def.id === "salt_wedge" || def.id === "skew_breach"
+                      ? (def.id === "skew_breach" ? skewBreachCells(cell) : saltWedgeCells(cell)).map(
+                          (h) => h.pos,
+                        )
+                      : def.id === "reaction_ring" || def.id === "charged_ring"
+                        ? (def.id === "charged_ring" ? chargedRingCells(cell) : reactionRingCells(cell))
+                        : def.id === "rift_star"
+                          ? riftStarCells(cell)
+                          : [cell];
     const centers = hits.map((pos) => {
       const c = this.cellCenter(pos);
       return { x: c.x, y: c.y, size: CELL - 6 };
@@ -1266,7 +1287,7 @@ export class Battle {
       this.hud.showToast("Нужна клетка");
       return;
     }
-    if (def.id === "reaction_ring") {
+    if (def.id === "reaction_ring" || def.id === "charged_ring" || def.id === "rift_star") {
       const aim = this.aimCell(cell, clicked);
       if (!aim || this.unitAtCell(aim)) {
         this.hud.showToast("Нужна пустая клетка");
@@ -2027,6 +2048,7 @@ export class Battle {
                 s.kind === "burn" ||
                 s.kind === "poison" ||
                 s.kind === "acid" ||
+                s.kind === "unstable" ||
                 (s.kind === "freeze" && s.potency > 0)
               ) {
                 s.remaining += extend;
@@ -2146,9 +2168,175 @@ export class Battle {
         await this.vfx.reactionRingArm(this.cellCenter(aim), ring, CELL);
         break;
       }
+      case "mana_ward": {
+        const shieldAmt = def.effects?.shieldAmount ?? 58;
+        const shieldDur = def.effects?.shieldDuration ?? 6;
+        const manaPerSec = def.effects?.manaRegenPerSec ?? 4;
+        const manaDur = def.effects?.manaRegenDuration ?? 6;
+        caster.addStatus({
+          id: "shield",
+          kind: "shield",
+          remaining: shieldDur,
+          potency: shieldAmt,
+          sourceAbilityId: def.id,
+        });
+        caster.addStatus({
+          id: "mana_regen",
+          kind: "mana_regen",
+          remaining: manaDur,
+          potency: manaPerSec,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "МАНАЩИТ", ASPECT_COLOR.arcane);
+        await this.vfx.manaWard(caster.center.x, caster.center.y, caster.cardSize * 0.58);
+        break;
+      }
+      case "skew_breach": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = skewBreachCells(aim);
+        const centers = hits.map((h) => ({
+          x: this.cellCenter(h.pos).x,
+          y: this.cellCenter(h.pos).y,
+          full: h.full,
+        }));
+        const secondaryRatio = def.effects?.zoneSecondaryRatio ?? 28 / 40;
+        const sealAmp = def.effects?.riftSealDamageAmp ?? 0.25;
+        await this.vfx.skewBreach(this.cellCenter(aim), centers, CELL);
+        for (const hit of hits) {
+          const u = this.unitAtCell(hit.pos);
+          if (!u) continue;
+          let dmg = hit.full ? def.damage : def.damage * secondaryRatio;
+          if (u.hasStatus("rift_seal")) dmg *= 1 + sealAmp;
+          this.dealAbilityDamage(caster, u, dmg, def);
+        }
+        break;
+      }
+      case "space_collapse": {
+        const targets = this.livingEnemies().slice().sort((a, b) => b.pos.row - a.pos.row);
+        for (const u of targets) {
+          this.dealAbilityDamage(caster, u, def.damage, def);
+          this.tryPullTowardHero(u);
+        }
+        await this.vfx.spaceCollapse(
+          from,
+          targets.map((u) => ({ x: u.center.x, y: u.center.y })),
+        );
+        break;
+      }
+      case "unstable_charge": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const to = this.cellCenter(aim);
+        const unstableDur = def.effects?.unstableDuration ?? 5;
+        const unstablePot = this.scaleDotPotency(
+          caster,
+          def.aspect,
+          def.effects?.unstablePerSec ?? 8,
+        );
+        await this.vfx.unstableCharge(from, to, () => {
+          const hit = this.occupantAtImpact(aim, to);
+          if (!hit) return;
+          this.dealAbilityDamage(caster, hit, def.damage, def);
+          hit.addStatus({
+            id: "unstable",
+            kind: "unstable",
+            remaining: unstableDur,
+            potency: unstablePot,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(hit.center.x, hit.center.y - 20, "ЗАРЯД", ASPECT_COLOR.arcane);
+        });
+        break;
+      }
+      case "spatial_shift": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        await this.vfx.spatialShift(from, to, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          this.dealAbilityDamage(caster, clicked, def.damage, def);
+          this.tryPullTowardHero(clicked);
+        });
+        break;
+      }
+      case "rift_star": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        const hits = riftStarCells(aim);
+        const centers = hits.map((pos) => this.cellCenter(pos));
+        await this.vfx.riftStar(this.cellCenter(aim), centers, CELL);
+        for (const pos of hits) {
+          const u = this.unitAtCell(pos);
+          if (!u) continue;
+          this.dealAbilityDamage(caster, u, def.damage, def);
+          this.interruptUnitCast(u);
+          this.vfx.floatingText(u.center.x, u.center.y - 20, "РАЗЛОМ", ASPECT_COLOR.arcane);
+        }
+        break;
+      }
+      case "mana_overheat": {
+        const dur = def.effects?.manaOverheatDuration ?? 6;
+        const amp = def.effects?.arcaneDamageAmp ?? 0.3;
+        caster.addStatus({
+          id: "mana_overheat",
+          kind: "mana_overheat",
+          remaining: dur,
+          potency: amp,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ПЕРЕГРЕВ", ASPECT_COLOR.arcane);
+        await this.vfx.manaOverheat(caster.center.x, caster.center.y, caster.cardSize * 0.7);
+        break;
+      }
+      case "charged_ring": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        this.spawnChargedRing(aim, def);
+        const ring = chargedRingCells(aim).map((pos) => this.cellCenter(pos));
+        await this.vfx.chargedRingArm(this.cellCenter(aim), ring, CELL);
+        break;
+      }
+      case "rift_seal": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const sealDur = def.effects?.riftSealDuration ?? 6;
+        await this.vfx.riftSeal(from, to, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          clicked.addStatus({
+            id: "rift_seal",
+            kind: "rift_seal",
+            remaining: sealDur,
+            potency: 1,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "ПЕЧАТЬ", ASPECT_COLOR.arcane);
+        });
+        break;
+      }
       default:
         break;
     }
+  }
+
+  /** Сдвиг на 1 клетку ближе к герою. Если занято или за краем - без сдвига. */
+  private tryPullTowardHero(u: Unit): void {
+    if (!u.alive || u.isImmobile()) return;
+    const next = { col: u.pos.col, row: u.pos.row + 1 };
+    if (!inBounds(next) || this.unitAtCell(next)) return;
+    u.pos = next;
+    this.retargetMotion(u);
+    this.vfx.floatingText(u.center.x, u.center.y - 28, "СДВИГ", ASPECT_COLOR.arcane);
+    this.interruptUnitCast(u);
   }
 
   /** Отброс на 1 клетку дальше от героя. Если занято или за краем - без сдвига. */
@@ -2512,6 +2700,95 @@ export class Battle {
     this.reactionRings = [];
   }
 
+  private spawnChargedRing(pos: GridPos, def: AbilityDef): void {
+    const delay = def.effects?.reactionDelay ?? 1.8;
+    const damage = def.damage;
+    const sealBonus = def.effects?.chargedRingSealBonus ?? 12;
+    const existing = this.chargedRings.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = delay;
+      existing.delay = delay;
+      existing.damage = damage;
+      existing.sealBonus = sealBonus;
+      return;
+    }
+    const gfx = new Graphics();
+    this.drawChargedRingGfx(gfx, pos, 0);
+    this.telegraphLayer.addChild(gfx);
+    this.chargedRings.push({
+      pos: { ...pos },
+      remaining: delay,
+      delay,
+      damage,
+      sealBonus,
+      gfx,
+    });
+  }
+
+  private drawChargedRingGfx(gfx: Graphics, origin: GridPos, progress: number): void {
+    gfx.clear();
+    const anchor = this.cellCenter(origin);
+    const cells = chargedRingCells(origin);
+    const pulse = 0.55 + Math.sin(progress * Math.PI * 6) * 0.2;
+    gfx.circle(anchor.x, anchor.y, CELL * 0.16).stroke({
+      color: 0xe8c0ff,
+      width: 2,
+      alpha: 0.45 + progress * 0.4,
+    });
+    for (const pos of cells) {
+      const c = this.cellCenter(pos);
+      gfx.circle(c.x, c.y, CELL * 0.28).stroke({
+        color: 0xc45ad4,
+        width: 2,
+        alpha: (0.35 + progress * 0.5) * pulse,
+      });
+      gfx.moveTo(anchor.x, anchor.y).lineTo(c.x, c.y).stroke({
+        color: 0xc45ad4,
+        width: 1,
+        alpha: 0.2 + progress * 0.35,
+      });
+    }
+  }
+
+  private updateChargedRings(dt: number): void {
+    if (!this.chargedRings.length) return;
+    const keep: ChargedRingField[] = [];
+    for (const field of this.chargedRings) {
+      field.remaining -= dt;
+      const progress = 1 - Math.max(0, field.remaining) / field.delay;
+      this.drawChargedRingGfx(field.gfx, field.pos, progress);
+      if (field.remaining > 0) {
+        keep.push(field);
+        continue;
+      }
+      field.gfx.destroy();
+      const ring = chargedRingCells(field.pos);
+      const centers = ring.map((pos) => this.cellCenter(pos));
+      const anchor = this.cellCenter(field.pos);
+      const damage = field.damage;
+      const bonus = field.sealBonus;
+      void this.vfx.chargedRingDetonate(anchor, centers, CELL, () => {
+        for (const pos of ring) {
+          const u = this.unitAtCell(pos);
+          if (!u) continue;
+          let dmg = damage;
+          if (u.hasStatus("rift_seal")) {
+            dmg += bonus;
+            u.clearStatus("rift_seal");
+            this.vfx.floatingText(u.center.x, u.center.y - 28, "ПЕЧАТЬ", ASPECT_COLOR.arcane);
+          }
+          this.dealAbilityDamage(this.hero, u, dmg, ABILITIES.charged_ring);
+        }
+      });
+    }
+    this.chargedRings = keep;
+  }
+
+  private clearChargedRings(): void {
+    for (const field of this.chargedRings) field.gfx.destroy();
+    this.chargedRings = [];
+  }
+
   private aimCell(cell: GridPos | null, clicked: Unit | null): GridPos | null {
     if (cell) return { ...cell };
     if (clicked) return { ...clicked.pos };
@@ -2540,8 +2817,15 @@ export class Battle {
 
   private abilityManaCost(def: AbilityDef): number {
     const base = def.manaCost ?? 0;
-    if (base <= 0 || !this.hero.sheet) return base;
-    return manaCost(base, getStat(this.hero.sheet, "manaCostReduction"));
+    if (base <= 0) return base;
+    let cost = this.hero.sheet
+      ? manaCost(base, getStat(this.hero.sheet, "manaCostReduction"))
+      : base;
+    if (def.aspect === "arcane" && this.hero.hasStatus("mana_overheat")) {
+      const mult = ABILITIES.mana_overheat?.effects?.arcaneManaCostMult ?? 1.4;
+      cost = Math.round(cost * mult);
+    }
+    return cost;
   }
 
   private spendMana(def: AbilityDef): void {
@@ -2752,7 +3036,12 @@ export class Battle {
 
   private dealAbilityDamage(attacker: Unit, target: Unit, base: number, def?: AbilityDef): void {
     const aspect = def?.aspect ?? attacker.aspect;
-    const { dmg, crit } = this.scaleAbilityPacket(attacker, aspect, base);
+    let packetBase = base;
+    if (def?.aspect === "arcane") {
+      const overheat = attacker.statuses.find((s) => s.kind === "mana_overheat");
+      if (overheat) packetBase = base * (1 + overheat.potency);
+    }
+    const { dmg, crit } = this.scaleAbilityPacket(attacker, aspect, packetBase);
     const packet = this.abilityAttackPacket(def);
     const result = target.applyDamage(dmg, { packet });
     target.flash(0xffffff);
@@ -3063,6 +3352,7 @@ export class Battle {
     this.updateTornados(combatDt);
     this.updateResinMires(combatDt);
     this.updateReactionRings(combatDt);
+    this.updateChargedRings(combatDt);
     this.gcdRemaining = Math.max(0, this.gcdRemaining - combatDt);
     const potionCdBefore = this.potionCdRemaining;
     this.potionCdRemaining = Math.max(0, this.potionCdRemaining - combatDt);

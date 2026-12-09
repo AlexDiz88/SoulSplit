@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "space_collapse",
   name: "Коллапс пространства",
   aspectId: "arcane",
-  status: "черновик",
+  status: "одобрено",
   icon: "space_collapse.png",
   hook: "каст 2.5 с, кд 14 с: 14 аркана всем + сдвиг на 1 клетку ближе к герою",
   description:
@@ -21,6 +21,14 @@ const def: AbilityCatalogDef = {
     "14 урона аркана каждому врагу",
     "каждый враг сдвигается на 1 клетку ближе к герою, если клетка свободна",
   ],
+  combat: {
+    aspect: "arcane",
+    glyph: "⊚",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 0,
+    effects: { castTime: 2.5 },
+  },
 };
 
 export default def;

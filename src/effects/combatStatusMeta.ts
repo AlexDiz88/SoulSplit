@@ -17,6 +17,10 @@ import beastBiteIconUrl from "../../assets/art/skills/beast_bite.png";
 import beastHideIconUrl from "../../assets/art/skills/beast_hide.png";
 import acidFlaskIconUrl from "../../assets/art/skills/acid_flask.png";
 import brittleVialIconUrl from "../../assets/art/skills/brittle_vial.png";
+import manaWardIconUrl from "../../assets/art/skills/mana_ward.png";
+import unstableChargeIconUrl from "../../assets/art/skills/unstable_charge.png";
+import riftSealIconUrl from "../../assets/art/skills/rift_seal.png";
+import manaOverheatIconUrl from "../../assets/art/skills/mana_overheat.png";
 import { ABILITIES, describeAbility } from "../abilities/definitions";
 import { ABILITY_ICON_URLS } from "../art/abilityIcons";
 import type { AbilityId, StatusEffect } from "../types";
@@ -193,6 +197,34 @@ const META: Record<StatusEffect["kind"], CombatStatusMeta> = {
     description: "Нестабильная метка: усиливает Взрыв реагента и Кольцо реакции.",
     fallbackIconUrl: brittleVialIconUrl,
   },
+  mana_regen: {
+    kind: "mana_regen",
+    polarity: "buff",
+    name: "Восстановление маны",
+    description: "Восстановление маны со временем.",
+    fallbackIconUrl: manaWardIconUrl,
+  },
+  unstable: {
+    kind: "unstable",
+    polarity: "debuff",
+    name: "Нестабильный заряд",
+    description: "Периодический магический урон арканом.",
+    fallbackIconUrl: unstableChargeIconUrl,
+  },
+  rift_seal: {
+    kind: "rift_seal",
+    polarity: "debuff",
+    name: "Печать разрыва",
+    description: "Усиливает Косой разрыв и Заряженное кольцо по цели.",
+    fallbackIconUrl: riftSealIconUrl,
+  },
+  mana_overheat: {
+    kind: "mana_overheat",
+    polarity: "buff",
+    name: "Перегрев маны",
+    description: "Урон способностей Аркана повышен, стоимость маны этих способностей выше.",
+    fallbackIconUrl: manaOverheatIconUrl,
+  },
 };
 
 export const STATUS_BUFF_FRAME = 0x5a9e5a;
@@ -254,9 +286,16 @@ export function groupStatusesForDisplay(statuses: StatusEffect[]): StatusDisplay
     for (const m of members) remaining = Math.max(remaining, m.remaining);
     // Предпочитаем запись с DoT / контролем, иначе первую.
     const representative =
-      members.find((m) => m.kind === "poison" || m.kind === "bleed" || m.kind === "burn" || m.kind === "acid") ??
+      members.find(
+        (m) =>
+          m.kind === "poison" ||
+          m.kind === "bleed" ||
+          m.kind === "burn" ||
+          m.kind === "acid" ||
+          m.kind === "unstable",
+      ) ??
       members.find((m) => m.kind === "freeze" || m.kind === "root" || m.kind === "stun" || m.kind === "blind") ??
-      members.find((m) => m.kind === "chill" || m.kind === "fragile" || m.kind === "reagent") ??
+      members.find((m) => m.kind === "chill" || m.kind === "fragile" || m.kind === "reagent" || m.kind === "rift_seal") ??
       members.find((m) => statusPolarity(m.kind) === "buff") ??
       members[0]!;
     packages.push({ key, polarity, remaining, representative, members });

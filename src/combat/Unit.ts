@@ -1093,6 +1093,7 @@ export class Unit {
         s.kind === "burn" ||
         s.kind === "poison" ||
         s.kind === "acid" ||
+        s.kind === "unstable" ||
         (s.kind === "freeze" && s.potency > 0);
       if (isDot && !includeDot) continue;
       if (
@@ -1106,6 +1107,7 @@ export class Unit {
         s.kind === "blind" ||
         s.kind === "prey_mark" ||
         s.kind === "reagent" ||
+        s.kind === "rift_seal" ||
         isDot
       ) {
         return true;
@@ -1122,6 +1124,7 @@ export class Unit {
         s.kind === "burn" ||
         s.kind === "poison" ||
         s.kind === "acid" ||
+        s.kind === "unstable" ||
         (s.kind === "freeze" && s.potency > 0),
     );
   }
@@ -1323,8 +1326,10 @@ export class Unit {
     const burn: DotBucket = { amount: 0 };
     const poison: DotBucket = { amount: 0 };
     const acid: DotBucket = { amount: 0 };
+    const unstable: DotBucket = { amount: 0 };
     const freezeDot: DotBucket = { amount: 0 };
     const regenBuckets = new Map<string, DotBucket>();
+    let manaRegenAcc = 0;
     const ended: StatusEffect[] = [];
 
     for (const s of this.statuses) {
@@ -1341,6 +1346,9 @@ export class Unit {
       } else if (s.kind === "acid") {
         acid.amount += s.potency * dt;
         acid.sourceAbilityId = s.sourceAbilityId ?? acid.sourceAbilityId;
+      } else if (s.kind === "unstable") {
+        unstable.amount += s.potency * dt;
+        unstable.sourceAbilityId = s.sourceAbilityId ?? unstable.sourceAbilityId;
       } else if (s.kind === "freeze" && s.potency > 0) {
         freezeDot.amount += s.potency * dt;
         freezeDot.sourceAbilityId = s.sourceAbilityId ?? freezeDot.sourceAbilityId;
@@ -1349,6 +1357,8 @@ export class Unit {
         const bucket = regenBuckets.get(key) ?? { amount: 0, sourceAbilityId: s.sourceAbilityId };
         bucket.amount += s.potency * dt;
         regenBuckets.set(key, bucket);
+      } else if (s.kind === "mana_regen") {
+        manaRegenAcc += s.potency * dt;
       }
     }
     for (const s of this.statuses) {
@@ -1383,7 +1393,13 @@ export class Unit {
     applyDot(burn, "magical");
     applyDot(poison, "magical");
     applyDot(acid, "magical");
+    applyDot(unstable, "magical");
     applyDot(freezeDot, "magical");
+
+    if (manaRegenAcc > 0 && this.sheet) {
+      const maxMana = getStat(this.sheet, "maxMana");
+      this.mana = Math.min(maxMana, this.mana + manaRegenAcc);
+    }
 
     for (const dot of dots) this.dotFloatAcc += dot.dealt;
 
@@ -1393,6 +1409,7 @@ export class Unit {
         s.kind === "burn" ||
         s.kind === "poison" ||
         s.kind === "acid" ||
+        s.kind === "unstable" ||
         (s.kind === "freeze" && s.potency > 0),
     );
     let dotPopup: number | undefined;

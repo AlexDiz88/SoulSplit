@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "mana_overheat",
   name: "Перегрев маны",
   aspectId: "arcane",
-  status: "черновик",
+  status: "одобрено",
   icon: "mana_overheat.png",
   hook: "на себя 6 с: урон способностей Аркана +30%, стоимость маны этих способностей +40%",
   description:
@@ -21,6 +21,18 @@ const def: AbilityCatalogDef = {
     "на 6 с: стоимость маны способностей Аркана повышена на 40%",
   ],
   extra: "Действует только на способности аспекта Аркан. Повторное применение обновляет срок.",
+  combat: {
+    aspect: "arcane",
+    glyph: "♨",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: {
+      manaOverheatDuration: 6,
+      arcaneDamageAmp: 0.3,
+      arcaneManaCostMult: 1.4,
+    },
+  },
 };
 
 export default def;

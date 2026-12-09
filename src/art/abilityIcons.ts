@@ -41,6 +41,15 @@ import saltWedgeIconUrl from "../../assets/art/skills/salt_wedge.png";
 import brittleVialIconUrl from "../../assets/art/skills/brittle_vial.png";
 import reagentBurstIconUrl from "../../assets/art/skills/reagent_burst.png";
 import reactionRingIconUrl from "../../assets/art/skills/reaction_ring.png";
+import manaWardIconUrl from "../../assets/art/skills/mana_ward.png";
+import skewBreachIconUrl from "../../assets/art/skills/skew_breach.png";
+import spaceCollapseIconUrl from "../../assets/art/skills/space_collapse.png";
+import unstableChargeIconUrl from "../../assets/art/skills/unstable_charge.png";
+import spatialShiftIconUrl from "../../assets/art/skills/spatial_shift.png";
+import riftStarIconUrl from "../../assets/art/skills/rift_star.png";
+import manaOverheatIconUrl from "../../assets/art/skills/mana_overheat.png";
+import chargedRingIconUrl from "../../assets/art/skills/charged_ring.png";
+import riftSealIconUrl from "../../assets/art/skills/rift_seal.png";
 import type { AbilityId } from "../types";
 
 /** Круглый плейсхолдер пустого слота панели способностей. */
@@ -90,4 +99,13 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   brittle_vial: brittleVialIconUrl,
   reagent_burst: reagentBurstIconUrl,
   reaction_ring: reactionRingIconUrl,
+  mana_ward: manaWardIconUrl,
+  skew_breach: skewBreachIconUrl,
+  space_collapse: spaceCollapseIconUrl,
+  unstable_charge: unstableChargeIconUrl,
+  spatial_shift: spatialShiftIconUrl,
+  rift_star: riftStarIconUrl,
+  mana_overheat: manaOverheatIconUrl,
+  charged_ring: chargedRingIconUrl,
+  rift_seal: riftSealIconUrl,
 };

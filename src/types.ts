@@ -65,7 +65,16 @@ export type AbilityId =
   | "salt_wedge"
   | "brittle_vial"
   | "reagent_burst"
-  | "reaction_ring";
+  | "reaction_ring"
+  | "mana_ward"
+  | "skew_breach"
+  | "space_collapse"
+  | "unstable_charge"
+  | "spatial_shift"
+  | "rift_star"
+  | "mana_overheat"
+  | "charged_ring"
+  | "rift_seal";
 
 /** enemy - нужна живая цель-враг; cell - одна клетка (можно пустая); zone - форма из клеток; all_enemies - мгновенно по всем; passive - не кастуется. */
 export type TargetMode =
@@ -108,7 +117,11 @@ export interface StatusEffect {
     | "prey_mark"
     | "beast_hide"
     | "acid"
-    | "reagent";
+    | "reagent"
+    | "mana_regen"
+    | "unstable"
+    | "rift_seal"
+    | "mana_overheat";
   remaining: number;
   potency: number;
   /** Способность-источник (для DoT / регена на экране статистики). */
@@ -209,6 +222,23 @@ export interface AbilityEffects {
   reactionReagentBonus?: number;
   /** Смоляная заводь: длительность поля на клетке, сек. */
   mireDuration?: number;
+  /** Восстановление маны /с (манащит и т.п.). */
+  manaRegenPerSec?: number;
+  manaRegenDuration?: number;
+  /** Нестабильный DoT Аркана, урон/с. */
+  unstablePerSec?: number;
+  unstableDuration?: number;
+  /** Печать разрыва: длительность метки. */
+  riftSealDuration?: number;
+  /** Косой разрыв: множитель урона по цели с Печатью (0.25 → +25%). */
+  riftSealDamageAmp?: number;
+  /** Заряженное кольцо: доп. урон по цели с Печатью. */
+  chargedRingSealBonus?: number;
+  /** Перегрев маны: прибавка к урону способностей Аркана (0.3 → +30%). */
+  arcaneDamageAmp?: number;
+  /** Перегрев маны: множитель стоимости маны способностей Аркана (1.4 → +40%). */
+  arcaneManaCostMult?: number;
+  manaOverheatDuration?: number;
   regenPerSec?: number;
   regenDuration?: number;
   /**
