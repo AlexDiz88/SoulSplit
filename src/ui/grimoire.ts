@@ -7,6 +7,7 @@ import {
   hideAspectNameTip,
   wireAspectNameTooltip,
 } from "./aspectIcon";
+import { wireLongPressCopyImage } from "./copyImageClipboard";
 
 type PhoneView = "aspects" | "list" | "detail";
 
@@ -94,6 +95,7 @@ export function mountGrimoire(mountEl: HTMLElement): GrimoireApi {
     const img = document.createElement("img");
     img.src = abilityIconUrl(card);
     img.alt = "";
+    wireLongPressCopyImage(img);
     const heading = document.createElement("div");
     const name = document.createElement("h3");
     name.textContent = card.name;
@@ -163,6 +165,15 @@ export function mountGrimoire(mountEl: HTMLElement): GrimoireApi {
       const rowImg = document.createElement("img");
       rowImg.src = abilityIconUrl(card);
       rowImg.alt = "";
+      let suppressRowClick = false;
+      wireLongPressCopyImage(rowImg, {
+        onLongPress: () => {
+          suppressRowClick = true;
+          window.setTimeout(() => {
+            suppressRowClick = false;
+          }, 900);
+        },
+      });
       const text = document.createElement("span");
       text.className = "grimoire-copy";
       const rowName = document.createElement("span");
@@ -173,7 +184,12 @@ export function mountGrimoire(mountEl: HTMLElement): GrimoireApi {
       status.textContent = card.status;
       text.append(rowName, status);
       row.append(rowImg, text);
-      row.addEventListener("click", () => {
+      row.addEventListener("click", (ev) => {
+        if (suppressRowClick) {
+          ev.preventDefault();
+          suppressRowClick = false;
+          return;
+        }
         cardId = card.id;
         view = "detail";
         renderAbilities();

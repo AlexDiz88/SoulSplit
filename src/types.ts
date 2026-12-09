@@ -41,7 +41,7 @@ export type AbilityId =
   | "wind_speed"
   | "squall"
   | "dust_veil"
-  | "air_pocket"
+  | "air_veil"
   | "tornado"
   | "dark_arrow"
   | "behind_backs"
@@ -49,7 +49,13 @@ export type AbilityId =
   | "rejuvenation"
   | "root_grasp"
   | "poison_bush"
-  | "arcane_missiles";
+  | "arcane_missiles"
+  | "beast_bite"
+  | "claw_sweep"
+  | "pounce"
+  | "pack_roar"
+  | "beast_hide"
+  | "boar_spirit";
 
 /** enemy - нужна живая цель-враг; cell - одна клетка (можно пустая); zone - форма из клеток; all_enemies - мгновенно по всем; passive - не кастуется. */
 export type TargetMode =
@@ -88,7 +94,9 @@ export interface StatusEffect {
     | "slow"
     | "haste"
     | "invuln"
-    | "blind";
+    | "blind"
+    | "prey_mark"
+    | "beast_hide";
   remaining: number;
   potency: number;
   /** Способность-источник (для DoT / регена на экране статистики). */
@@ -177,6 +185,16 @@ export interface AbilityEffects {
    * 0.5 → половина урона. В 1 ряду не применяется.
    */
   rearDamageTakenMult?: number;
+  /** Длительность метки добычи / уязвимости (сек). */
+  damageTakenAmpDuration?: number;
+  /** Прибавка к входящему урону (0.25 → +25%). */
+  damageTakenAmpPotency?: number;
+  /** Длительность снижения входящего урона (сек). */
+  damageTakenReduceDuration?: number;
+  /** Множитель входящего урона (0.65 → -35%). */
+  damageTakenReduceMult?: number;
+  /** Доля возврата урона атакующему от величины до снижения (0.1 → 10%). */
+  reflectFraction?: number;
   /** При старте боя способность сразу на полном кулдауне (не 70-100%). */
   startOnFullCooldown?: boolean;
 }

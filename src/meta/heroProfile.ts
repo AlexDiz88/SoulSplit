@@ -45,37 +45,13 @@ import { placeAbilityOnLoadout } from "./tavern";
 
 export const HERO_PROFILE_VERSION = 1 as const;
 
-/** Стартовый лоадаут по первичному аспекту (до 4 слотов панели). */
-export const STARTER_LOADOUT_BY_ASPECT: Record<Aspect, AbilityId[]> = {
-  alchemy: [],
-  arcane: [],
-  air: ["wind_gust", "wind_speed", "squall", "tornado"],
-  beast: [],
-  earth: [],
-  illusion: [],
-  witchcraft: [],
-  blood: [],
-  ice: ["ice_arrow", "ice_shield"],
-  mechanics: [],
-  lightning: [],
-  necromancy: [],
-  fire: ["fireball", "flame_cone"],
-  nature: ["rejuvenation", "root_grasp", "poison_bush"],
-  mind: [],
-  light: ["hammer_throw"],
-  might: ["titan_might", "demoralizing_shout"],
-  stealth: ["sever_artery", "shadow_strike"],
-  hunt: [],
-  dark: [],
-};
-
 export interface NewHeroOptions {
   name: string;
   aspect: Aspect;
   portraitUrl: string;
   /** Стартовое оружие; экипируется в mainhand при создании. */
   starterWeapon?: StarterWeaponId;
-  /** Стартовая способность аспекта; если задана - единственный слот лоадаута. */
+  /** Первая способность выбранного аспекта (единственный слот панели на старте). */
   starterAbility?: AbilityId;
 }
 
@@ -206,9 +182,9 @@ export function createNewHeroProfile(opts?: Partial<NewHeroOptions>): HeroProfil
   const weapon = createStarterWeapon(starterId, "mainhand");
   const name = (opts?.name?.trim() || "Айра").slice(0, HERO_NAME_MAX_LENGTH);
   const aspect = opts?.aspect ?? "air";
-  const starterIds = opts?.starterAbility
-    ? [opts.starterAbility]
-    : STARTER_LOADOUT_BY_ASPECT[aspect].slice(0, 1);
+  const firstAbility = opts?.starterAbility;
+  const starterIds =
+    firstAbility && ABILITIES[firstAbility]?.aspect === aspect ? [firstAbility] : [];
   const caps = loadoutSlotCapsForLevel(1, false);
   const loadout = arrangeAbilityLoadout(
     starterIds,

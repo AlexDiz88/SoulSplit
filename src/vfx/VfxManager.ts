@@ -15,6 +15,12 @@ import { playSeverArteryVfx } from "./premium/SeverArteryVfx";
 import { playHammerThrowVfx } from "./premium/HammerThrowVfx";
 import { playArcaneMissileVfx } from "./premium/ArcaneMissileVfx";
 import { playMeleeStrikeVfx } from "./premium/MeleeStrikeVfx";
+import { playBeastBiteVfx } from "./premium/BeastBiteVfx";
+import { playClawSweepVfx } from "./premium/ClawSweepVfx";
+import { playPounceVfx } from "./premium/PounceVfx";
+import { playPackRoarVfx } from "./premium/PackRoarVfx";
+import { playBeastHideVfx, playBeastHideThornsVfx } from "./premium/BeastHideVfx";
+import { playBoarSpiritVfx } from "./premium/BoarSpiritVfx";
 
 export class VfxManager {
   readonly layer = new Container();
@@ -279,6 +285,60 @@ export class VfxManager {
 
   async frostArmorProc(x: number, y: number): Promise<void> {
     await playFrostArmorProcVfx(this.layer, this.tweens, x, y);
+  }
+
+  async beastBite(x: number, y: number, onHit?: () => void): Promise<void> {
+    await playBeastBiteVfx(this.layer, this.tweens, x, y, onHit, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async clawSweep(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playClawSweepVfx(
+      this.layer,
+      this.tweens,
+      origin,
+      targets,
+      cellSize,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async pounce(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playPounceVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async packRoar(origin: { x: number; y: number }, targets: { x: number; y: number }[]): Promise<void> {
+    await playPackRoarVfx(this.layer, this.tweens, origin, targets, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async beastHideAura(x: number, y: number, radius?: number): Promise<void> {
+    await playBeastHideVfx(this.layer, this.tweens, x, y, radius);
+  }
+
+  async beastHideThorns(x: number, y: number): Promise<void> {
+    await playBeastHideThornsVfx(this.layer, this.tweens, x, y);
+  }
+
+  async boarSpirit(
+    cells: { x: number; y: number }[],
+    onCellHit?: (index: number) => void,
+  ): Promise<void> {
+    await playBoarSpiritVfx(this.layer, this.tweens, cells, onCellHit, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
   }
 
   async crystalCage(x: number, y: number, onSeal?: () => void): Promise<void> {

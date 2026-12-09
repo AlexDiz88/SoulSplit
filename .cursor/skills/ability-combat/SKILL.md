@@ -116,6 +116,12 @@ description: >-
 | avalanche | каст 2.5 | multi_callback после волны | подготовка в бое, VFX без windup |
 | arcane_missiles | канал 3×1 с | projectile_impact на стадию | стадии в тике боя, срыв на hard CC |
 | titan_might, wind_speed, demoralizing_shout | мгновенная | instant_frame / self_buff_sync | |
+| beast_bite | мгновенная | instant_frame | метка добычи +25% входящего |
+| claw_sweep | мгновенная | zone_after_vfx | горизонталь 40/26 |
+| pounce | мгновенная | projectile_impact (рывок) | стан 1.5 с при any_debuff+DoT |
+| pack_roar | мгновенная | instant_frame | урон всем + atk −25% 3 с |
+| beast_hide | мгновенная | self_buff_sync | −35% входящего + reflect 10% |
+| boar_spirit | мгновенная | zone_after_vfx (по клеткам) | столбец, falloff −15%/цель |
 
 При добавлении строки - обнови таблицу в этом файле.
 

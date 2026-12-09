@@ -29,7 +29,7 @@ function crystalFacet(g: Graphics, cx: number, cy: number, scale: number, rot: n
 }
 
 /**
- * Кристальная клетка: рост граней вокруг цели → смыкание → вспышка.
+ * Кристальная клеть: рост граней вокруг цели → смыкание → вспышка.
  */
 export async function playCrystalCageVfx(
   layer: Container,

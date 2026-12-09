@@ -6,7 +6,9 @@ import {
   attackSpeedReduceToSlowPotency,
 } from "../abilities/definitions";
 import {
-  airPocketCells,
+  airVeilCells,
+  boarSpiritColumn,
+  clawSweepCells,
   dragonBreathCells,
   frostBreathCells,
   GRID_SIZE,
@@ -1182,15 +1184,19 @@ export class Battle {
     const hits =
       def.id === "flame_cone"
         ? dragonBreathCells(cell).map((h) => h.pos)
-        : def.id === "squall"
-          ? squallCells(cell)
-          : def.id === "air_pocket"
-            ? airPocketCells(cell)
-            : def.id === "poison_bush"
-              ? poisonBushCells(cell)
-              : def.id === "frost_breath"
-                ? frostBreathCells(cell)
-                : [cell];
+        : def.id === "claw_sweep"
+          ? clawSweepCells(cell).map((h) => h.pos)
+          : def.id === "boar_spirit"
+            ? boarSpiritColumn(cell.col)
+            : def.id === "squall"
+              ? squallCells(cell)
+              : def.id === "air_veil"
+                ? airVeilCells(cell)
+                : def.id === "poison_bush"
+                  ? poisonBushCells(cell)
+                  : def.id === "frost_breath"
+                    ? frostBreathCells(cell)
+                    : [cell];
     const centers = hits.map((pos) => {
       const c = this.cellCenter(pos);
       return { x: c.x, y: c.y, size: CELL - 6 };
@@ -1600,10 +1606,10 @@ export class Battle {
         }
         break;
       }
-      case "air_pocket": {
+      case "air_veil": {
         const aim = this.aimCell(cell, clicked);
         if (!aim) return;
-        const hits = airPocketCells(aim);
+        const hits = airVeilCells(aim);
         await this.vfx.flashCircle(this.cellCenter(aim).x, this.cellCenter(aim).y, ASPECT_COLOR.air, CELL * 0.5, 0.3);
         const slowDur = def.effects?.slowDuration ?? 5;
         const slowPot = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.35);
@@ -1613,7 +1619,7 @@ export class Battle {
           const u = this.unitAtCell(pos);
           if (!u) continue;
           u.addStatus({ id: "slow", kind: "slow", remaining: slowDur, potency: slowPot });
-          this.vfx.floatingText(u.center.x, u.center.y - 20, "КАРМАН", 0xa8c8dc);
+          this.vfx.floatingText(u.center.x, u.center.y - 20, "ЗАВЕСА", 0xa8c8dc);
         }
         break;
       }
@@ -1704,6 +1710,111 @@ export class Battle {
           });
           this.vfx.floatingText(u.center.x, u.center.y - 20, "ЯД", ASPECT_COLOR.nature);
         }
+        break;
+      }
+      case "beast_bite": {
+        if (!clicked || !clicked.alive) return;
+        const ampDur = def.effects?.damageTakenAmpDuration ?? 6;
+        const ampPot = def.effects?.damageTakenAmpPotency ?? 0.25;
+        this.dealAbilityDamage(caster, clicked, def.damage, def);
+        clicked.addStatus({
+          id: "prey_mark",
+          kind: "prey_mark",
+          remaining: ampDur,
+          potency: ampPot,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "ДОБЫЧА", 0xd08a45);
+        await this.vfx.beastBite(clicked.center.x, clicked.center.y);
+        break;
+      }
+      case "claw_sweep": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = clawSweepCells(aim);
+        const centers = hits.map((h) => this.cellCenter(h.pos));
+        const secondaryRatio = def.effects?.zoneSecondaryRatio ?? 0.65;
+        await this.vfx.clawSweep(from, centers, CELL);
+        for (const hit of hits) {
+          const u = this.unitAtCell(hit.pos);
+          if (!u) continue;
+          this.dealAbilityDamage(caster, u, hit.full ? def.damage : def.damage * secondaryRatio, def);
+        }
+        break;
+      }
+      case "pounce": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const stunDur = def.effects?.stunDuration ?? 1.5;
+        const home = { ...from };
+        await this.vfx.pounce(from, to, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          // Проверка до удара: хрупкость снимается входящим уроном.
+          const shouldStun = clicked.hasAnyDebuff({ includeDot: true });
+          this.dealAbilityDamage(caster, clicked, def.damage, def);
+          if (shouldStun && clicked.alive) {
+            clicked.addStatus({
+              id: "stun",
+              kind: "stun",
+              remaining: stunDur,
+              potency: 1,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(clicked.center.x, clicked.center.y - 24, "ОГЛУШЕНИЕ", 0xd08a45);
+          }
+        });
+        caster.view.position.set(home.x, home.y);
+        break;
+      }
+      case "pack_roar": {
+        const debuffDur = def.effects?.atkDebuffDuration ?? 3;
+        const debuffMult = def.effects?.atkDebuffMult ?? 0.75;
+        const enemies = this.livingEnemies();
+        const centers = enemies.map((u) => ({ ...u.center }));
+        for (const u of enemies) {
+          this.dealAbilityDamage(caster, u, def.damage, def);
+          u.addStatus({
+            id: "atk_debuff",
+            kind: "atk_debuff",
+            remaining: debuffDur,
+            potency: debuffMult,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(u.center.x, u.center.y - 20, "РЕВ", 0xd08a45);
+        }
+        await this.vfx.packRoar(from, centers);
+        break;
+      }
+      case "beast_hide": {
+        const hideDur = def.effects?.damageTakenReduceDuration ?? 5;
+        const hideMult = def.effects?.damageTakenReduceMult ?? 0.65;
+        caster.addStatus({
+          id: "beast_hide",
+          kind: "beast_hide",
+          remaining: hideDur,
+          potency: hideMult,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ШКУРА", 0xd08a45);
+        await this.vfx.beastHideAura(caster.center.x, caster.center.y, caster.cardSize * 0.58);
+        break;
+      }
+      case "boar_spirit": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const path = boarSpiritColumn(aim.col);
+        const centers = path.map((pos) => this.cellCenter(pos));
+        let hitIndex = 0;
+        await this.vfx.boarSpirit(centers, (cellIndex) => {
+          const pos = path[cellIndex];
+          if (!pos) return;
+          const u = this.unitAtCell(pos);
+          if (!u) return;
+          const ratio = Math.max(0, 1 - 0.15 * hitIndex);
+          hitIndex += 1;
+          this.dealAbilityDamage(caster, u, def.damage * ratio, def);
+        });
         break;
       }
       case "avalanche": {
@@ -2259,6 +2370,9 @@ export class Battle {
       floatY: 10,
       hitColor: crit ? 0xffb060 : 0xffe6a0,
     });
+    if (result.thornsBase && result.thornsBase > 0) {
+      this.applyBeastHideThorns(target, attacker, result.thornsBase);
+    }
     if (result.outcome === "parried") {
       this.applyParryRiposte(target, attacker);
     }
@@ -2267,6 +2381,32 @@ export class Battle {
       if (result.castBroken) this.showCastInterrupted(target);
       else if (def?.effects?.interruptsCast) this.interruptUnitCast(target);
     }
+  }
+
+  /** Возврат урона шкуры зверя: доля от урона до снижения шкурой. */
+  private applyBeastHideThorns(defender: Unit, attacker: Unit, thornsBase: number): void {
+    if (!defender.alive || !attacker.alive || !defender.hasStatus("beast_hide")) return;
+    if (attacker === defender) return;
+    const frac = ABILITIES.beast_hide?.effects?.reflectFraction ?? 0.1;
+    const thorns = Math.round(thornsBase * frac);
+    if (thorns <= 0) return;
+    const result = attacker.applyDamage(thorns, {
+      packet: { channel: "physical", range: "melee", isRiposte: true },
+    });
+    attacker.flash(0xd08a45);
+    void this.vfx.beastHideThorns(attacker.center.x, attacker.center.y);
+    if (result.dealt > 0) {
+      this.vfx.floatingText(
+        attacker.center.x,
+        attacker.center.y - 18,
+        `${result.dealt}`,
+        0xd08a45,
+      );
+    }
+    if (!attacker.alive) {
+      this.vfx.floatingText(attacker.center.x, attacker.center.y, "ПАЛ", 0xc45a4a);
+    }
+    if (result.castBroken) this.showCastInterrupted(attacker);
   }
 
   /** DoT potency (урон/сек): плоский ability% + aspect%, без крита на наложении. */
@@ -2373,6 +2513,9 @@ export class Battle {
         });
         this.vfx.floatingText(attacker.center.x, attacker.center.y - 24, "ИНЕЙ", 0xa8e6ff);
         void this.vfx.frostArmorProc(attacker.center.x, attacker.center.y);
+      }
+      if (result.thornsBase && result.thornsBase > 0) {
+        this.applyBeastHideThorns(target, attacker, result.thornsBase);
       }
       if (result.outcome === "parried") {
         this.applyParryRiposte(target, attacker);

@@ -2,7 +2,7 @@
 description: Пачка новых способностей одного аспекта Soul Split. По умолчанию 10, названия придумывает генератор.
 ---
 
-Прочитай и выполни скилл create-ability: `.cursor/skills/create-ability/SKILL.md`, плюс `aspects.md` и `format.md` рядом с ним.
+Прочитай и выполни скилл create-ability: `.cursor/skills/create-ability/SKILL.md`, плюс `aspects.md`, `format.md` и `naming.md` рядом с ним.
 
 Режим - **пачка** из этого скилла.
 

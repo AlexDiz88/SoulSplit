@@ -15,7 +15,7 @@ import windGustIconUrl from "../../assets/art/skills/wind_gust.png";
 import windSpeedIconUrl from "../../assets/art/skills/wind_speed.png";
 import squallIconUrl from "../../assets/art/skills/squall.png";
 import dustVeilIconUrl from "../../assets/art/skills/dust_veil.png";
-import airPocketIconUrl from "../../assets/art/skills/air_pocket.png";
+import airVeilIconUrl from "../../assets/art/skills/air_veil.png";
 import tornadoIconUrl from "../../assets/art/skills/tornado.png";
 import darkArrowIconUrl from "../../assets/art/skills/dark_arrow.png";
 import behindBacksIconUrl from "../../assets/art/skills/behind_backs.png";
@@ -25,6 +25,12 @@ import rejuvenationIconUrl from "../../assets/art/skills/rejuvenation.png";
 import rootGraspIconUrl from "../../assets/art/skills/root_grasp.png";
 import poisonBushIconUrl from "../../assets/art/skills/poison_bush.png";
 import arcaneMissilesIconUrl from "../../assets/art/skills/arcane_missiles.png";
+import beastBiteIconUrl from "../../assets/art/skills/beast_bite.png";
+import clawSweepIconUrl from "../../assets/art/skills/claw_sweep.png";
+import pounceIconUrl from "../../assets/art/skills/pounce.png";
+import packRoarIconUrl from "../../assets/art/skills/pack_roar.png";
+import beastHideIconUrl from "../../assets/art/skills/beast_hide.png";
+import boarSpiritIconUrl from "../../assets/art/skills/boar_spirit.png";
 import type { AbilityId } from "../types";
 
 /** Круглый плейсхолдер пустого слота панели способностей. */
@@ -49,7 +55,7 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   wind_speed: windSpeedIconUrl,
   squall: squallIconUrl,
   dust_veil: dustVeilIconUrl,
-  air_pocket: airPocketIconUrl,
+  air_veil: airVeilIconUrl,
   tornado: tornadoIconUrl,
   dark_arrow: darkArrowIconUrl,
   behind_backs: behindBacksIconUrl,
@@ -58,4 +64,10 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   root_grasp: rootGraspIconUrl,
   poison_bush: poisonBushIconUrl,
   arcane_missiles: arcaneMissilesIconUrl,
+  beast_bite: beastBiteIconUrl,
+  claw_sweep: clawSweepIconUrl,
+  pounce: pounceIconUrl,
+  pack_roar: packRoarIconUrl,
+  beast_hide: beastHideIconUrl,
+  boar_spirit: boarSpiritIconUrl,
 };

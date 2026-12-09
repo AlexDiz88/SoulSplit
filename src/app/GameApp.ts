@@ -29,6 +29,7 @@ import {
   type NewHeroOptions,
 } from "../meta/heroProfile";
 import { rollVictoryLoot, victoryXp } from "../meta/loot";
+import { MAX_HERO_LEVEL, xpToNextLevel } from "../meta/progression";
 import {
   clearSlot,
   listSaveSlots,
@@ -194,6 +195,7 @@ export class GameApp {
       onLocation: (id) => this.onTownLocation(id),
       onStash: () => this.toggleTownStash(),
       onAddTestGold: () => this.addTestGold(),
+      onAddTestXpToLevel: () => this.addTestXpToNextLevel(),
       onDebugAdvanceTime: () => this.debugAdvanceWorldTime(),
       onOpenLoadoutPick: () => this.openLoadoutPickManual(),
     });
@@ -825,6 +827,26 @@ export class GameApp {
     if (this.healer.isOpen()) this.healer.show(this.state);
     if (this.tavern.isOpen()) this.tavern.refresh(this.hubUnit);
     this.hud.showToast("+1000 золота");
+  }
+
+  /** Тест: ровно столько XP, сколько нужно до следующего уровня. */
+  private addTestXpToNextLevel(): void {
+    if (this.screen !== "hub" || !this.state) return;
+    if (this.blockIfFireplaceResting()) return;
+    const hero = this.state.hero;
+    if (hero.level >= MAX_HERO_LEVEL) return;
+    const need = xpToNextLevel(hero.level);
+    const amount = Math.max(1, need - hero.xp);
+    const result = addXpToProfile(hero, amount);
+    this.state.unlockedRegions = syncUnlockedRegions(hero.level, this.state.unlockedRegions);
+    this.rebuildHubUnit();
+    this.persist();
+    this.hub.show(this.state);
+    if (this.tavern.isOpen()) this.tavern.refresh(this.hubUnit);
+    this.noteNewRegions();
+    if (result.leveled && hasPendingLoadoutPicks(hero)) {
+      this.openLoadoutPickManual();
+    }
   }
 
   /** Debug: +N часов к текущему времени. */

@@ -56,10 +56,10 @@ export function squallCells(origin: GridPos): GridPos[] {
 }
 
 /**
- * Воздушный карман: клик + влево/вправо + ближе к герою (row+1).
+ * Воздушная завеса: клик + влево/вправо + ближе к герою (row+1).
  * Клетки за краем игнорируются.
  */
-export function airPocketCells(origin: GridPos): GridPos[] {
+export function airVeilCells(origin: GridPos): GridPos[] {
   const deltas = [
     { col: 0, row: 0 },
     { col: -1, row: 0 },
@@ -86,6 +86,29 @@ export function poisonBushCells(origin: GridPos): GridPos[] {
   for (const d of deltas) {
     const p = { col: origin.col + d.col, row: origin.row + d.row };
     if (inBounds(p)) out.push(p);
+  }
+  return out;
+}
+
+/** Взмах когтей: клик (полный урон) + соседи слева/справа на том же ряду. */
+export function clawSweepCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  const out: { pos: GridPos; full: boolean }[] = [];
+  if (inBounds(origin)) out.push({ pos: { ...origin }, full: true });
+  for (const dc of [-1, 1]) {
+    const pos = { col: origin.col + dc, row: origin.row };
+    if (inBounds(pos)) out.push({ pos, full: false });
+  }
+  return out;
+}
+
+/**
+ * Дух вепря: весь столбец клика, от ближнего ряда (row 3) к дальнему (row 0).
+ */
+export function boarSpiritColumn(col: number): GridPos[] {
+  const out: GridPos[] = [];
+  if (col < 0 || col >= GRID_SIZE) return out;
+  for (let row = GRID_SIZE - 1; row >= 0; row--) {
+    out.push({ col, row });
   }
   return out;
 }

@@ -1062,8 +1062,8 @@ export class Unit {
     return GRID_SIZE - this.pos.row;
   }
 
-  /** Множитель входящего урона от пассивок и глобальных эффектов. */
-  incomingDamageMult(): number {
+  /** Множитель входящего урона от пассивок, статусов и глобальных эффектов. */
+  incomingDamageMult(opts?: { ignoreBeastHide?: boolean }): number {
     let m = this.metaCombatMods.damageTakenMult;
     for (const id of this.abilities) {
       if (!id) continue;
@@ -1072,7 +1072,44 @@ export class Unit {
       if (mult == null || def.targetMode !== "passive") continue;
       if (this.rowDistance() > 1) m *= mult;
     }
+    const prey = this.statuses.find((s) => s.kind === "prey_mark");
+    if (prey) m *= 1 + prey.potency;
+    if (!opts?.ignoreBeastHide) {
+      const hide = this.statuses.find((s) => s.kind === "beast_hide");
+      if (hide) m *= hide.potency;
+    }
     return m;
+  }
+
+  /**
+   * Есть ли дебафф на цели.
+   * По умолчанию без DoT; `includeDot: true` - любой дебафф включая кровотечение/горение/яд.
+   */
+  hasAnyDebuff(opts?: { includeDot?: boolean }): boolean {
+    const includeDot = opts?.includeDot ?? false;
+    for (const s of this.statuses) {
+      const isDot =
+        s.kind === "bleed" ||
+        s.kind === "burn" ||
+        s.kind === "poison" ||
+        (s.kind === "freeze" && s.potency > 0);
+      if (isDot && !includeDot) continue;
+      if (
+        s.kind === "stun" ||
+        s.kind === "root" ||
+        s.kind === "freeze" ||
+        s.kind === "chill" ||
+        s.kind === "fragile" ||
+        s.kind === "atk_debuff" ||
+        s.kind === "slow" ||
+        s.kind === "blind" ||
+        s.kind === "prey_mark" ||
+        isDot
+      ) {
+        return true;
+      }
+    }
+    return false;
   }
 
   applyDamage(
@@ -1093,6 +1130,8 @@ export class Unit {
     parried?: boolean;
     blocked?: boolean;
     blockedAmount?: number;
+    /** Урон до снижения шкуры зверя (для возврата атакующему). */
+    thornsBase?: number;
   } {
     if (!this.alive) {
       return { dealt: 0, absorbed: 0, castBroken: false, outcome: "none" };
@@ -1135,8 +1174,10 @@ export class Unit {
     }
 
     const wasCasting = this.cast !== null || this.channel !== null;
+    const hide = this.statuses.find((s) => s.kind === "beast_hide");
     let dmg = Math.round(
-      mitigateIncoming(incoming, this.sheet, packet.channel) * this.incomingDamageMult(),
+      mitigateIncoming(incoming, this.sheet, packet.channel) *
+        this.incomingDamageMult({ ignoreBeastHide: !!hide }),
     );
     if (!packet.isDot) {
       const fragile = this.statuses.find((s) => s.kind === "fragile");
@@ -1144,6 +1185,11 @@ export class Unit {
         dmg = Math.round(dmg * (1 + fragile.potency));
         this.clearStatus("fragile");
       }
+    }
+    let thornsBase: number | undefined;
+    if (hide && !packet.isDot && !packet.isRiposte) {
+      thornsBase = dmg;
+      dmg = Math.round(dmg * hide.potency);
     }
     let absorbed = 0;
     const shield = this.statuses.find((s) => s.kind === "shield");
@@ -1170,6 +1216,7 @@ export class Unit {
       outcome,
       blocked: outcome === "blocked",
       blockedAmount: blockedAmount > 0 ? blockedAmount : undefined,
+      thornsBase,
     };
   }
 

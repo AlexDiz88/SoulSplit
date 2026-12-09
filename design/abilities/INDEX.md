@@ -21,7 +21,7 @@
 | ice_shackles | ice | Ледяные оковы | Лёд | цель | без урона, цель заморожена на месте на 2.2 с | отказ | `src/abilities/abilityDefs/ice/ice_shackles.ts` |
 | rime_cage | ice | Инеевая клеть | Лёд | зона | без урона, клик и крест: заморозка на месте на 1.8 с | отказ | `src/abilities/abilityDefs/ice/rime_cage.ts` |
 | frost_armor | ice | Морозная броня | Лёд | на себя | на себя 6 с: каждый мили-удар по герою - скорость атаки бьющего -60% на 3 с | одобрено | `src/abilities/abilityDefs/ice/frost_armor.ts` |
-| crystal_cage | ice | Кристальная клетка | Лёд | цель | цель: заморозка 3 с (блок атак/кастов/хода) + 8 льда/с; после - Охлаждение 5 с, скорость атаки и каста -75%; кд 12 с | одобрено | `src/abilities/abilityDefs/ice/crystal_cage.ts` |
+| crystal_cage | ice | Кристальная клеть | Лёд | цель | цель: заморозка 3 с (блок атак/кастов/хода) + 8 льда/с; после - Охлаждение 5 с, скорость атаки и каста -75%; кд 12 с | одобрено | `src/abilities/abilityDefs/ice/crystal_cage.ts` |
 | frost_breath | ice | Морозное дыхание | Лёд | зона | зона Т только с 1 ряда: 3 клетки вперёд + бока на 3-м; 12 льда + заморозка 1.5 с (блок всех действий); кд 6 с | одобрено | `src/abilities/abilityDefs/ice/frost_breath.ts` |
 | fireball | fire | Огненный шар | Огонь | цель | 42 урона + горение 8/с на 4 с | одобрено | `src/abilities/abilityDefs/fire/fireball.ts` |
 | flame_cone | fire | Дыхание дракона | Огонь | зона | клик ряд 1: 40 в клик, 22 в до 3 клеток выше | одобрено | `src/abilities/abilityDefs/fire/flame_cone.ts` |
@@ -39,8 +39,12 @@
 | wind_speed | air | Скорость ветра | Воздух | на себя | без урона, скорость атаки +25% на 5 с | одобрено | `src/abilities/abilityDefs/air/wind_speed.ts` |
 | squall | air | Шквал | Воздух | зона | клик пустой, 34 урона воздуха на 4 клетках крестом | одобрено | `src/abilities/abilityDefs/air/squall.ts` |
 | dust_veil | air | Пыльная пелена | Воздух | все враги | без урона, скорость атаки всех врагов -30% на 4 с | отказ | `src/abilities/abilityDefs/air/dust_veil.ts` |
-| air_pocket | air | Воздушный карман | Воздух | зона | без урона, скорость атаки -35% на 5 с на клике и 3 соседних | под вопросом | `src/abilities/abilityDefs/air/air_pocket.ts` |
+| air_veil | air | Воздушная завеса | Воздух | зона | без урона, скорость атаки -35% на 5 с на клике и 3 соседних | под вопросом | `src/abilities/abilityDefs/air/air_veil.ts` |
 | tornado | air | Смерч | Воздух | зона | 10/с воздуха на клетке, 3 стоянки по 3 с, сам прыгает на случайного соседа | одобрено | `src/abilities/abilityDefs/air/tornado.ts` |
+| wind_cloak | air | Плащ ветра | Воздух | на себя | на себя 6 с: первый удар по герою отбрасывает бьющего на 1 шаг дальше и скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/air/wind_cloak.ts` |
+| wind_pillar | air | Ветряной столб | Воздух | зона | зона: столбец через клик 36/24/24/24 воздуха | черновик | `src/abilities/abilityDefs/air/wind_pillar.ts` |
+| wind_draw | air | Притяжение | Воздух | цель | цель: 36 воздуха + сдвиг на 1 шаг ближе к герою (если место свободно) | черновик | `src/abilities/abilityDefs/air/wind_draw.ts` |
+| dust_storm | air | Пыльная буря | Воздух | все враги | каст 2.5 с, кд 14 с: 14 воздуха всем + скорость атаки всех врагов -30% на 3 с | черновик | `src/abilities/abilityDefs/air/dust_storm.ts` |
 | dark_arrow | enemies | Стрела тьмы | враги | герой | 44 урона по герою после подготовки 2 с; пока готовит, автоатаки нет и шкала стоит; после каста кулдаун автоатаки с нуля; каст срывают только молчание/контрзаклинание или сдвиг с клетки | одобрено | `src/abilities/abilityDefs/enemies/dark_arrow.ts` |
 | order | enemies | Приказ | враги | союзник | без урона, урон атаки союзника +20% на 5 с | одобрено | `src/abilities/abilityDefs/enemies/order.ts` |
 | behind_backs | enemies | За спинами | враги | пассив | без урона, вне 1 ряда входящий урон -50% | одобрено | `src/abilities/abilityDefs/enemies/behind_backs.ts` |
@@ -50,22 +54,61 @@
 | poison_bush | nature | Ядовитый куст | Природа | зона | клик пустой, яд 8/с на 4 с на 4 диагоналях | одобрено | `src/abilities/abilityDefs/nature/poison_bush.ts` |
 | thunder_strike | lightning | Громовой удар | Молния | цель | 40 урона молнии + 1 стак шока (любая Молния +15%/стак, до 3), 5 с | черновик | `src/abilities/abilityDefs/lightning/thunder_strike.ts` |
 | overload | lightning | Перегрузка | Молния | на себя | без урона, следующая молния с уроном +50%, 6 с, один каст | черновик | `src/abilities/abilityDefs/lightning/overload.ts` |
-| arc_fork | lightning | Дуговая вилка | Молния | зона | 40/28/28 + 1 стак шока на каждую цель; вилка вдаль, на 4-м ряду - к герою | черновик | `src/abilities/abilityDefs/lightning/arc_fork.ts` |
+| arc_split | lightning | Дуговой раскол | Молния | зона | 40/28/28 + 1 стак шока на каждую цель; раскол вдаль, на 4-м ряду - к герою | черновик | `src/abilities/abilityDefs/lightning/arc_split.ts` |
 | storm_front | lightning | Грозовой фронт | Молния | все враги | 24 урона всем + 1 стак шока на каждого (любая Молния +15%/стак, до 3) | отказ | `src/abilities/abilityDefs/lightning/storm_front.ts` |
 | chain_lightning | lightning | Цепная молния | Молния | цель | база 36, до 4 целей, прыжок манхэттен 1, урон 100/75/50/25% | черновик | `src/abilities/abilityDefs/lightning/chain_lightning.ts` |
 | phantom_shot | illusion | Призрачный выстрел | Иллюзии | цель | 38 эфир + следующая автоатака врага промах | черновик | `src/abilities/abilityDefs/illusion/phantom_shot.ts` |
 | image_reflect | illusion | Отражение образа | Иллюзии | на себя | 5 с, первый удар по герою без урона и без эффектов, 1 раз | черновик | `src/abilities/abilityDefs/illusion/image_reflect.ts` |
 | ether_breach | illusion | Эфирный разлом | Иллюзии | зона | клик пустой, 34 эфир на кресте вокруг | черновик | `src/abilities/abilityDefs/illusion/ether_breach.ts` |
 | mirage_ripple | illusion | Зыбь миражей | Иллюзии | все враги | 22 эфир всем + скорость атаки -25% на 4 с | черновик | `src/abilities/abilityDefs/illusion/mirage_ripple.ts` |
-| blind_spot_strike | illusion | Удар слепого пятна | Иллюзии | цель | 36 эфир по цели + 22 эфир одному соседу манхэттен 1 | черновик | `src/abilities/abilityDefs/illusion/blind_spot_strike.ts` |
-| beast_bite | beast | Звериный укус | Дух Зверя | цель | 42 физ + метка добычи: Дух Зверя +25% по цели, 6 с | черновик | `src/abilities/abilityDefs/beast/beast_bite.ts` |
-| beast_hide | beast | Шкура зверя | Дух Зверя | на себя | щит 52 на 5 с, без урона по врагам | черновик | `src/abilities/abilityDefs/beast/beast_hide.ts` |
-| claw_sweep | beast | Когтистый взмах | Дух Зверя | зона | клик: 40 в клике, 26 на двух соседях по горизонтали | черновик | `src/abilities/abilityDefs/beast/claw_sweep.ts` |
-| pack_roar | beast | Рев стаи | Дух Зверя | все враги | 20 физ всем + урон атаки врагов -25% на 4 с | черновик | `src/abilities/abilityDefs/beast/pack_roar.ts` |
-| pounce | beast | Прыжок на добычу | Дух Зверя | цель | 34 физ по цели, 52 если метка добычи зверя | черновик | `src/abilities/abilityDefs/beast/pounce.ts` |
+| blindside | illusion | Удар вслепую | Иллюзии | цель | 36 эфир по цели + 22 эфир одному соседу манхэттен 1 | черновик | `src/abilities/abilityDefs/illusion/blindside.ts` |
+| beast_bite | beast | Укус зверя | Дух Зверя | цель | 42 физ + метка добычи: входящий урон цели +25%, 6 с | одобрено | `src/abilities/abilityDefs/beast/beast_bite.ts` |
+| beast_hide | beast | Шкура зверя | Дух Зверя | на себя | 5 с: входящий урон -35%, возврат 10% урона до снижения, кд 16 с | одобрено | `src/abilities/abilityDefs/beast/beast_hide.ts` |
+| claw_sweep | beast | Взмах когтей | Дух Зверя | зона | клик: 40 в клике, 26 на двух соседях по горизонтали, кд 8 с | одобрено | `src/abilities/abilityDefs/beast/claw_sweep.ts` |
+| pack_roar | beast | Рев стаи | Дух Зверя | все враги | 20 физ всем + урон атаки врагов -25% на 3 с | одобрено | `src/abilities/abilityDefs/beast/pack_roar.ts` |
+| pounce | beast | Прыжок на добычу | Дух Зверя | цель | 40 физ + оглушение 1.5 с при любом дебаффе (вкл. DoT) | одобрено | `src/abilities/abilityDefs/beast/pounce.ts` |
+| boar_spirit | beast | Дух вепря | Дух Зверя | зона | столбец 1-4: база 36 физ, -15% урона за каждую задетую цель | одобрено | `src/abilities/abilityDefs/beast/boar_spirit.ts` |
+| rending_wound | beast | Рваная рана | Дух Зверя | цель | 28 физ + кровотечение 8/с на 5 с (DoT Духа Зверя, слот школы) | черновик | `src/abilities/abilityDefs/beast/rending_wound.ts` |
+| frenzy | beast | Бешенство | Дух Зверя | на себя | на себя 5 с: скорость атаки +35%, входящий урон +15% (tradeoff) | черновик | `src/abilities/abilityDefs/beast/frenzy.ts` |
+| wolf_spirit | beast | Дух волка | Дух Зверя | на себя | призыв духа волка в свободный слот слева/справа от героя, кд 14 с | черновик | `src/abilities/abilityDefs/beast/wolf_spirit.ts` |
+| harrying | beast | Травля | Дух Зверя | зона | зона: углы вокруг пустого клика; через 1.5 с 24 физ + скорость атаки -25% на 3 с; по цели с меткой добычи +10 | черновик | `src/abilities/abilityDefs/beast/harrying.ts` |
 | arcane_missiles | arcane | Чародейские стрелы | Аркан | цель | канал 3 с: 3 снаряда аркана по 26 урона, раз в 1 с по цели | одобрено | `src/abilities/abilityDefs/arcane/arcane_missiles.ts` |
+| mana_ward | arcane | Манащит | Аркан | на себя | щит 58 на 6 с + восстановление маны 4/с на 6 с, без урона по врагам | черновик | `src/abilities/abilityDefs/arcane/mana_ward.ts` |
+| skew_breach | arcane | Косой разрыв | Аркан | зона | зона: диагональный клин от клика 40/28/28 аркана; по цели с Печатью разрыва +25% урона | черновик | `src/abilities/abilityDefs/arcane/skew_breach.ts` |
+| space_collapse | arcane | Коллапс пространства | Аркан | все враги | каст 2.5 с, кд 14 с: 14 аркана всем + сдвиг на 1 клетку ближе к герою | черновик | `src/abilities/abilityDefs/arcane/space_collapse.ts` |
+| unstable_charge | arcane | Нестабильный заряд | Аркан | цель | цель: 22 аркана + нестабильный урон 8/с на 5 с (DoT Аркана, слот школы) | черновик | `src/abilities/abilityDefs/arcane/unstable_charge.ts` |
+| spatial_shift | arcane | Пространственный сдвиг | Аркан | цель | цель: 36 аркана + телепорт на 1 шаг ближе к герою (если место свободно) | черновик | `src/abilities/abilityDefs/arcane/spatial_shift.ts` |
+| rift_star | arcane | Звезда разлома | Аркан | зона | зона: клик пустой, 4 луча вокруг 26 аркана + прерывание каста на поражённых | черновик | `src/abilities/abilityDefs/arcane/rift_star.ts` |
+| mana_overheat | arcane | Перегрев маны | Аркан | на себя | на себя 6 с: урон способностей Аркана +30%, стоимость маны этих способностей +40% | черновик | `src/abilities/abilityDefs/arcane/mana_overheat.ts` |
+| charged_ring | arcane | Заряженное кольцо | Аркан | зона | зона: клик пустой, кольцо 6 клеток; через 1.8 с 22 аркана; по цели с Печатью разрыва +12 | черновик | `src/abilities/abilityDefs/arcane/charged_ring.ts` |
+| rift_seal | arcane | Печать разрыва | Аркан | цель | цель: без урона, печать 6 с: усиливает Косой разрыв / Заряженное кольцо по цели | черновик | `src/abilities/abilityDefs/arcane/rift_seal.ts` |
 | acid_flask | alchemy | Кислотная склянка | Алхимия | цель | 38 кислота + 8/с кислота 4 с | черновик | `src/abilities/abilityDefs/alchemy/acid_flask.ts` |
 | vitality_elixir | alchemy | Эликсир оживления | Алхимия | на себя | регенерация 10/с на 5 с | черновик | `src/abilities/abilityDefs/alchemy/vitality_elixir.ts` |
-| caustic_pool | alchemy | Едкая лужа | Алхимия | зона | лужа на клике: 30 при появлении + 8/с 4 с на клетке | черновик | `src/abilities/abilityDefs/alchemy/caustic_pool.ts` |
-| corrosive_mist | alchemy | Коррозионный туман | Алхимия | все враги | 22 кислота всем + урон атаки врагов -20% на 4 с | черновик | `src/abilities/abilityDefs/alchemy/corrosive_mist.ts` |
-| catalyst | alchemy | Катализ | Алхимия | цель | 24 кислота; при любом DoT (any_dot) +22 и переплавка в кислоту 8/с | черновик | `src/abilities/abilityDefs/alchemy/catalyst.ts` |
+| resin_mire | alchemy | Смоляная заводь | Алхимия | зона | заводь на клике 5 с: скорость атаки на клетке -35% | черновик | `src/abilities/abilityDefs/alchemy/resin_mire.ts` |
+| somnolent_dust | alchemy | Дремотная пыль | Алхимия | все враги | без урона, урон атаки всех врагов -25% на 4 с | черновик | `src/abilities/abilityDefs/alchemy/somnolent_dust.ts` |
+| catalyst | alchemy | Катализ | Алхимия | цель | 24 кислота; при любом DoT (any_dot) +22 и длительность этого DoT +2 с | черновик | `src/abilities/abilityDefs/alchemy/catalyst.ts` |
+| quicksilver_shell | alchemy | Ртутный панцирь | Алхимия | на себя | щит 58 на 6 с, без урона по врагам | черновик | `src/abilities/abilityDefs/alchemy/quicksilver_shell.ts` |
+| salt_wedge | alchemy | Соляной клин | Алхимия | зона | зона: диагональный клин 34/22/22 кислоты + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/alchemy/salt_wedge.ts` |
+| brittle_vial | alchemy | Хрупкая колба | Алхимия | цель | цель: 26 кислоты + метка Реагент 6 с (для Взрыва реагента / Кольца реакции) | черновик | `src/abilities/abilityDefs/alchemy/brittle_vial.ts` |
+| reagent_burst | alchemy | Взрыв реагента | Алхимия | цель | цель: 24 кислоты; с Реагентом 48 и снятие метки; иначе при any_dot 40 | черновик | `src/abilities/abilityDefs/alchemy/reagent_burst.ts` |
+| reaction_ring | alchemy | Кольцо реакции | Алхимия | зона | зона: клик пустой, кольцо 6 клеток; через 1.6 с 20 кислоты; по цели с Реагентом +14 и снятие метки | черновик | `src/abilities/abilityDefs/alchemy/reaction_ring.ts` |
+| granite_shell | earth | Гранитная оболочка | Земля | на себя | щит 60 на 6 с + входящий урон героя -25% на 6 с, без урона | черновик | `src/abilities/abilityDefs/earth/granite_shell.ts` |
+| stone_spike | earth | Каменный шип | Земля | цель | 42 урона земли + скорость атаки цели -30% на 4 с | черновик | `src/abilities/abilityDefs/earth/stone_spike.ts` |
+| fault_line | earth | Линия разлома | Земля | зона | клик + диагональный клин 38/28/28 + рыхлость 5 с: Земля +25% по цели на клетке | черновик | `src/abilities/abilityDefs/earth/fault_line.ts` |
+| earth_tremor | earth | Сотрясение | Земля | все враги | каст 2.5 с, кд 14 с: 15 урона земли всем + оглушение 1.4 с | черновик | `src/abilities/abilityDefs/earth/earth_tremor.ts` |
+| charged_fissure | earth | Заряженный разлом | Земля | зона | клик пустой, ореол 6 клеток: задержка 1.5 с, 7/с земли 4 с + скорость атаки -20% | черновик | `src/abilities/abilityDefs/earth/charged_fissure.ts` |
+| crumble | earth | Осыпание | Земля | цель | 22 урона земли + рыхлость 6 с: способности Земли по цели +25% урона | черновик | `src/abilities/abilityDefs/earth/crumble.ts` |
+| stone_stance | earth | Каменная стойка | Земля | на себя | на себя 6 с: урон атаки +30%, скорость атаки -25% (tradeoff) | черновик | `src/abilities/abilityDefs/earth/stone_stance.ts` |
+| stone_rampart | earth | Каменный вал | Земля | зона | зона: ряд из 3 клеток, 40 в клике + оглушение 1.2 с, по 28 на соседях | черновик | `src/abilities/abilityDefs/earth/stone_rampart.ts` |
+| rockfall | earth | Обвал | Земля | зона | зона: две пачки по 2 клетки с пропуском через пустой клик; через 1.8 с по 30 земли; по рыхлости +12 | черновик | `src/abilities/abilityDefs/earth/rockfall.ts` |
+| stone_pillar | earth | Каменный столб | Земля | зона | зона: столбец через клик, каст 1.5 с: 36 в клике, по 24 на трёх клетках столбца | черновик | `src/abilities/abilityDefs/earth/stone_pillar.ts` |
+| bone_servant | necromancy | Костяной слуга | Некромантия | на себя | призыв костяного прислужника в слот слева/справа от героя, кд 14 с, до 2 слотов | черновик | `src/abilities/abilityDefs/necromancy/bone_servant.ts` |
+| life_siphon | necromancy | Вытягивание жизни | Некромантия | цель | канал 2.5 с: 5×8 смерти каждые 0.5 с + лечение героя 50% за тик | черновик | `src/abilities/abilityDefs/necromancy/life_siphon.ts` |
+| grave_dust | necromancy | Погребальная пыль | Некромантия | зона | клик пустой, шахматный узор: разложение 8/с на 4 с на четырёх клетках вокруг | черновик | `src/abilities/abilityDefs/necromancy/grave_dust.ts` |
+| grave_whisper | necromancy | Шёпот могилы | Некромантия | все враги | каст 2.5 с, кд 14 с: 14 урона смерти всем + урон атаки всех врагов -30% на 4 с | черновик | `src/abilities/abilityDefs/necromancy/grave_whisper.ts` |
+| devour_minion | necromancy | Пожирание слуги | Некромантия | на себя | поглощает вашего прислужника: лечение 45 + щит 40 на 5 с, без урона врагам | черновик | `src/abilities/abilityDefs/necromancy/devour_minion.ts` |
+| blood_tithe | blood | Дань крови | Кровь | на себя | жертва 12% текущего HP: урон Крови +25% и вампиризм 20% на 6 с | черновик | `src/abilities/abilityDefs/blood/blood_tithe.ts` |
+| open_vein | blood | Вскрытие жилы | Кровь | цель | 36 урона крови + кровотечение 10/с на 5 с | черновик | `src/abilities/abilityDefs/blood/open_vein.ts` |
+| crimson_spray | blood | Багровый веер | Кровь | зона | клик + клин к герою 38/26/26 + кровотечение 8/с 3 с | черновик | `src/abilities/abilityDefs/blood/crimson_spray.ts` |
+| blood_pulse | blood | Пульс крови | Кровь | все враги | каст 2.5 с, кд 14 с: 13 урона крови всем + кровотечение 6/с 3 с | черновик | `src/abilities/abilityDefs/blood/blood_pulse.ts` |
+| scarlet_reap | blood | Жатва алого | Кровь | цель | каст 1.8 с, жертва 8% HP: 52 крови; при кровотечении +50% урона и лечение 30 | черновик | `src/abilities/abilityDefs/blood/scarlet_reap.ts` |
