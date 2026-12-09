@@ -29,6 +29,14 @@
 | bitter_chill | ice | Стужа | Лёд | все враги | каст 2 с, кд 12 с: 12 льда всем + скорость атаки всех врагов -30% на 3 с | черновик | `src/abilities/abilityDefs/ice/bitter_chill.ts` |
 | fireball | fire | Огненный шар | Огонь | цель | 42 урона + горение 8/с на 4 с | одобрено | `src/abilities/abilityDefs/fire/fireball.ts` |
 | flame_cone | fire | Дыхание дракона | Огонь | зона | клик ряд 1: 40 в клик, 22 в до 3 клеток выше | одобрено | `src/abilities/abilityDefs/fire/flame_cone.ts` |
+| flame_carapace | fire | Пламенный панцирь | Огонь | на себя | на себя: щит 58 на 6 с, входящий урон -15%, ответ 12 огня бьющему при ударе | черновик | `src/abilities/abilityDefs/fire/flame_carapace.ts` |
+| heat_brand | fire | Клеймо жара | Огонь | цель | цель: без урона, клеймо 6 с: усиливает Срыв жара / Пепельное кольцо / Падение жара по цели | черновик | `src/abilities/abilityDefs/fire/heat_brand.ts` |
+| heat_rupture | fire | Срыв жара | Огонь | цель | цель: 24 огня; с Клеймом жара 48 + горение 10/с 3 с и снятие; иначе горение 6/с 3 с | черновик | `src/abilities/abilityDefs/fire/heat_rupture.ts` |
+| coal_trail | fire | Угольная тропа | Огонь | зона | зона: диагональ 3 клетки через клик; 18 огня сразу + поле горения 6/с на 4 с | черновик | `src/abilities/abilityDefs/fire/coal_trail.ts` |
+| ash_ring | fire | Пепельное кольцо | Огонь | зона | зона: клик пустой, кольцо 4 клеток; через 1.5 с 22 огня; по клейму +10 | черновик | `src/abilities/abilityDefs/fire/ash_ring.ts` |
+| hellish_heat | fire | Адский зной | Огонь | все враги | все враги: каст 2.5 с, кд 14 с: 14 огня всем; с горением +8 и обновление горения 8/с на 4 с | черновик | `src/abilities/abilityDefs/fire/hellish_heat.ts` |
+| twin_hearth | fire | Двойной очаг | Огонь | зона | зона: клик пустой, два очага через клетку слева и справа; по 34 огня сразу | черновик | `src/abilities/abilityDefs/fire/twin_hearth.ts` |
+| heat_fall | fire | Падение жара | Огонь | зона | зона: одна клетка клика; каст 2 с, через 1 с после каста 62 огня; по клейму +12 | черновик | `src/abilities/abilityDefs/fire/heat_fall.ts` |
 | hammer_throw | light | Бросок молота | Свет | цель | 45 урона + стан 2.2 с, только ближний ряд | одобрено | `src/abilities/abilityDefs/light/hammer_throw.ts` |
 | dawn_barrier | light | Барьер рассвета | Свет | на себя | щит 62 на 6 с + снимает один дебафф с героя, без урона по врагам | черновик | `src/abilities/abilityDefs/light/dawn_barrier.ts` |
 | sanctifying_ray | light | Освящающий луч | Свет | цель | 38 урона света по цели; +20, если на цели любой дебафф (any_debuff) | черновик | `src/abilities/abilityDefs/light/sanctifying_ray.ts` |
