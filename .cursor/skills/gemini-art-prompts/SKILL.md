@@ -132,6 +132,8 @@ Style: STRONGLY stylized 2D game skill icon - hard toon/cel shading with clear f
 
 **Ability icon defaults (LOCKED):** always **3×3 contact sheet**; always the Style Lock above; same ability concept × 9 composition variants; **no steampunk / brass-gear props**.
 
+**In-game skill icons (IMPORTANT):** the shipped UI uses **medallion** icons from skill `art-round-skill` (thick dark ring + jagged aspect aura), **not** this thin white sticker path. For `/art-round-skill`, create-ability icon generation, or regenerating grimoire icons - follow `art-round-skill` (Aspect Palette Lock + Scale Lock). Do not mix the two canons.
+
 ## Creative Freedom Lock (DEFAULT for `portrait` / `unit_card` / enemies / bestiary)
 
 Always include for character sheets unless the user explicitly requested a fixed roster:
