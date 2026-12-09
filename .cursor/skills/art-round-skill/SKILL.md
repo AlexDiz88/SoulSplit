@@ -211,19 +211,25 @@ poison green".
 
 All medallion icons must look the **same size** in UI (grimoire list, skill bar).
 
-1. **Square canvas 1:1.** Circular medallion (or diamond for passives) centered.
-2. **Medallion diameter** ~80-85% of the square - same across icons of an
+1. **Output pixel size (HARD):** final file in `assets/art/skills/{id}.png` is
+   **330×330** (канон / эталон). Allowed range **300×300 – 360×360** only if
+   matching an existing approved ref of that size. **Never** leave
+   512 / 1024 / other huge canvases in the skills folder - if GenerateImage
+   returns a large square, **downscale to 330×330** (high-quality bicubic)
+   before saving over `{id}.png`.
+2. **Square canvas 1:1.** Circular medallion (or diamond for passives) centered.
+3. **Medallion diameter** ~80-85% of the square - same across icons of an
    aspect; leave black/dark corners consistent with approved refs.
-3. **Subject scale:** central effect occupies roughly **55-70%** of the
+4. **Subject scale:** central effect occupies roughly **55-70%** of the
    medallion interior diameter - centered with a clear dark breathing margin
    between silhouette and the thick frame ring. Match approved icons of the
    same aspect when attached.
-4. **Forbidden scale drift:** subject jammed edge-to-edge against the ring;
+5. **Forbidden scale drift:** subject jammed edge-to-edge against the ring;
    oversized glow filling the whole disc; tiny lonely symbol in a huge empty
    circle; different ring thickness vs approved refs.
-5. Thick dark frame ring + thin jagged aspect-colored outer aura - same visual
+6. Thick dark frame ring + thin jagged aspect-colored outer aura - same visual
    weight language as `ability_icon_round_example.png` and the aspect masters.
-6. Bake into Framing / Subject: `scale lock: same medallion size and subject
+7. Bake into Framing / Subject: `scale lock: same medallion size and subject
    padding as attached approved icons; subject not edge-to-edge`.
 
 ### Enemy accent resolution (`враги` / `enemies`)
@@ -508,7 +514,8 @@ Negatives: photorealistic, semi-realistic, 3d, cgi, soft airbrush anime, circula
 
 ## After user approves / corrects style
 
-1. Save crops under `assets/art/skills/{ability_id}.png`.
-2. If replacing the round-icon canon, update `approved/ability_icon_round_example.png` + this skill together.
+1. Save under `assets/art/skills/{ability_id}.png` at **330×330** (range
+   300–360 only when matching a ref). Downscale from GenerateImage output if needed.
+2. If replacing the round-icon canon, update `approved/ability_icon_round_example*.png` + this skill together.
 3. Do not change `gemini-art-prompts` or the enemy portrait Style Bible unless the user explicitly asks.
 4. Do not mass-regenerate old assets unless asked.

@@ -62,6 +62,11 @@
 | ether_breach | illusion | Эфирный разлом | Иллюзии | зона | клик пустой, 34 эфир на кресте вокруг | черновик | `src/abilities/abilityDefs/illusion/ether_breach.ts` |
 | mirage_ripple | illusion | Зыбь миражей | Иллюзии | все враги | 22 эфир всем + скорость атаки -25% на 4 с | черновик | `src/abilities/abilityDefs/illusion/mirage_ripple.ts` |
 | blindside | illusion | Удар вслепую | Иллюзии | цель | 36 эфир по цели + 22 эфир одному соседу манхэттен 1 | черновик | `src/abilities/abilityDefs/illusion/blindside.ts` |
+| mirage_seal | illusion | Печать миража | Иллюзии | цель | цель: без урона, печать 6 с: усиливает Срыв облика / Ореол лжи по цели | черновик | `src/abilities/abilityDefs/illusion/mirage_seal.ts` |
+| guise_shatter | illusion | Срыв облика | Иллюзии | цель | цель: 26 эфир; с Печатью миража 50 и снятие метки | черновик | `src/abilities/abilityDefs/illusion/guise_shatter.ts` |
+| lie_halo | illusion | Ореол лжи | Иллюзии | зона | зона: клик пустой, кольцо 6 клеток 22 эфир + точность автоатак -30% на 3 с; по печати +10 | черновик | `src/abilities/abilityDefs/illusion/lie_halo.ts` |
+| deceit_veil | illusion | Завеса обмана | Иллюзии | на себя | на себя 5 с: точность автоатак по герою снижена на 35% | черновик | `src/abilities/abilityDefs/illusion/deceit_veil.ts` |
+| phantom_choir | illusion | Хор призраков | Иллюзии | все враги | каст 2.5 с, кд 14 с: 14 эфир всем + следующая автоатака каждого промах | черновик | `src/abilities/abilityDefs/illusion/phantom_choir.ts` |
 | beast_bite | beast | Укус зверя | Дух Зверя | цель | 42 физ + метка добычи: входящий урон цели +25%, 6 с | одобрено | `src/abilities/abilityDefs/beast/beast_bite.ts` |
 | beast_hide | beast | Шкура зверя | Дух Зверя | на себя | 5 с: входящий урон -35%, возврат 10% урона до снижения, кд 16 с | одобрено | `src/abilities/abilityDefs/beast/beast_hide.ts` |
 | claw_sweep | beast | Взмах когтей | Дух Зверя | зона | клик: 40 в клике, 26 на двух соседях по горизонтали, кд 8 с | одобрено | `src/abilities/abilityDefs/beast/claw_sweep.ts` |
@@ -112,3 +117,14 @@
 | crimson_spray | blood | Багровый веер | Кровь | зона | клик + клин к герою 38/26/26 + кровотечение 8/с 3 с | черновик | `src/abilities/abilityDefs/blood/crimson_spray.ts` |
 | blood_pulse | blood | Пульс крови | Кровь | все враги | каст 2.5 с, кд 14 с: 13 урона крови всем + кровотечение 6/с 3 с | черновик | `src/abilities/abilityDefs/blood/blood_pulse.ts` |
 | scarlet_reap | blood | Жатва алого | Кровь | цель | каст 1.8 с, жертва 8% HP: 52 крови; при кровотечении +50% урона и лечение 30 | черновик | `src/abilities/abilityDefs/blood/scarlet_reap.ts` |
+| evil_eye | witchcraft | Сглаз | Колдовство | цель | цель: 38 порча + урон атаки цели снижен на 30% на 4 с | черновик | `src/abilities/abilityDefs/witchcraft/evil_eye.ts` |
+| mana_offering | witchcraft | Жертва маны | Колдовство | на себя | на себя: дополнительно 30 маны, лечение 45, без урона врагам | черновик | `src/abilities/abilityDefs/witchcraft/mana_offering.ts` |
+| rot_seal | witchcraft | Гнилая печать | Колдовство | цель | цель: без урона, печать 6 с: усиливает Срыв порчи / Перенос порчи / Чумную полосу | черновик | `src/abilities/abilityDefs/witchcraft/rot_seal.ts` |
+| curse_rupture | witchcraft | Срыв порчи | Колдовство | цель | цель: 26 порча; с Гнилой печатью 52 и снятие; иначе при any_debuff 36 | черновик | `src/abilities/abilityDefs/witchcraft/curse_rupture.ts` |
+| skew_hex | witchcraft | Косое проклятие | Колдовство | зона | зона: диагональный клин от клика 36/24/24 порчи + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/witchcraft/skew_hex.ts` |
+| twin_bonds | witchcraft | Узы двоих | Колдовство | цель | цель: 20 порча + связь с соседом 5 с: 40% входящего урона зеркалится на связанного | черновик | `src/abilities/abilityDefs/witchcraft/twin_bonds.ts` |
+| blight_whisper | witchcraft | Шепот порчи | Колдовство | все враги | каст 2.5 с, кд 14 с: 14 порча всем + урон атаки всех врагов -25% на 4 с | черновик | `src/abilities/abilityDefs/witchcraft/blight_whisper.ts` |
+| hex_field | witchcraft | Поле сглаза | Колдовство | зона | зона: углы вокруг пустого клика; через 1.5 с 22 порча + точность автоатак -30% на 3 с | черновик | `src/abilities/abilityDefs/witchcraft/hex_field.ts` |
+| plague_band | witchcraft | Чумная полоса | Колдовство | зона | зона: ряд из 3 30/20/20 порчи + порча 6/с на 3 с; по Гнилой печати +10 | черновик | `src/abilities/abilityDefs/witchcraft/plague_band.ts` |
+| blight_transfer | witchcraft | Перенос порчи | Колдовство | цель | цель: 28 порча; с Гнилой печатью - снять и перенести на соседа манхэттен ≤2 с +18 | черновик | `src/abilities/abilityDefs/witchcraft/blight_transfer.ts` |
+
