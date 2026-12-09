@@ -202,4 +202,14 @@
 | saw_strip | mechanics | Пильная полоса | Механика | зона | зона: ряд из 3 через клик - поле 4 с: 7 механика/с | черновик | `src/abilities/abilityDefs/mechanics/saw_strip.ts` |
 | magnetic_clamp | mechanics | Магнитная клешня | Механика | цель | цель: 24 механика + цель не может сменить клетку на 2.5 с | черновик | `src/abilities/abilityDefs/mechanics/magnetic_clamp.ts` |
 | emp_pulse | mechanics | Импульс разряда | Механика | все враги | каст 2.5 с, кд 14 с: 12 механика всем + прерывание каста + точность -25% на 3 с | черновик | `src/abilities/abilityDefs/mechanics/emp_pulse.ts` |
+| true_shot | hunt | Верный выстрел | Охота | цель | цель: 42 физ | черновик | `src/abilities/abilityDefs/hunt/true_shot.ts` |
+| hunter_mark | hunt | Метка охотника | Охота | цель | цель: без урона, метка 6 с: усиливает Срыв добычи / Косой град / Тихую петлю по цели | черновик | `src/abilities/abilityDefs/hunt/hunter_mark.ts` |
+| quarry_break | hunt | Срыв добычи | Охота | цель | цель: 26 физ; с Меткой охотника 52 и снятие метки | черновик | `src/abilities/abilityDefs/hunt/quarry_break.ts` |
+| steel_snare | hunt | Стальной капкан | Охота | зона | зона: клик - капкан 10 с; при входе врага 28 физ + обездвиживание 1.5 с, капкан сгорает | черновик | `src/abilities/abilityDefs/hunt/steel_snare.ts` |
+| hunting_hound | hunt | Гончая | Охота | на себя | на себя: призыв гончей в свободный слот (приоритет слева); автоатака 14 физ каждые 1.6 с | черновик | `src/abilities/abilityDefs/hunt/hunting_hound.ts` |
+| skew_hail | hunt | Косой град | Охота | зона | зона: диагональ 3 клетки через клик; 22 физ; по Метке охотника +8 | черновик | `src/abilities/abilityDefs/hunt/skew_hail.ts` |
+| drive_call | hunt | Загон | Охота | все враги | все враги: каст 2.5 с, кд 14 с: 14 физ всем + скорость атаки всех врагов -25% на 3 с | черновик | `src/abilities/abilityDefs/hunt/drive_call.ts` |
+| hunter_fervor | hunt | Охотничий жар | Охота | на себя | на себя: урон атаки повышен на 30% на 5 с, без урона по врагам | черновик | `src/abilities/abilityDefs/hunt/hunter_fervor.ts` |
+| silent_noose | hunt | Тихая петля | Охота | зона | зона: клик пустой, 4 угла вокруг; через 2 с 24 физ + скорость атаки -25% на 3 с; по метке +8 | черновик | `src/abilities/abilityDefs/hunt/silent_noose.ts` |
+| counter_shot | hunt | Ответный выстрел | Охота | на себя | на себя: 6 с; первый удар по герою - ответ 28 физ по бьющему, затем эффект спадает | черновик | `src/abilities/abilityDefs/hunt/counter_shot.ts` |
 
