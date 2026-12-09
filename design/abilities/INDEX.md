@@ -212,4 +212,14 @@
 | hunter_fervor | hunt | Охотничий жар | Охота | на себя | на себя: урон атаки повышен на 30% на 5 с, без урона по врагам | черновик | `src/abilities/abilityDefs/hunt/hunter_fervor.ts` |
 | silent_noose | hunt | Тихая петля | Охота | зона | зона: клик пустой, 4 угла вокруг; через 2 с 24 физ + скорость атаки -25% на 3 с; по метке +8 | черновик | `src/abilities/abilityDefs/hunt/silent_noose.ts` |
 | counter_shot | hunt | Ответный выстрел | Охота | на себя | на себя: 6 с; первый удар по герою - ответ 28 физ по бьющему, затем эффект спадает | черновик | `src/abilities/abilityDefs/hunt/counter_shot.ts` |
+| dark_spike | dark | Шип тьмы | Тьма | цель | цель: 40 тьмы | черновик | `src/abilities/abilityDefs/dark/dark_spike.ts` |
+| gloom_seal | dark | Печать мрака | Тьма | цель | цель: без урона, печать 6 с: усиливает Срыв мрака / Клин затмения / Трясину пустоты по цели | черновик | `src/abilities/abilityDefs/dark/gloom_seal.ts` |
+| gloom_rupture | dark | Срыв мрака | Тьма | цель | цель: 26 тьмы; с Печатью мрака 52 и снятие печати | черновик | `src/abilities/abilityDefs/dark/gloom_rupture.ts` |
+| incorporeal | dark | Бестелесность | Тьма | на себя | на себя: входящий урон снижен на 35% на 5 с, без урона по врагам | черновик | `src/abilities/abilityDefs/dark/incorporeal.ts` |
+| black_terror | dark | Чёрный ужас | Тьма | все враги | все враги: каст 2.5 с, кд 14 с: 14 тьмы всем + урон атаки всех врагов -30% на 4 с | черновик | `src/abilities/abilityDefs/dark/black_terror.ts` |
+| gloom_veil | dark | Пелена мрака | Тьма | зона | зона: клик пустой, кольцо 4 клеток; без урона, скорость атаки -35% на 4 с | черновик | `src/abilities/abilityDefs/dark/gloom_veil.ts` |
+| eclipse_wedge | dark | Клин затмения | Тьма | зона | зона: клин 3 клетки от клика вдаль; 28/18/18 тьмы; по Печати мрака +8 | черновик | `src/abilities/abilityDefs/dark/eclipse_wedge.ts` |
+| umbral_harvest | dark | Теневая жатва | Тьма | цель | цель: 30 тьмы + лечение героя 15 | черновик | `src/abilities/abilityDefs/dark/umbral_harvest.ts` |
+| void_mire | dark | Трясина пустоты | Тьма | зона | зона: столбец 3 клетки через клик; через 1.5 с 22 тьмы + обездвиживание 1.2 с; по печати +8 | черновик | `src/abilities/abilityDefs/dark/void_mire.ts` |
+| dark_echo | dark | Отзвук тьмы | Тьма | на себя | на себя: 6 с; первый удар по герою - ответ 26 тьмы бьющему + скорость атаки -25% на 3 с, затем эффект спадает | черновик | `src/abilities/abilityDefs/dark/dark_echo.ts` |
 
