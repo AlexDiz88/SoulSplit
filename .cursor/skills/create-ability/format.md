@@ -262,7 +262,7 @@ export default def;
 
 Блок `combat` черновику **не** пиши. Его добавляют при переносе в бой (вместе с `AbilityId` в `types.ts` и логикой в `Battle.ts`).
 
-Поле `icon` - файл в `assets/art/skills`. Новой способности это копия `no_image.png` под `id.png`. Готовый файл с тем же именем не затирай.
+Поле `icon` - файл в `assets/art/skills/{id}.png`. Новой способности **сразу** рисуй круглую иконку-медальон (канон `art-round-skill`, reference `assets/art/approved/ability_icon_round_example.png`) - в том числе для `"черновик"`. **Не** копируй `no_image.png` как финальный файл. Готовый уникальный арт с тем же именем не затирай.
 
 При **переименовании** способности в ответе всегда пиши английский `id` и имя файла иконки (`sever_artery` / `sever_artery.png`). Вместе с русским именем меняй id везде: деф, INDEX, иконка, VFX, бой. Правило: `.cursor/rules/ability-rename.mdc`.
 

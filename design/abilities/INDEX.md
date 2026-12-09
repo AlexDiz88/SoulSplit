@@ -66,14 +66,14 @@
 | boar_spirit | beast | Дух вепря | Дух Зверя | зона | столбец 1-4: база 36 физ, -15% урона за каждую задетую цель | одобрено | `src/abilities/abilityDefs/beast/boar_spirit.ts` |
 | arcane_missiles | arcane | Чародейские стрелы | Аркан | цель | канал 3 с: 3 снаряда аркана по 26 урона, раз в 1 с по цели | одобрено | `src/abilities/abilityDefs/arcane/arcane_missiles.ts` |
 | mana_ward | arcane | Манащит | Аркан | на себя | щит 58 на 6 с + восстановление маны 4/с на 6 с, без урона по врагам | черновик | `src/abilities/abilityDefs/arcane/mana_ward.ts` |
-| slanted_rift | arcane | Косая щель | Аркан | зона | зона: диагональный клин от клика 40/28/28 аркана; по цели с Печатью разрыва +25% урона | черновик | `src/abilities/abilityDefs/arcane/slanted_rift.ts` |
+| skew_breach | arcane | Косой разрыв | Аркан | зона | зона: диагональный клин от клика 40/28/28 аркана; по цели с Печатью разрыва +25% урона | черновик | `src/abilities/abilityDefs/arcane/skew_breach.ts` |
 | space_collapse | arcane | Коллапс пространства | Аркан | все враги | каст 2.5 с, кд 14 с: 14 аркана всем + сдвиг на 1 клетку ближе к герою | черновик | `src/abilities/abilityDefs/arcane/space_collapse.ts` |
 | unstable_node | arcane | Нестабильный узел | Аркан | цель | цель: 22 аркана + нестабильный урон 8/с на 5 с (DoT Аркана, слот школы) | черновик | `src/abilities/abilityDefs/arcane/unstable_node.ts` |
-| cell_warp | arcane | Сдвиг клетки | Аркан | цель | цель: 36 аркана + телепорт на 1 клетку ближе к герою (если свободна) | черновик | `src/abilities/abilityDefs/arcane/cell_warp.ts` |
+| spatial_shift | arcane | Пространственный сдвиг | Аркан | цель | цель: 36 аркана + телепорт на 1 шаг ближе к герою (если место свободно) | черновик | `src/abilities/abilityDefs/arcane/spatial_shift.ts` |
 | rift_corners | arcane | Углы разлома | Аркан | зона | зона: клик пустой, 4 угла вокруг 26 аркана + прерывание каста на поражённых | черновик | `src/abilities/abilityDefs/arcane/rift_corners.ts` |
 | mana_overheat | arcane | Перегрев маны | Аркан | на себя | на себя 6 с: урон способностей Аркана +30%, стоимость маны этих способностей +40% | черновик | `src/abilities/abilityDefs/arcane/mana_overheat.ts` |
-| charged_rift | arcane | Зарядная щель | Аркан | зона | зона: клик пустой, кольцо 6 клеток; через 1.8 с 22 аркана; по цели с Печатью разрыва +12 | черновик | `src/abilities/abilityDefs/arcane/charged_rift.ts` |
-| rift_seal | arcane | Печать разрыва | Аркан | цель | цель: без урона, печать 6 с: следующая способность Аркана по цели сильнее (Косая щель / Зарядная щель) | черновик | `src/abilities/abilityDefs/arcane/rift_seal.ts` |
+| charged_ring | arcane | Заряженное кольцо | Аркан | зона | зона: клик пустой, кольцо 6 клеток; через 1.8 с 22 аркана; по цели с Печатью разрыва +12 | черновик | `src/abilities/abilityDefs/arcane/charged_ring.ts` |
+| rift_seal | arcane | Печать разрыва | Аркан | цель | цель: без урона, печать 6 с: усиливает Косой разрыв / Заряженное кольцо по цели | черновик | `src/abilities/abilityDefs/arcane/rift_seal.ts` |
 | acid_flask | alchemy | Кислотная склянка | Алхимия | цель | 38 кислота + 8/с кислота 4 с | черновик | `src/abilities/abilityDefs/alchemy/acid_flask.ts` |
 | vitality_elixir | alchemy | Эликсир оживления | Алхимия | на себя | регенерация 10/с на 5 с | черновик | `src/abilities/abilityDefs/alchemy/vitality_elixir.ts` |
 | caustic_pool | alchemy | Едкая лужа | Алхимия | зона | лужа на клике: 30 при появлении + 8/с 4 с на клетке | черновик | `src/abilities/abilityDefs/alchemy/caustic_pool.ts` |
