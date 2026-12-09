@@ -150,7 +150,8 @@ English color words into the prompt, not the hex digits as readable text.
 | молния, lightning, storm | pale storm-yellow / gold arcs (`#e6d36a`) - not cyan |
 | кровь, blood | crimson / dark red (`#d45454`) |
 | аркан, arcane, magic | magenta / arcane violet (`#c45ad4`) |
-| алхимия, alchemy, яд, poison | toxic olive / acid green (`#8aaa55`) |
+| алхимия, alchemy | **multi-potion craft** - NOT mono acid-green. Mix reagent colors by ability (amber oil, crimson tincture, cobalt salt, mercury silver, pale aqua elixir, soot-black powder, soft gold catalyst). Shared language: glass vials, cork, liquid splash, powders, reactions. Jagged aura may pick the motif's main reagent hue. UI chip `#8aaa55` is only a list accent, not an icon lock |
+| яд, poison, toxic (не алхимия) | toxic olive / acid green / bilious yellow-green - только если способность именно **яд** (часто природа / враги), не школа Алхимии |
 | зверь, beast | warm amber / tawny orange (`#d08a45`) |
 | иллюзия, illusion | pale mist blue (`#8eb8d4`) |
 | колдовство, witchcraft | muted violet (`#a57ad4`) |
@@ -166,23 +167,34 @@ English color words into the prompt, not the hex digits as readable text.
 
 Icons of the **same aspect** must read as one family in the grimoire list.
 
-1. **One primary hue family per aspect.** Every icon of that school shares the
-   same main accent (table above). Saturation and value stay in-family with
-   already **одобрено** icons of that aspect when any exist.
-2. **Secondary colors are allowed** only as minority accents for motif (dust,
-   blood flecks, leaf, ember spark). They must **not** become the dominant
-   color of the medallion, jagged aura, or subject fill.
-3. **Never invent a brighter / more neon sibling** of the aspect color
+1. **One primary hue family per aspect** (default). Every icon of that school
+   shares the same main accent (table above). Saturation and value stay
+   in-family with already **одобрено** icons of that aspect when any exist.
+2. **Exception - Алхимия (`alchemy`):** cohesion is **craft language**, not one
+   acid-green hue. Icons may (and should) use **different reagent / potion /
+   material colors** per ability - oils, tinctures, salts, mercury, powders,
+   catalysts. Do **not** force toxic olive / poison green on every alchemy
+   icon. Keep shared framing (medallion, ink, glass/cork/reaction props) and
+   Scale Lock; vary the liquid/material color to fit the card.
+3. **Secondary colors** (for mono-hue aspects): minority accents for motif
+   (dust, blood flecks, leaf, ember spark). They must **not** steal the
+   aspect primary. For alchemy, multiple reagent colors are the point - still
+   avoid neon candy overload and keep one readable dominant color **per icon**.
+4. **Never invent a brighter / more neon sibling** of a locked mono-hue aspect
    (e.g. electric cyan for air when approved icons are silver-grey-blue;
    neon gold for light when approved icons are cream / honey).
-4. **Before drafting**, open 1-3 **одобрено** icons of the same `aspectId`
+5. **Before drafting**, open 1-3 **одобрено** icons of the same `aspectId`
    under `assets/art/skills/` (prefer the oldest approved / most used as
    palette masters). Attach them in Gemini / GenerateImage as palette + scale
-   references together with `ability_icon_round_example.png`.
-5. If the aspect has **no** approved icons yet, use the table row + the round
+   references together with `ability_icon_round_example.png`. For alchemy,
+   attach approved alchemy icons for **scale / glass craft**, not to copy one
+   green onto every new icon.
+6. If the aspect has **no** approved icons yet, use the table row + the round
    example only - still keep saturation restrained (rich, not neon).
-6. Bake into Subject: `aspect palette lock: match attached approved {aspect}
-   icons - same primary accents; secondary motif colors minority only`.
+7. Bake into Subject: `aspect palette lock: match attached approved {aspect}
+   icons - same primary accents; secondary motif colors minority only`
+   (alchemy: `alchemy craft lock: shared glass/reaction framing + scale;
+   reagent color chosen for THIS ability, not mono acid-green`).
 
 Air example (canon refs: `wind_speed.png`, `tornado.png`, `squall.png`): soft
 silver-cyan / cool grey / metallic white sculpted wind - not electric cyan
@@ -190,6 +202,10 @@ energy blobs, not brown-as-primary dust.
 
 Light example (canon ref pattern: `hammer_throw.png`): cream / honey-gold /
 beige / charcoal - not neon yellow.
+
+Alchemy: mixture of materials and potions - amber oil, crimson tincture,
+mercury silver shell, cobalt salt, pale aqua elixir - not "everything is acid
+poison green".
 
 ### Scale / Format Lock (CRITICAL - identical display size)
 
