@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "quicksilver_shell",
   name: "Ртутный панцирь",
   aspectId: "alchemy",
-  status: "черновик",
+  status: "одобрено",
   icon: "quicksilver_shell.png",
   hook: "щит 58 на 6 с, без урона по врагам",
   description:
@@ -19,6 +19,14 @@ const def: AbilityCatalogDef = {
   numbers: [
     "щит поглощает до 58 урона, держится 6 с",
   ],
+  combat: {
+    aspect: "alchemy",
+    glyph: "🛡",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: { shieldAmount: 58, shieldDuration: 6 },
+  },
 };
 
 export default def;

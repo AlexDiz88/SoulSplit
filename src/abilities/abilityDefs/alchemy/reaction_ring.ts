@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "reaction_ring",
   name: "Кольцо реакции",
   aspectId: "alchemy",
-  status: "черновик",
+  status: "одобрено",
   icon: "reaction_ring.png",
   hook: "зона: клик пустой, кольцо 6 клеток; через 1.6 с 20 кислоты; по цели с Реагентом +14 и снятие метки",
   description:
@@ -37,6 +37,14 @@ const def: AbilityCatalogDef = {
       "все A - через 1.6 с: 20 урона кислотой (+14 при Реагенте)",
       "A: (dcol -1, drow -2), (0, -2), (-2, -1), (+1, -1), (-1, +1), (0, +1)",
     ],
+  },
+  combat: {
+    aspect: "alchemy",
+    glyph: "⭕",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: { reactionDelay: 1.6, reactionReagentBonus: 14 },
   },
 };
 

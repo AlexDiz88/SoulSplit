@@ -102,4 +102,32 @@ export const TEX = {
       { t: 0.65, color: "rgba(180, 120, 40, 0.3)" },
       { t: 1, color: "rgba(80, 40, 10, 0)" },
     ]),
+  acidGlow: () =>
+    glowTexture("acidGlow", 128, [
+      { t: 0, color: "rgba(230, 255, 160, 1)" },
+      { t: 0.22, color: "rgba(160, 220, 70, 0.9)" },
+      { t: 0.55, color: "rgba(90, 160, 40, 0.45)" },
+      { t: 0.85, color: "rgba(40, 80, 20, 0.18)" },
+      { t: 1, color: "rgba(10, 30, 5, 0)" },
+    ]),
+  acidCore: () =>
+    glowTexture("acidCore", 64, [
+      { t: 0, color: "rgba(255, 255, 220, 1)" },
+      { t: 0.35, color: "rgba(200, 255, 120, 0.95)" },
+      { t: 0.75, color: "rgba(120, 180, 40, 0.4)" },
+      { t: 1, color: "rgba(60, 100, 20, 0)" },
+    ]),
+  mercuryGlow: () =>
+    glowTexture("mercuryGlow", 128, [
+      { t: 0, color: "rgba(245, 250, 255, 1)" },
+      { t: 0.25, color: "rgba(190, 210, 220, 0.85)" },
+      { t: 0.55, color: "rgba(120, 145, 160, 0.4)" },
+      { t: 1, color: "rgba(40, 50, 60, 0)" },
+    ]),
+  resinGlow: () =>
+    glowTexture("resinGlow", 96, [
+      { t: 0, color: "rgba(90, 50, 20, 0.85)" },
+      { t: 0.4, color: "rgba(60, 30, 10, 0.45)" },
+      { t: 1, color: "rgba(20, 8, 0, 0)" },
+    ]),
 };

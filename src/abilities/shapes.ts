@@ -90,6 +90,42 @@ export function poisonBushCells(origin: GridPos): GridPos[] {
   return out;
 }
 
+/** Соляной клин: клик (полный) + две клетки диагонали (вторичный). */
+export function saltWedgeCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  const deltas = [
+    { col: 0, row: 0, full: true },
+    { col: 0, row: -2, full: false },
+    { col: -1, row: 1, full: false },
+  ];
+  const out: { pos: GridPos; full: boolean }[] = [];
+  for (const d of deltas) {
+    const pos = { col: origin.col + d.col, row: origin.row + d.row };
+    if (inBounds(pos)) out.push({ pos, full: d.full });
+  }
+  return out;
+}
+
+/**
+ * Кольцо реакции: клик без урона, шесть клеток кольца.
+ * Оффсеты из карточки: (-1,-2), (0,-2), (-2,-1), (+1,-1), (-1,+1), (0,+1).
+ */
+export function reactionRingCells(origin: GridPos): GridPos[] {
+  const deltas = [
+    { col: -1, row: -2 },
+    { col: 0, row: -2 },
+    { col: -2, row: -1 },
+    { col: 1, row: -1 },
+    { col: -1, row: 1 },
+    { col: 0, row: 1 },
+  ];
+  const out: GridPos[] = [];
+  for (const d of deltas) {
+    const p = { col: origin.col + d.col, row: origin.row + d.row };
+    if (inBounds(p)) out.push(p);
+  }
+  return out;
+}
+
 /** Взмах когтей: клик (полный урон) + соседи слева/справа на том же ряду. */
 export function clawSweepCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
   const out: { pos: GridPos; full: boolean }[] = [];

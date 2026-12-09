@@ -1092,6 +1092,7 @@ export class Unit {
         s.kind === "bleed" ||
         s.kind === "burn" ||
         s.kind === "poison" ||
+        s.kind === "acid" ||
         (s.kind === "freeze" && s.potency > 0);
       if (isDot && !includeDot) continue;
       if (
@@ -1104,12 +1105,25 @@ export class Unit {
         s.kind === "slow" ||
         s.kind === "blind" ||
         s.kind === "prey_mark" ||
+        s.kind === "reagent" ||
         isDot
       ) {
         return true;
       }
     }
     return false;
+  }
+
+  /** Есть ли любой DoT на цели (`any_dot`). */
+  hasAnyDot(): boolean {
+    return this.statuses.some(
+      (s) =>
+        s.kind === "bleed" ||
+        s.kind === "burn" ||
+        s.kind === "poison" ||
+        s.kind === "acid" ||
+        (s.kind === "freeze" && s.potency > 0),
+    );
   }
 
   applyDamage(
@@ -1308,6 +1322,7 @@ export class Unit {
     const bleed: DotBucket = { amount: 0 };
     const burn: DotBucket = { amount: 0 };
     const poison: DotBucket = { amount: 0 };
+    const acid: DotBucket = { amount: 0 };
     const freezeDot: DotBucket = { amount: 0 };
     const regenBuckets = new Map<string, DotBucket>();
     const ended: StatusEffect[] = [];
@@ -1323,6 +1338,9 @@ export class Unit {
       } else if (s.kind === "poison") {
         poison.amount += s.potency * dt;
         poison.sourceAbilityId = s.sourceAbilityId ?? poison.sourceAbilityId;
+      } else if (s.kind === "acid") {
+        acid.amount += s.potency * dt;
+        acid.sourceAbilityId = s.sourceAbilityId ?? acid.sourceAbilityId;
       } else if (s.kind === "freeze" && s.potency > 0) {
         freezeDot.amount += s.potency * dt;
         freezeDot.sourceAbilityId = s.sourceAbilityId ?? freezeDot.sourceAbilityId;
@@ -1364,6 +1382,7 @@ export class Unit {
     applyDot(bleed, "physical");
     applyDot(burn, "magical");
     applyDot(poison, "magical");
+    applyDot(acid, "magical");
     applyDot(freezeDot, "magical");
 
     for (const dot of dots) this.dotFloatAcc += dot.dealt;
@@ -1373,6 +1392,7 @@ export class Unit {
         s.kind === "bleed" ||
         s.kind === "burn" ||
         s.kind === "poison" ||
+        s.kind === "acid" ||
         (s.kind === "freeze" && s.potency > 0),
     );
     let dotPopup: number | undefined;

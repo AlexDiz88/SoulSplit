@@ -15,6 +15,8 @@ import shadowStrikeIconUrl from "../../assets/art/skills/shadow_strike.png";
 import haloRingIconUrl from "../../assets/art/skills/halo_ring.png";
 import beastBiteIconUrl from "../../assets/art/skills/beast_bite.png";
 import beastHideIconUrl from "../../assets/art/skills/beast_hide.png";
+import acidFlaskIconUrl from "../../assets/art/skills/acid_flask.png";
+import brittleVialIconUrl from "../../assets/art/skills/brittle_vial.png";
 import { ABILITIES, describeAbility } from "../abilities/definitions";
 import { ABILITY_ICON_URLS } from "../art/abilityIcons";
 import type { AbilityId, StatusEffect } from "../types";
@@ -177,6 +179,20 @@ const META: Record<StatusEffect["kind"], CombatStatusMeta> = {
     description: "Входящий урон снижен, часть ударов возвращается атакующему.",
     fallbackIconUrl: beastHideIconUrl,
   },
+  acid: {
+    kind: "acid",
+    polarity: "debuff",
+    name: "Кислота",
+    description: "Периодический магический урон кислотой.",
+    fallbackIconUrl: acidFlaskIconUrl,
+  },
+  reagent: {
+    kind: "reagent",
+    polarity: "debuff",
+    name: "Реагент",
+    description: "Нестабильная метка: усиливает Взрыв реагента и Кольцо реакции.",
+    fallbackIconUrl: brittleVialIconUrl,
+  },
 };
 
 export const STATUS_BUFF_FRAME = 0x5a9e5a;
@@ -238,9 +254,9 @@ export function groupStatusesForDisplay(statuses: StatusEffect[]): StatusDisplay
     for (const m of members) remaining = Math.max(remaining, m.remaining);
     // Предпочитаем запись с DoT / контролем, иначе первую.
     const representative =
-      members.find((m) => m.kind === "poison" || m.kind === "bleed" || m.kind === "burn") ??
+      members.find((m) => m.kind === "poison" || m.kind === "bleed" || m.kind === "burn" || m.kind === "acid") ??
       members.find((m) => m.kind === "freeze" || m.kind === "root" || m.kind === "stun" || m.kind === "blind") ??
-      members.find((m) => m.kind === "chill" || m.kind === "fragile") ??
+      members.find((m) => m.kind === "chill" || m.kind === "fragile" || m.kind === "reagent") ??
       members.find((m) => statusPolarity(m.kind) === "buff") ??
       members[0]!;
     packages.push({ key, polarity, remaining, representative, members });

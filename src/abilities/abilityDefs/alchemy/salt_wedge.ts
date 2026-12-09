@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "salt_wedge",
   name: "Соляной клин",
   aspectId: "alchemy",
-  status: "черновик",
+  status: "одобрено",
   icon: "salt_wedge.png",
   hook: "зона: диагональный клин 34/22/22 кислоты + скорость атаки -25% на 3 с",
   description:
@@ -35,6 +36,18 @@ const def: AbilityCatalogDef = {
       "A - 22 урона + дебафф, (dcol 0, drow -2)",
       "B - 22 урона + дебафф, (dcol -1, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "alchemy",
+    glyph: "🧂",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      zoneSecondaryRatio: 22 / 34,
+      slowDuration: 3,
+      slowPotency: attackSpeedReduceToSlowPotency(0.25),
+    },
   },
 };
 

@@ -55,7 +55,17 @@ export type AbilityId =
   | "pounce"
   | "pack_roar"
   | "beast_hide"
-  | "boar_spirit";
+  | "boar_spirit"
+  | "acid_flask"
+  | "vitality_elixir"
+  | "resin_mire"
+  | "somnolent_dust"
+  | "catalyst"
+  | "quicksilver_shell"
+  | "salt_wedge"
+  | "brittle_vial"
+  | "reagent_burst"
+  | "reaction_ring";
 
 /** enemy - нужна живая цель-враг; cell - одна клетка (можно пустая); zone - форма из клеток; all_enemies - мгновенно по всем; passive - не кастуется. */
 export type TargetMode =
@@ -96,7 +106,9 @@ export interface StatusEffect {
     | "invuln"
     | "blind"
     | "prey_mark"
-    | "beast_hide";
+    | "beast_hide"
+    | "acid"
+    | "reagent";
   remaining: number;
   potency: number;
   /** Способность-источник (для DoT / регена на экране статистики). */
@@ -178,6 +190,25 @@ export interface AbilityEffects {
   frostArmorSlowPotency?: number;
   poisonPerSec?: number;
   poisonDuration?: number;
+  /** Кислота (DoT алхимии), урон/с. */
+  acidPerSec?: number;
+  acidDuration?: number;
+  /** Метка Реагент (для Взрыва реагента / Кольца реакции). */
+  reagentDuration?: number;
+  /** Катализ: доп. урон при any_dot. */
+  catalystBonusDamage?: number;
+  /** Катализ: продление каждого DoT на цели, сек. */
+  catalystDotExtendSec?: number;
+  /** Взрыв реагента: урон при метке Реагент. */
+  reagentMarkedDamage?: number;
+  /** Взрыв реагента: урон при any_dot без метки. */
+  reagentDotDamage?: number;
+  /** Кольцо реакции: задержка до срыва, сек. */
+  reactionDelay?: number;
+  /** Кольцо реакции: доп. урон по цели с Реагентом. */
+  reactionReagentBonus?: number;
+  /** Смоляная заводь: длительность поля на клетке, сек. */
+  mireDuration?: number;
   regenPerSec?: number;
   regenDuration?: number;
   /**

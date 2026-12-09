@@ -31,6 +31,16 @@ import pounceIconUrl from "../../assets/art/skills/pounce.png";
 import packRoarIconUrl from "../../assets/art/skills/pack_roar.png";
 import beastHideIconUrl from "../../assets/art/skills/beast_hide.png";
 import boarSpiritIconUrl from "../../assets/art/skills/boar_spirit.png";
+import acidFlaskIconUrl from "../../assets/art/skills/acid_flask.png";
+import vitalityElixirIconUrl from "../../assets/art/skills/vitality_elixir.png";
+import resinMireIconUrl from "../../assets/art/skills/resin_mire.png";
+import somnolentDustIconUrl from "../../assets/art/skills/somnolent_dust.png";
+import catalystIconUrl from "../../assets/art/skills/catalyst.png";
+import quicksilverShellIconUrl from "../../assets/art/skills/quicksilver_shell.png";
+import saltWedgeIconUrl from "../../assets/art/skills/salt_wedge.png";
+import brittleVialIconUrl from "../../assets/art/skills/brittle_vial.png";
+import reagentBurstIconUrl from "../../assets/art/skills/reagent_burst.png";
+import reactionRingIconUrl from "../../assets/art/skills/reaction_ring.png";
 import type { AbilityId } from "../types";
 
 /** Круглый плейсхолдер пустого слота панели способностей. */
@@ -70,4 +80,14 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   pack_roar: packRoarIconUrl,
   beast_hide: beastHideIconUrl,
   boar_spirit: boarSpiritIconUrl,
+  acid_flask: acidFlaskIconUrl,
+  vitality_elixir: vitalityElixirIconUrl,
+  resin_mire: resinMireIconUrl,
+  somnolent_dust: somnolentDustIconUrl,
+  catalyst: catalystIconUrl,
+  quicksilver_shell: quicksilverShellIconUrl,
+  salt_wedge: saltWedgeIconUrl,
+  brittle_vial: brittleVialIconUrl,
+  reagent_burst: reagentBurstIconUrl,
+  reaction_ring: reactionRingIconUrl,
 };

@@ -15,6 +15,8 @@ import {
   inBounds,
   orthoNeighbors,
   poisonBushCells,
+  reactionRingCells,
+  saltWedgeCells,
   squallCells,
 } from "../abilities/shapes";
 import { getBackgroundTexture, pickRandomBackgroundUrl } from "../art/backgrounds";
@@ -121,6 +123,23 @@ interface TornadoField {
   gfx: Graphics;
 }
 
+interface ResinMireField {
+  pos: GridPos;
+  remaining: number;
+  slowPotency: number;
+  slowRefresh: number;
+  gfx: Graphics;
+}
+
+interface ReactionRingField {
+  pos: GridPos;
+  remaining: number;
+  delay: number;
+  damage: number;
+  reagentBonus: number;
+  gfx: Graphics;
+}
+
 /** Один герой снизу, враги на сетке 4×4. Ближний ряд зачищен — остальные опускаются. */
 export class Battle {
   readonly app: Application;
@@ -170,6 +189,8 @@ export class Battle {
   /** Пока ряд доезжает, следующий сдвиг не стартует. */
   private collapsing = false;
   private tornados: TornadoField[] = [];
+  private resinMires: ResinMireField[] = [];
+  private reactionRings: ReactionRingField[] = [];
   private readonly hud: BattleHudApi;
   private readonly background: Sprite;
   private readonly config: BattleConfig;
@@ -400,6 +421,8 @@ export class Battle {
     this.destroyed = true;
     this.hideBoardHoverTip();
     this.clearTornados();
+    this.clearResinMires();
+    this.clearReactionRings();
     this.app.ticker.remove(this.onTick);
     this.app.canvas.removeEventListener("pointerdown", this.onPointer);
     this.app.canvas.removeEventListener("pointermove", this.onPointerMove);
@@ -1067,6 +1090,10 @@ export class Battle {
         this.hud.showToast("Только 1-й ряд");
         return;
       }
+      if (def.id === "reaction_ring" && this.unitAtCell(cell)) {
+        this.hud.showToast("Нужна пустая клетка");
+        return;
+      }
       void this.performCast(def, this.unitAtCell(cell), cell);
       return;
     }
@@ -1087,6 +1114,10 @@ export class Battle {
       const def = ABILITIES[this.selectedAbility];
       if (this.distanceOf(u.pos.row) > def.reach) {
         this.hud.showToast("Цель вне радиуса способности");
+        return;
+      }
+      if (def.id === "reaction_ring") {
+        this.hud.showToast("Нужна пустая клетка");
         return;
       }
       void this.performCast(def, u, u.pos);
@@ -1196,7 +1227,11 @@ export class Battle {
                   ? poisonBushCells(cell)
                   : def.id === "frost_breath"
                     ? frostBreathCells(cell)
-                    : [cell];
+                    : def.id === "salt_wedge"
+                      ? saltWedgeCells(cell).map((h) => h.pos)
+                      : def.id === "reaction_ring"
+                        ? reactionRingCells(cell)
+                        : [cell];
     const centers = hits.map((pos) => {
       const c = this.cellCenter(pos);
       return { x: c.x, y: c.y, size: CELL - 6 };
@@ -1230,6 +1265,13 @@ export class Battle {
     if (this.isGroundTarget(def.targetMode) && !cell && !clicked) {
       this.hud.showToast("Нужна клетка");
       return;
+    }
+    if (def.id === "reaction_ring") {
+      const aim = this.aimCell(cell, clicked);
+      if (!aim || this.unitAtCell(aim)) {
+        this.hud.showToast("Нужна пустая клетка");
+        return;
+      }
     }
     if (this.casting) {
       // Не глотаем клик во время VFX предыдущего каста — ставим в очередь.
@@ -1905,6 +1947,205 @@ export class Battle {
         }
         break;
       }
+      case "acid_flask": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const to = this.cellCenter(aim);
+        const acidDur = def.effects?.acidDuration ?? 4;
+        const acidPot = this.scaleDotPotency(caster, def.aspect, def.effects?.acidPerSec ?? 8);
+        await this.vfx.acidFlask(from, to, () => {
+          const hit = this.occupantAtImpact(aim, to);
+          if (!hit) return;
+          this.dealAbilityDamage(caster, hit, def.damage, def);
+          hit.addStatus({
+            id: "acid",
+            kind: "acid",
+            remaining: acidDur,
+            potency: acidPot,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(hit.center.x, hit.center.y - 20, "КИСЛОТА", ASPECT_COLOR.alchemy);
+        });
+        break;
+      }
+      case "vitality_elixir": {
+        const regenPerSec = def.effects?.regenPerSec ?? 10;
+        const regenDur = def.effects?.regenDuration ?? 5;
+        caster.addStatus({
+          id: "regen",
+          kind: "regen",
+          remaining: regenDur,
+          potency: regenPerSec,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ЭЛИКСИР", ASPECT_COLOR.alchemy);
+        await this.vfx.vitalityElixir(caster.center.x, caster.center.y, caster.cardSize * 0.7);
+        break;
+      }
+      case "resin_mire": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        this.spawnResinMire(aim, def);
+        await this.vfx.resinMire(this.cellCenter(aim).x, this.cellCenter(aim).y, CELL);
+        break;
+      }
+      case "somnolent_dust": {
+        const debuffDur = def.effects?.atkDebuffDuration ?? 4;
+        const debuffMult = def.effects?.atkDebuffMult ?? 0.75;
+        const targets = this.livingEnemies();
+        for (const u of targets) {
+          u.addStatus({
+            id: "atk_debuff",
+            kind: "atk_debuff",
+            remaining: debuffDur,
+            potency: debuffMult,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(u.center.x, u.center.y - 20, "ДРЕМОТА", ASPECT_COLOR.alchemy);
+        }
+        await this.vfx.somnolentDust(
+          from,
+          targets.map((u) => ({ x: u.center.x, y: u.center.y })),
+        );
+        break;
+      }
+      case "catalyst": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const to = this.cellCenter(aim);
+        const bonus = def.effects?.catalystBonusDamage ?? 22;
+        const extend = def.effects?.catalystDotExtendSec ?? 2;
+        await this.vfx.catalyst(from, to, () => {
+          const hit = this.occupantAtImpact(aim, to);
+          if (!hit) return;
+          let dmg = def.damage;
+          if (hit.hasAnyDot()) {
+            dmg += bonus;
+            for (const s of hit.statuses) {
+              if (
+                s.kind === "bleed" ||
+                s.kind === "burn" ||
+                s.kind === "poison" ||
+                s.kind === "acid" ||
+                (s.kind === "freeze" && s.potency > 0)
+              ) {
+                s.remaining += extend;
+              }
+            }
+            this.vfx.floatingText(hit.center.x, hit.center.y - 28, "КАТАЛИЗ", ASPECT_COLOR.alchemy);
+          }
+          this.dealAbilityDamage(caster, hit, dmg, def);
+        });
+        break;
+      }
+      case "quicksilver_shell": {
+        const shieldAmt = def.effects?.shieldAmount ?? 58;
+        const shieldDur = def.effects?.shieldDuration ?? 6;
+        caster.addStatus({
+          id: "shield",
+          kind: "shield",
+          remaining: shieldDur,
+          potency: shieldAmt,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "РТУТЬ", 0xc8d4dc);
+        await this.vfx.quicksilverShell(
+          caster.center.x,
+          caster.center.y,
+          caster.cardSize * 0.58,
+        );
+        break;
+      }
+      case "salt_wedge": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = saltWedgeCells(aim);
+        const centers = hits.map((h) => ({
+          x: this.cellCenter(h.pos).x,
+          y: this.cellCenter(h.pos).y,
+          full: h.full,
+        }));
+        const secondaryRatio = def.effects?.zoneSecondaryRatio ?? 22 / 34;
+        const slowDur = def.effects?.slowDuration ?? 3;
+        const slowPot = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.25);
+        await this.vfx.saltWedge(this.cellCenter(aim), centers, CELL);
+        for (const hit of hits) {
+          const u = this.unitAtCell(hit.pos);
+          if (!u) continue;
+          this.dealAbilityDamage(
+            caster,
+            u,
+            hit.full ? def.damage : def.damage * secondaryRatio,
+            def,
+          );
+          u.addStatus({
+            id: "slow",
+            kind: "slow",
+            remaining: slowDur,
+            potency: slowPot,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(u.center.x, u.center.y - 20, "СОЛЬ", ASPECT_COLOR.alchemy);
+        }
+        break;
+      }
+      case "brittle_vial": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const to = this.cellCenter(aim);
+        const reagentDur = def.effects?.reagentDuration ?? 6;
+        await this.vfx.brittleVial(from, to, () => {
+          const hit = this.occupantAtImpact(aim, to);
+          if (!hit) return;
+          this.dealAbilityDamage(caster, hit, def.damage, def);
+          hit.addStatus({
+            id: "reagent",
+            kind: "reagent",
+            remaining: reagentDur,
+            potency: 1,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(hit.center.x, hit.center.y - 20, "РЕАГЕНТ", ASPECT_COLOR.alchemy);
+        });
+        break;
+      }
+      case "reagent_burst": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const to = this.cellCenter(aim);
+        const markedDmg = def.effects?.reagentMarkedDamage ?? 48;
+        const dotDmg = def.effects?.reagentDotDamage ?? 40;
+        let boosted = false;
+        const preview = this.unitAtCell(aim);
+        if (preview?.hasStatus("reagent") || preview?.hasAnyDot()) boosted = true;
+        await this.vfx.reagentBurst(to.x, to.y, boosted, () => {
+          const hit = this.occupantAtImpact(aim, to);
+          if (!hit) return;
+          let dmg = def.damage;
+          if (hit.hasStatus("reagent")) {
+            dmg = markedDmg;
+            hit.clearStatus("reagent");
+            this.vfx.floatingText(hit.center.x, hit.center.y - 28, "ВЗРЫВ", 0xffc060);
+          } else if (hit.hasAnyDot()) {
+            dmg = dotDmg;
+            this.vfx.floatingText(hit.center.x, hit.center.y - 28, "РЕАКЦИЯ", ASPECT_COLOR.alchemy);
+          }
+          this.dealAbilityDamage(caster, hit, dmg, def);
+        });
+        break;
+      }
+      case "reaction_ring": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        this.spawnReactionRing(aim, def);
+        const ring = reactionRingCells(aim).map((pos) => this.cellCenter(pos));
+        await this.vfx.reactionRingArm(this.cellCenter(aim), ring, CELL);
+        break;
+      }
       default:
         break;
     }
@@ -2117,6 +2358,158 @@ export class Battle {
   private clearTornados(): void {
     for (const field of this.tornados) field.gfx.destroy();
     this.tornados = [];
+  }
+
+  private spawnResinMire(pos: GridPos, def: AbilityDef): void {
+    const existing = this.resinMires.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    const duration = def.effects?.mireDuration ?? 5;
+    const slowPot = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.35);
+    const slowRefresh = def.effects?.slowDuration ?? 0.35;
+    if (existing) {
+      existing.remaining = duration;
+      existing.slowPotency = slowPot;
+      existing.slowRefresh = slowRefresh;
+      return;
+    }
+    const c = this.cellCenter(pos);
+    const gfx = new Graphics();
+    this.drawResinMireGfx(gfx, c.x, c.y);
+    this.telegraphLayer.addChild(gfx);
+    this.resinMires.push({
+      pos: { ...pos },
+      remaining: duration,
+      slowPotency: slowPot,
+      slowRefresh,
+      gfx,
+    });
+  }
+
+  private drawResinMireGfx(gfx: Graphics, x: number, y: number): void {
+    gfx.clear();
+    gfx.ellipse(x, y + 6, CELL * 0.4, CELL * 0.26).fill({ color: 0x3a1e08, alpha: 0.55 });
+    gfx.ellipse(x, y + 6, CELL * 0.4, CELL * 0.26).stroke({ color: 0x8a5520, width: 2, alpha: 0.8 });
+    gfx.ellipse(x - 8, y + 2, CELL * 0.14, CELL * 0.08).fill({ color: 0x6a3a12, alpha: 0.35 });
+  }
+
+  private updateResinMires(dt: number): void {
+    if (!this.resinMires.length) return;
+    const keep: ResinMireField[] = [];
+    for (const field of this.resinMires) {
+      field.remaining -= dt;
+      const u = this.unitAtCell(field.pos);
+      if (u?.alive && u.team === "enemy") {
+        u.addStatus({
+          id: "slow",
+          kind: "slow",
+          remaining: field.slowRefresh,
+          potency: field.slowPotency,
+          sourceAbilityId: "resin_mire",
+        });
+      }
+      const c = this.cellCenter(field.pos);
+      const pulse = 0.9 + Math.sin(field.remaining * 6) * 0.1;
+      field.gfx.alpha = Math.min(1, field.remaining / 0.4) * pulse;
+      this.drawResinMireGfx(field.gfx, c.x, c.y);
+      if (field.remaining > 0) keep.push(field);
+      else field.gfx.destroy();
+    }
+    this.resinMires = keep;
+  }
+
+  private clearResinMires(): void {
+    for (const field of this.resinMires) field.gfx.destroy();
+    this.resinMires = [];
+  }
+
+  private spawnReactionRing(pos: GridPos, def: AbilityDef): void {
+    const delay = def.effects?.reactionDelay ?? 1.6;
+    const damage = def.damage;
+    const reagentBonus = def.effects?.reactionReagentBonus ?? 14;
+    const existing = this.reactionRings.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = delay;
+      existing.delay = delay;
+      existing.damage = damage;
+      existing.reagentBonus = reagentBonus;
+      return;
+    }
+    const c = this.cellCenter(pos);
+    const gfx = new Graphics();
+    this.drawReactionRingGfx(gfx, pos, 0);
+    this.telegraphLayer.addChild(gfx);
+    this.reactionRings.push({
+      pos: { ...pos },
+      remaining: delay,
+      delay,
+      damage,
+      reagentBonus,
+      gfx,
+    });
+    void c;
+  }
+
+  private drawReactionRingGfx(gfx: Graphics, origin: GridPos, progress: number): void {
+    gfx.clear();
+    const anchor = this.cellCenter(origin);
+    const cells = reactionRingCells(origin);
+    const pulse = 0.55 + Math.sin(progress * Math.PI * 6) * 0.2;
+    gfx.circle(anchor.x, anchor.y, CELL * 0.16).stroke({
+      color: 0xc8e86a,
+      width: 2,
+      alpha: 0.45 + progress * 0.4,
+    });
+    for (const pos of cells) {
+      const c = this.cellCenter(pos);
+      gfx.circle(c.x, c.y, CELL * 0.28).stroke({
+        color: 0x8aaa55,
+        width: 2,
+        alpha: (0.35 + progress * 0.5) * pulse,
+      });
+      gfx.moveTo(anchor.x, anchor.y).lineTo(c.x, c.y).stroke({
+        color: 0x8aaa55,
+        width: 1,
+        alpha: 0.2 + progress * 0.35,
+      });
+    }
+  }
+
+  private updateReactionRings(dt: number): void {
+    if (!this.reactionRings.length) return;
+    const keep: ReactionRingField[] = [];
+    for (const field of this.reactionRings) {
+      field.remaining -= dt;
+      const progress = 1 - Math.max(0, field.remaining) / field.delay;
+      this.drawReactionRingGfx(field.gfx, field.pos, progress);
+      if (field.remaining > 0) {
+        keep.push(field);
+        continue;
+      }
+      field.gfx.destroy();
+      const ring = reactionRingCells(field.pos);
+      const centers = ring.map((pos) => this.cellCenter(pos));
+      const anchor = this.cellCenter(field.pos);
+      const damage = field.damage;
+      const bonus = field.reagentBonus;
+      void this.vfx.reactionRingDetonate(anchor, centers, CELL, () => {
+        for (const pos of ring) {
+          const u = this.unitAtCell(pos);
+          if (!u) continue;
+          let dmg = damage;
+          if (u.hasStatus("reagent")) {
+            dmg += bonus;
+            u.clearStatus("reagent");
+            this.vfx.floatingText(u.center.x, u.center.y - 28, "РЕАГЕНТ", ASPECT_COLOR.alchemy);
+          }
+          this.dealAbilityDamage(this.hero, u, dmg, ABILITIES.reaction_ring);
+        }
+      });
+    }
+    this.reactionRings = keep;
+  }
+
+  private clearReactionRings(): void {
+    for (const field of this.reactionRings) field.gfx.destroy();
+    this.reactionRings = [];
   }
 
   private aimCell(cell: GridPos | null, clicked: Unit | null): GridPos | null {
@@ -2668,6 +3061,8 @@ export class Battle {
     if (combatDt <= 0) return;
     this.battleElapsed += combatDt;
     this.updateTornados(combatDt);
+    this.updateResinMires(combatDt);
+    this.updateReactionRings(combatDt);
     this.gcdRemaining = Math.max(0, this.gcdRemaining - combatDt);
     const potionCdBefore = this.potionCdRemaining;
     this.potionCdRemaining = Math.max(0, this.potionCdRemaining - combatDt);

@@ -21,6 +21,16 @@ import { playPounceVfx } from "./premium/PounceVfx";
 import { playPackRoarVfx } from "./premium/PackRoarVfx";
 import { playBeastHideVfx, playBeastHideThornsVfx } from "./premium/BeastHideVfx";
 import { playBoarSpiritVfx } from "./premium/BoarSpiritVfx";
+import { playAcidFlaskVfx } from "./premium/AcidFlaskVfx";
+import { playVitalityElixirVfx } from "./premium/VitalityElixirVfx";
+import { playResinMireVfx } from "./premium/ResinMireVfx";
+import { playSomnolentDustVfx } from "./premium/SomnolentDustVfx";
+import { playCatalystVfx } from "./premium/CatalystVfx";
+import { playQuicksilverShellVfx } from "./premium/QuicksilverShellVfx";
+import { playSaltWedgeVfx } from "./premium/SaltWedgeVfx";
+import { playBrittleVialVfx } from "./premium/BrittleVialVfx";
+import { playReagentBurstVfx } from "./premium/ReagentBurstVfx";
+import { playReactionRingArmVfx, playReactionRingDetonateVfx } from "./premium/ReactionRingVfx";
 
 export class VfxManager {
   readonly layer = new Container();
@@ -363,6 +373,118 @@ export class VfxManager {
       from,
       cells,
       cellSize,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async acidFlask(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playAcidFlaskVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async vitalityElixir(x: number, y: number, radius?: number): Promise<void> {
+    await playVitalityElixirVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async resinMire(x: number, y: number, cellSize = 124): Promise<void> {
+    await playResinMireVfx(this.layer, this.tweens, x, y, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async somnolentDust(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+  ): Promise<void> {
+    await playSomnolentDustVfx(this.layer, this.tweens, origin, targets, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async catalyst(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playCatalystVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async quicksilverShell(x: number, y: number, radius?: number): Promise<void> {
+    await playQuicksilverShellVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async saltWedge(
+    origin: { x: number; y: number },
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playSaltWedgeVfx(
+      this.layer,
+      this.tweens,
+      origin,
+      cells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async brittleVial(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playBrittleVialVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async reagentBurst(
+    x: number,
+    y: number,
+    boosted = false,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playReagentBurstVfx(this.layer, this.tweens, x, y, boosted, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async reactionRingArm(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playReactionRingArmVfx(this.layer, this.tweens, anchor, ringCells, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async reactionRingDetonate(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+    onDetonate?: () => void,
+  ): Promise<void> {
+    await playReactionRingDetonateVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      ringCells,
+      cellSize,
+      onDetonate,
       (amp, dur) => this.screenShake(amp, dur),
     );
   }

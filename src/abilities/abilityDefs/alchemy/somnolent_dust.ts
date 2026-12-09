@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "somnolent_dust",
   name: "Дремотная пыль",
   aspectId: "alchemy",
-  status: "черновик",
+  status: "одобрено",
   icon: "somnolent_dust.png",
   hook: "все враги: без урона, урон атаки всех врагов -25% на 4 с",
   description:
@@ -19,6 +19,14 @@ const def: AbilityCatalogDef = {
   numbers: [
     "урон атаки всех врагов снижен на 25% на 4 с",
   ],
+  combat: {
+    aspect: "alchemy",
+    glyph: "💤",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 0,
+    effects: { atkDebuffDuration: 4, atkDebuffMult: 0.75 },
+  },
 };
 
 export default def;

@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "catalyst",
   name: "Катализ",
   aspectId: "alchemy",
-  status: "черновик",
+  status: "одобрено",
   icon: "catalyst.png",
   hook: "24 кислота; при любом DoT (any_dot) +22 и длительность этого DoT +2 с",
   description:
@@ -20,6 +20,14 @@ const def: AbilityCatalogDef = {
     "24 урона кислотой по выбранному врагу",
     "если на цели уже есть урон со временем от любого источника: дополнительно 22 урона кислотой, длительность этого эффекта увеличивается на 2 с",
   ],
+  combat: {
+    aspect: "alchemy",
+    glyph: "⚗️",
+    targetMode: "cell",
+    range: "ranged",
+    reach: 4,
+    effects: { catalystBonusDamage: 22, catalystDotExtendSec: 2 },
+  },
 };
 
 export default def;

@@ -142,16 +142,16 @@
 | mana_overheat | arcane | Перегрев маны | Аркан | на себя | на себя 6 с: урон способностей Аркана +30%, стоимость маны этих способностей +40% | черновик | `src/abilities/abilityDefs/arcane/mana_overheat.ts` |
 | charged_ring | arcane | Заряженное кольцо | Аркан | зона | зона: клик пустой, кольцо 6 клеток; через 1.8 с 22 аркана; по цели с Печатью разрыва +12 | черновик | `src/abilities/abilityDefs/arcane/charged_ring.ts` |
 | rift_seal | arcane | Печать разрыва | Аркан | цель | цель: без урона, печать 6 с: усиливает Косой разрыв / Заряженное кольцо по цели | черновик | `src/abilities/abilityDefs/arcane/rift_seal.ts` |
-| acid_flask | alchemy | Кислотная склянка | Алхимия | цель | 38 кислота + 8/с кислота 4 с | черновик | `src/abilities/abilityDefs/alchemy/acid_flask.ts` |
-| vitality_elixir | alchemy | Эликсир оживления | Алхимия | на себя | регенерация 10/с на 5 с | черновик | `src/abilities/abilityDefs/alchemy/vitality_elixir.ts` |
-| resin_mire | alchemy | Смоляная заводь | Алхимия | зона | заводь на клике 5 с: скорость атаки на клетке -35% | черновик | `src/abilities/abilityDefs/alchemy/resin_mire.ts` |
-| somnolent_dust | alchemy | Дремотная пыль | Алхимия | все враги | без урона, урон атаки всех врагов -25% на 4 с | черновик | `src/abilities/abilityDefs/alchemy/somnolent_dust.ts` |
-| catalyst | alchemy | Катализ | Алхимия | цель | 24 кислота; при любом DoT (any_dot) +22 и длительность этого DoT +2 с | черновик | `src/abilities/abilityDefs/alchemy/catalyst.ts` |
-| quicksilver_shell | alchemy | Ртутный панцирь | Алхимия | на себя | щит 58 на 6 с, без урона по врагам | черновик | `src/abilities/abilityDefs/alchemy/quicksilver_shell.ts` |
-| salt_wedge | alchemy | Соляной клин | Алхимия | зона | зона: диагональный клин 34/22/22 кислоты + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/alchemy/salt_wedge.ts` |
-| brittle_vial | alchemy | Хрупкая колба | Алхимия | цель | цель: 26 кислоты + метка Реагент 6 с (для Взрыва реагента / Кольца реакции) | черновик | `src/abilities/abilityDefs/alchemy/brittle_vial.ts` |
-| reagent_burst | alchemy | Взрыв реагента | Алхимия | цель | цель: 24 кислоты; с Реагентом 48 и снятие метки; иначе при any_dot 40 | черновик | `src/abilities/abilityDefs/alchemy/reagent_burst.ts` |
-| reaction_ring | alchemy | Кольцо реакции | Алхимия | зона | зона: клик пустой, кольцо 6 клеток; через 1.6 с 20 кислоты; по цели с Реагентом +14 и снятие метки | черновик | `src/abilities/abilityDefs/alchemy/reaction_ring.ts` |
+| acid_flask | alchemy | Кислотная склянка | Алхимия | цель | 38 кислота + 8/с кислота 4 с | одобрено | `src/abilities/abilityDefs/alchemy/acid_flask.ts` |
+| vitality_elixir | alchemy | Эликсир оживления | Алхимия | на себя | регенерация 10/с на 5 с | одобрено | `src/abilities/abilityDefs/alchemy/vitality_elixir.ts` |
+| resin_mire | alchemy | Смоляная заводь | Алхимия | зона | заводь на клике 5 с: скорость атаки на клетке -35% | одобрено | `src/abilities/abilityDefs/alchemy/resin_mire.ts` |
+| somnolent_dust | alchemy | Дремотная пыль | Алхимия | все враги | без урона, урон атаки всех врагов -25% на 4 с | одобрено | `src/abilities/abilityDefs/alchemy/somnolent_dust.ts` |
+| catalyst | alchemy | Катализ | Алхимия | цель | 24 кислота; при любом DoT (any_dot) +22 и длительность этого DoT +2 с | одобрено | `src/abilities/abilityDefs/alchemy/catalyst.ts` |
+| quicksilver_shell | alchemy | Ртутный панцирь | Алхимия | на себя | щит 58 на 6 с, без урона по врагам | одобрено | `src/abilities/abilityDefs/alchemy/quicksilver_shell.ts` |
+| salt_wedge | alchemy | Соляной клин | Алхимия | зона | зона: диагональный клин 34/22/22 кислоты + скорость атаки -25% на 3 с | одобрено | `src/abilities/abilityDefs/alchemy/salt_wedge.ts` |
+| brittle_vial | alchemy | Хрупкая колба | Алхимия | цель | цель: 26 кислоты + метка Реагент 6 с (для Взрыва реагента / Кольца реакции) | одобрено | `src/abilities/abilityDefs/alchemy/brittle_vial.ts` |
+| reagent_burst | alchemy | Взрыв реагента | Алхимия | цель | цель: 24 кислоты; с Реагентом 48 и снятие метки; иначе при any_dot 40 | одобрено | `src/abilities/abilityDefs/alchemy/reagent_burst.ts` |
+| reaction_ring | alchemy | Кольцо реакции | Алхимия | зона | зона: клик пустой, кольцо 6 клеток; через 1.6 с 20 кислоты; по цели с Реагентом +14 и снятие метки | одобрено | `src/abilities/abilityDefs/alchemy/reaction_ring.ts` |
 | granite_shell | earth | Гранитная оболочка | Земля | на себя | щит 60 на 6 с + входящий урон героя -25% на 6 с, без урона | черновик | `src/abilities/abilityDefs/earth/granite_shell.ts` |
 | stone_spike | earth | Каменный шип | Земля | цель | 42 урона земли + скорость атаки цели -30% на 4 с | черновик | `src/abilities/abilityDefs/earth/stone_spike.ts` |
 | fault_line | earth | Линия разлома | Земля | зона | клик + диагональный клин 38/28/28 + рыхлость 5 с: Земля +25% по цели на клетке | черновик | `src/abilities/abilityDefs/earth/fault_line.ts` |

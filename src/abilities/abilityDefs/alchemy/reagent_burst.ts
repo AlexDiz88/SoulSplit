@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "reagent_burst",
   name: "Взрыв реагента",
   aspectId: "alchemy",
-  status: "черновик",
+  status: "одобрено",
   icon: "reagent_burst.png",
   hook: "цель: 24 кислоты; с Реагентом 48 и снятие метки; иначе при any_dot 40",
   description:
@@ -23,6 +23,14 @@ const def: AbilityCatalogDef = {
   ],
   extra:
     "Приоритет: сначала Реагент, затем any_dot. Метка снимается только при срабатывании ветки Реагента.",
+  combat: {
+    aspect: "alchemy",
+    glyph: "💥",
+    targetMode: "cell",
+    range: "ranged",
+    reach: 4,
+    effects: { reagentMarkedDamage: 48, reagentDotDamage: 40 },
+  },
 };
 
 export default def;

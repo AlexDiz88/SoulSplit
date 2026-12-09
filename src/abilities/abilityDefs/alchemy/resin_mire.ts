@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "resin_mire",
   name: "Смоляная заводь",
   aspectId: "alchemy",
-  status: "черновик",
+  status: "одобрено",
   icon: "resin_mire.png",
   hook: "зона: смола на клике 5 с - скорость атаки на клетке -35%, без DoT-кислоты",
   description:
@@ -32,6 +33,18 @@ const def: AbilityCatalogDef = {
     notes: [
       "`X` - точка клика, смоляная заводь, (dcol 0, drow 0)",
     ],
+  },
+  combat: {
+    aspect: "alchemy",
+    glyph: "🟤",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      mireDuration: 5,
+      slowDuration: 0.35,
+      slowPotency: attackSpeedReduceToSlowPotency(0.35),
+    },
   },
 };
 
