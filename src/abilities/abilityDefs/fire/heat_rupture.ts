@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "heat_rupture",
   name: "Срыв жара",
   aspectId: "fire",
-  status: "черновик",
+  status: "одобрено",
   icon: "heat_rupture.png",
   hook: "цель: 24 огня; с Клеймом жара 48 + горение 10/с 3 с и снятие; иначе горение 6/с 3 с",
   description:
@@ -23,6 +23,20 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Горение занимает слот DoT школы Огня и обновляет его.",
   zone: null,
+  combat: {
+    aspect: "fire",
+    glyph: "💥",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: {
+      burnPerSec: 6,
+      burnDuration: 3,
+      heatBrandMarkedDamage: 48,
+      heatBrandBurnPerSec: 10,
+      heatBrandBurnDuration: 3,
+    },
+  },
 };
 
 export default def;

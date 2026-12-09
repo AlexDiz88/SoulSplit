@@ -132,6 +132,68 @@ description: >-
 | lie_halo | мгновенная | zone_after_vfx | кольцо + blind −30% |
 | deceit_veil | мгновенная | self_buff_sync | точность по герою −35% |
 | phantom_choir | каст 2.5 | multi_callback после волны | next_auto_miss всем |
+| frost_brand | мгновенная | projectile_impact | метка без урона |
+| ice_shard | мгновенная | projectile_impact | 26 / 50 с клеймом + хрупкость без |
+| frost_wreath | мгновенная | delayed zone (1.5 с) | кольцо + slow −25%; бренд +10 без снятия |
+| bitter_chill | каст 2 | multi_callback после волны | slow −30% всем |
+| flame_carapace | мгновенная | self_buff_sync | щит + DR -15% + thorns 12 огня |
+| heat_brand | мгновенная | projectile_impact | метка без урона |
+| heat_rupture | мгновенная | projectile_impact | 24 / 48 с клеймом + burn |
+| coal_trail | мгновенная | zone_after_vfx | диагональ 3 + поле 6/с 4 с |
+| ash_ring | мгновенная | delayed zone (1.5 с) | ortho 4; бренд +10 без снятия |
+| hellish_heat | каст 2.5 | multi_callback после волны | burn amp + refresh |
+| twin_hearth | мгновенная | zone_after_vfx | пустой клик, ±1 col |
+| heat_fall | каст 2 | delayed cell (1 с) | бренд +12 без снятия |
+| thunder_strike | мгновенная | projectile_impact | шок +1 стак |
+| overload | мгновенная | self_buff_sync | следующая молния +50% |
+| arc_split | мгновенная | zone_after_vfx | 40/28/28 + шок |
+| chain_lightning | мгновенная | multi_callback прыжки | манхэттен 1, 100/75/50/25% |
+| thunder_pillar | мгновенная | zone_after_vfx | столбец 36/24 |
+| spark_armor | мгновенная | self_buff_sync | мили-ответ 14 + шок |
+| sky_nail | каст 1.5 | delayed zone 1.2 с | клетка на конец каста |
+| shock_devour | мгновенная | projectile_impact | съедает стаки шока |
+| static_field | мгновенная | zone field DoT | пустой клик, 4 угла |
+| deafening_peal | каст 2.5 | multi_callback после волны | interrupt + stun 1.2 |
+| evil_eye | мгновенная | projectile_impact | atk −30% 4 с |
+| mana_offering | мгновенная | self_buff_sync | extraMana 30 + heal 45 |
+| rot_seal | мгновенная | projectile_impact | метка без урона |
+| curse_rupture | мгновенная | projectile_impact | 26 / 52 печать / 36 any_debuff |
+| skew_hex | мгновенная | zone_after_vfx | клин 36/24 + slow −25% |
+| twin_bonds | каст 1.5 | projectile_impact | связь ortho + зеркало 40% |
+| blight_whisper | каст 2.5 | multi_callback после волны | atk −25% всем |
+| hex_field | мгновенная | delayed zone 1.5 с | 4 угла + blind −30% |
+| plague_band | мгновенная | zone_after_vfx | ряд 30/20 + blight DoT; печать +10 |
+| blight_transfer | мгновенная | projectile_impact | перенос печати ≤2 +18 |
+| bone_servant | мгновенная | self_buff_sync (призыв) | слот призыва как wolf_spirit |
+| life_siphon | канал 5×0.5 с | projectile_impact на стадию | лечение 50% тика вверх |
+| grave_dust | мгновенная | zone_after_vfx | decay 8/с 4 с, диагонали |
+| grave_whisper | каст 2.5 | multi_callback после волны | atk −30% 4 с всем |
+| devour_minion | мгновенная | self_buff_sync | съедает прислужника |
+| taint_brand | мгновенная | projectile_impact | метка; heal 25 на kill |
+| ash_pillar | мгновенная | delayed column 1.8 с | 28/18 + бренд +12 |
+| soul_reaper | мгновенная | projectile_impact | 28 / 54 бренд / 48 execute |
+| bone_retort | мгновенная | self_buff_sync | щит 55 + thorns 14 |
+| rot_command | каст 1.5 | self_buff_sync | summons +40% atk + decay on hit |
+| blood_tithe | мгновенная | self_buff_sync | жертва HP + amp Крови + вампиризм |
+| open_vein | мгновенная | projectile_impact | bleed 10/с 5 с |
+| crimson_spray | мгновенная | zone_after_vfx | клин к герою 38/26 + bleed |
+| blood_pulse | каст 2.5 | multi_callback после волны | bleed всем |
+| scarlet_reap | каст 1.8 | projectile_impact | жертва HP; bleed amp + heal |
+| crimson_shell | мгновенная | self_buff_sync | жертва HP + щит 58 |
+| blood_brand | мгновенная | projectile_impact | метка без урона |
+| sanguine_burst | мгновенная | projectile_impact | 24 / 50 метка / 36 bleed |
+| scarlet_arc | мгновенная | delayed zone (1.6 с) | кольцо; бренд +12 без снятия |
+| blood_rite | каст 2 | multi_callback после волны | heal 10 за bleed-цель |
+| bolt_strike | мгновенная | projectile_impact | бонус +16 при устройстве на клетке |
+| gear_carapace | мгновенная | self_buff_sync | щит + физ DR −25% |
+| assault_turret | каст 1.5 | device field | турель 6 с, тик 1.5 с |
+| spring_trap | мгновенная | device field | мина; trigger on enter |
+| clockwork_charge | мгновенная | delayed cell 2 с | срыв на клетке |
+| sync_salvo | мгновенная | instant_frame | триггер всех устройств |
+| chamber_feed | мгновенная | self_buff_sync | −3 с КД Механики |
+| saw_strip | мгновенная | zone field DoT | ряд 3, 7/с 4 с |
+| magnetic_clamp | мгновенная | projectile_impact | root 2.5 с |
+| emp_pulse | каст 2.5 | multi_callback после волны | interrupt + blind −25% |
 
 При добавлении строки - обнови таблицу в этом файле.
 

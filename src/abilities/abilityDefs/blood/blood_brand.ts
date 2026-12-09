@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "blood_brand",
   name: "Метка крови",
   aspectId: "blood",
-  status: "черновик",
+  status: "одобрено",
   icon: "blood_brand.png",
   hook: "цель: без урона, метка 6 с: усиливает Кровавый срыв / Алую дугу",
   description:
@@ -23,6 +23,14 @@ const def: AbilityCatalogDef = {
   ],
   extra: "На цели одна Метка крови. Повтор обновляет срок.",
   zone: null,
+  combat: {
+    aspect: "blood",
+    glyph: "☍",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { bloodBrandDuration: 6 },
+  },
 };
 
 export default def;

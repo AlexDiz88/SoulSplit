@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "ash_pillar",
   name: "Столб праха",
   aspectId: "necromancy",
-  status: "черновик",
+  status: "одобрено",
   icon: "ash_pillar.png",
   hook:
     "зона: столбец через клик; через 1.8 с 28/18/18/18 смерти; по Клейму тлена +12 и снятие",
@@ -38,6 +38,18 @@ const def: AbilityCatalogDef = {
       "A/B - по 18 урона смерти на остальных клетках того же столбца",
       "клетки столбца за краем поля игнорируются",
     ],
+  },
+  combat: {
+    aspect: "necromancy",
+    glyph: "▮",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      reactionDelay: 1.8,
+      zoneSecondaryRatio: 18 / 28,
+      ashPillarBrandBonus: 12,
+    },
   },
 };
 

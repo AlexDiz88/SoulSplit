@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "scarlet_arc",
   name: "Алая дуга",
   aspectId: "blood",
-  status: "черновик",
+  status: "одобрено",
   icon: "scarlet_arc.png",
   hook: "зона: клик пустой, кольцо 6 клеток; через 1.6 с 22 крови; по Метке крови +12",
   description:
@@ -36,6 +36,17 @@ const def: AbilityCatalogDef = {
       "A - через 1.6 с: 22 урона крови (+12 при Метке крови)",
       "A: (dcol -1, drow -2), (0, -2), (-2, -1), (+1, -1), (-1, +1), (0, +1)",
     ],
+  },
+  combat: {
+    aspect: "blood",
+    glyph: "⭕",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      reactionDelay: 1.6,
+      scarletArcBrandBonus: 12,
+    },
   },
 };
 

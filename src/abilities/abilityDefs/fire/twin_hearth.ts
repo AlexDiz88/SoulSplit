@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "twin_hearth",
   name: "Двойной очаг",
   aspectId: "fire",
-  status: "черновик",
+  status: "одобрено",
   icon: "twin_hearth.png",
   hook: "зона: клик пустой, два очага через клетку слева и справа; по 34 огня сразу",
   description:
@@ -34,6 +34,13 @@ const def: AbilityCatalogDef = {
       "A - 34 урона, (dcol -1, drow 0)",
       "B - 34 урона, (dcol +1, drow 0)",
     ],
+  },
+  combat: {
+    aspect: "fire",
+    glyph: "☍",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
   },
 };
 

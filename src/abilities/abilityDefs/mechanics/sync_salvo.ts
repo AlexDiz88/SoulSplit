@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "sync_salvo",
   name: "Синхронный залп",
   aspectId: "mechanics",
-  status: "черновик",
+  status: "одобрено",
   icon: "sync_salvo.png",
   hook: "на себя: все ваши устройства на поле один раз срабатывают (турель/заряд/капкан по правилам)",
   description:
@@ -25,6 +25,13 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Если устройств на поле нет - способность всё равно уходит в кулдаун без эффекта.",
   zone: null,
+  combat: {
+    aspect: "mechanics",
+    glyph: "☰",
+    targetMode: "ally",
+    range: "any",
+    reach: 0,
+  },
 };
 
 export default def;

@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "blight_whisper",
   name: "Шепот порчи",
   aspectId: "witchcraft",
-  status: "черновик",
+  status: "одобрено",
   icon: "blight_whisper.png",
   hook: "каст 2.5 с, кд 14 с: 14 порча всем + урон атаки всех врагов -25% на 4 с",
   description:
@@ -22,6 +22,18 @@ const def: AbilityCatalogDef = {
     "урон атаки каждого поражённого врага снижен на 25% на 4 с",
   ],
   zone: null,
+  combat: {
+    aspect: "witchcraft",
+    glyph: "〰",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 0,
+    effects: {
+      castTime: 2.5,
+      atkDebuffDuration: 4,
+      atkDebuffMult: 0.75,
+    },
+  },
 };
 
 export default def;

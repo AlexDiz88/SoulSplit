@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "hex_field",
   name: "Поле сглаза",
   aspectId: "witchcraft",
-  status: "черновик",
+  status: "одобрено",
   icon: "hex_field.png",
   hook: "зона: углы вокруг пустого клика; через 1.5 с 22 порча + точность автоатак -30% на 3 с",
   description:
@@ -35,6 +35,18 @@ const def: AbilityCatalogDef = {
       "`+` - точка клика, без эффекта, (dcol 0, drow 0)",
       "A - через 1.5 с: 22 урона порчей, (dcol -1, drow -1), (dcol +1, drow -1), (dcol -1, drow +1), (dcol +1, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "witchcraft",
+    glyph: "⬡",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      reactionDelay: 1.5,
+      blindDuration: 3,
+      blindPotency: 0.3,
+    },
   },
 };
 

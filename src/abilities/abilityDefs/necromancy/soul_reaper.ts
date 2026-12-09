@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "soul_reaper",
   name: "Жнец душ",
   aspectId: "necromancy",
-  status: "черновик",
+  status: "одобрено",
   icon: "soul_reaper.png",
   hook:
     "цель: 28 смерти; с Клеймом тлена 54 + разложение 8/с 3 с и снятие; иначе при HP цели ≤35% - 48",
@@ -22,6 +22,22 @@ const def: AbilityCatalogDef = {
     "если на цели Клеймо тлена: 54 урона смерти, разложение 8 в секунду на 3 с, клеймо снимается",
     "иначе, если у цели не больше 35% здоровья: 48 урона смерти вместо 28",
   ],
+  combat: {
+    aspect: "necromancy",
+    glyph: "✂",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    damageChannel: "magical",
+    attackRange: "ranged",
+    effects: {
+      taintBrandMarkedDamage: 54,
+      executeHpThreshold: 0.35,
+      executeDamage: 48,
+      decayPerSec: 8,
+      decayDuration: 3,
+    },
+  },
 };
 
 export default def;

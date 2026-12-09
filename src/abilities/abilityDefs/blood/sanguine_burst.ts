@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "sanguine_burst",
   name: "Кровавый срыв",
   aspectId: "blood",
-  status: "черновик",
+  status: "одобрено",
   icon: "sanguine_burst.png",
   hook: "цель: 24 крови; с Меткой крови 50 + лечение 25 и снятие; иначе при кровотечении 36",
   description:
@@ -22,6 +22,18 @@ const def: AbilityCatalogDef = {
     "иначе, если на цели кровотечение: 36 урона крови",
   ],
   zone: null,
+  combat: {
+    aspect: "blood",
+    glyph: "✧",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: {
+      sanguineBrandDamage: 50,
+      sanguineBleedDamage: 36,
+      sanguineBrandHeal: 25,
+    },
+  },
 };
 
 export default def;

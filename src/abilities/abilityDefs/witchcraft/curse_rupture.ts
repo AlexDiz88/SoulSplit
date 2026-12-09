@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "curse_rupture",
   name: "Срыв порчи",
   aspectId: "witchcraft",
-  status: "черновик",
+  status: "одобрено",
   icon: "curse_rupture.png",
   hook: "цель: 26 порча; с Гнилой печатью 52 и снятие; иначе при any_debuff 36",
   description:
@@ -22,6 +22,17 @@ const def: AbilityCatalogDef = {
     "иначе, если на цели любой дебафф (any_debuff, включая DoT): 36 урона порчей",
   ],
   zone: null,
+  combat: {
+    aspect: "witchcraft",
+    glyph: "✴",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: {
+      rotSealMarkedDamage: 52,
+      anyDebuffDamage: 36,
+    },
+  },
 };
 
 export default def;

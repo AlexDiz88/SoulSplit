@@ -23,20 +23,20 @@
 | frost_armor | ice | Морозная броня | Лёд | на себя | на себя 6 с: каждый мили-удар по герою - скорость атаки бьющего -60% на 3 с | одобрено | `src/abilities/abilityDefs/ice/frost_armor.ts` |
 | crystal_cage | ice | Кристальная клеть | Лёд | цель | цель: заморозка 3 с (блок атак/кастов/хода) + 8 льда/с; после - Охлаждение 5 с, скорость атаки и каста -75%; кд 12 с | одобрено | `src/abilities/abilityDefs/ice/crystal_cage.ts` |
 | frost_breath | ice | Морозное дыхание | Лёд | зона | зона Т только с 1 ряда: 3 клетки вперёд + бока на 3-м; 12 льда + заморозка 1.5 с (блок всех действий); кд 6 с | одобрено | `src/abilities/abilityDefs/ice/frost_breath.ts` |
-| frost_brand | ice | Клеймо стужи | Лёд | цель | цель: без урона, клеймо 6 с: усиливает Ледяной осколок / Морозный венец по цели | черновик | `src/abilities/abilityDefs/ice/frost_brand.ts` |
-| ice_shard | ice | Ледяной осколок | Лёд | цель | цель: 26 льда; с Клеймом стужи 50 и снятие; иначе хрупкость: следующий удар +35%, 4 с | черновик | `src/abilities/abilityDefs/ice/ice_shard.ts` |
-| frost_wreath | ice | Морозный венец | Лёд | зона | зона: клик пустой, кольцо 6 клеток; через 1.5 с 22 льда + скорость атаки -25% на 3 с; по клейму +10 | черновик | `src/abilities/abilityDefs/ice/frost_wreath.ts` |
-| bitter_chill | ice | Стужа | Лёд | все враги | каст 2 с, кд 12 с: 12 льда всем + скорость атаки всех врагов -30% на 3 с | черновик | `src/abilities/abilityDefs/ice/bitter_chill.ts` |
+| frost_brand | ice | Клеймо стужи | Лёд | цель | цель: без урона, клеймо 6 с: усиливает Ледяной осколок / Морозный венец по цели | одобрено | `src/abilities/abilityDefs/ice/frost_brand.ts` |
+| ice_shard | ice | Ледяной осколок | Лёд | цель | цель: 26 льда; с Клеймом стужи 50 и снятие; иначе хрупкость: следующий удар +35%, 4 с | одобрено | `src/abilities/abilityDefs/ice/ice_shard.ts` |
+| frost_wreath | ice | Морозный венец | Лёд | зона | зона: клик пустой, кольцо 6 клеток; через 1.5 с 22 льда + скорость атаки -25% на 3 с; по клейму +10 | одобрено | `src/abilities/abilityDefs/ice/frost_wreath.ts` |
+| bitter_chill | ice | Стужа | Лёд | все враги | каст 2 с, кд 12 с: 12 льда всем + скорость атаки всех врагов -30% на 3 с | одобрено | `src/abilities/abilityDefs/ice/bitter_chill.ts` |
 | fireball | fire | Огненный шар | Огонь | цель | 42 урона + горение 8/с на 4 с | одобрено | `src/abilities/abilityDefs/fire/fireball.ts` |
 | flame_cone | fire | Дыхание дракона | Огонь | зона | клик ряд 1: 40 в клик, 22 в до 3 клеток выше | одобрено | `src/abilities/abilityDefs/fire/flame_cone.ts` |
-| flame_carapace | fire | Пламенный панцирь | Огонь | на себя | на себя: щит 58 на 6 с, входящий урон -15%, ответ 12 огня бьющему при ударе | черновик | `src/abilities/abilityDefs/fire/flame_carapace.ts` |
-| heat_brand | fire | Клеймо жара | Огонь | цель | цель: без урона, клеймо 6 с: усиливает Срыв жара / Пепельное кольцо / Падение жара по цели | черновик | `src/abilities/abilityDefs/fire/heat_brand.ts` |
-| heat_rupture | fire | Срыв жара | Огонь | цель | цель: 24 огня; с Клеймом жара 48 + горение 10/с 3 с и снятие; иначе горение 6/с 3 с | черновик | `src/abilities/abilityDefs/fire/heat_rupture.ts` |
-| coal_trail | fire | Угольная тропа | Огонь | зона | зона: диагональ 3 клетки через клик; 18 огня сразу + поле горения 6/с на 4 с | черновик | `src/abilities/abilityDefs/fire/coal_trail.ts` |
-| ash_ring | fire | Пепельное кольцо | Огонь | зона | зона: клик пустой, кольцо 4 клеток; через 1.5 с 22 огня; по клейму +10 | черновик | `src/abilities/abilityDefs/fire/ash_ring.ts` |
-| hellish_heat | fire | Адский зной | Огонь | все враги | все враги: каст 2.5 с, кд 14 с: 14 огня всем; с горением +8 и обновление горения 8/с на 4 с | черновик | `src/abilities/abilityDefs/fire/hellish_heat.ts` |
-| twin_hearth | fire | Двойной очаг | Огонь | зона | зона: клик пустой, два очага через клетку слева и справа; по 34 огня сразу | черновик | `src/abilities/abilityDefs/fire/twin_hearth.ts` |
-| heat_fall | fire | Падение жара | Огонь | зона | зона: одна клетка клика; каст 2 с, через 1 с после каста 62 огня; по клейму +12 | черновик | `src/abilities/abilityDefs/fire/heat_fall.ts` |
+| flame_carapace | fire | Пламенный панцирь | Огонь | на себя | на себя: щит 58 на 6 с, входящий урон -15%, ответ 12 огня бьющему при ударе | одобрено | `src/abilities/abilityDefs/fire/flame_carapace.ts` |
+| heat_brand | fire | Клеймо жара | Огонь | цель | цель: без урона, клеймо 6 с: усиливает Срыв жара / Пепельное кольцо / Падение жара по цели | одобрено | `src/abilities/abilityDefs/fire/heat_brand.ts` |
+| heat_rupture | fire | Срыв жара | Огонь | цель | цель: 24 огня; с Клеймом жара 48 + горение 10/с 3 с и снятие; иначе горение 6/с 3 с | одобрено | `src/abilities/abilityDefs/fire/heat_rupture.ts` |
+| coal_trail | fire | Угольная тропа | Огонь | зона | зона: диагональ 3 клетки через клик; 18 огня сразу + поле горения 6/с на 4 с | одобрено | `src/abilities/abilityDefs/fire/coal_trail.ts` |
+| ash_ring | fire | Пепельное кольцо | Огонь | зона | зона: клик пустой, кольцо 4 клеток; через 1.5 с 22 огня; по клейму +10 | одобрено | `src/abilities/abilityDefs/fire/ash_ring.ts` |
+| hellish_heat | fire | Адский зной | Огонь | все враги | все враги: каст 2.5 с, кд 14 с: 14 огня всем; с горением +8 и обновление горения 8/с на 4 с | одобрено | `src/abilities/abilityDefs/fire/hellish_heat.ts` |
+| twin_hearth | fire | Двойной очаг | Огонь | зона | зона: клик пустой, два очага через клетку слева и справа; по 34 огня сразу | одобрено | `src/abilities/abilityDefs/fire/twin_hearth.ts` |
+| heat_fall | fire | Падение жара | Огонь | зона | зона: одна клетка клика; каст 2 с, через 1 с после каста 62 огня; по клейму +12 | одобрено | `src/abilities/abilityDefs/fire/heat_fall.ts` |
 | hammer_throw | light | Бросок молота | Свет | цель | 45 урона + стан 2.2 с, только ближний ряд | одобрено | `src/abilities/abilityDefs/light/hammer_throw.ts` |
 | dawn_barrier | light | Барьер рассвета | Свет | на себя | щит 62 на 6 с + снимает один дебафф с героя, без урона по врагам | черновик | `src/abilities/abilityDefs/light/dawn_barrier.ts` |
 | sanctifying_ray | light | Освящающий луч | Свет | цель | 38 урона света по цели; +20, если на цели любой дебафф (any_debuff) | черновик | `src/abilities/abilityDefs/light/sanctifying_ray.ts` |
@@ -101,17 +101,17 @@
 | oblivion_field | mind | Поле забытья | Разум | зона | зона: клик пустой, шахматный узор 4 клеток; поле 5 с: молчание, пока враг на клетке | черновик | `src/abilities/abilityDefs/mind/oblivion_field.ts` |
 | mind_ward | mind | Щит рассудка | Разум | на себя | на себя: щит 55 на 6 с; первый контроль по герою короче на 50% | черновик | `src/abilities/abilityDefs/mind/mind_ward.ts` |
 | terror_chorus | mind | Хор ужаса | Разум | все враги | все враги: каст 2.5 с, кд 14 с: 12 разума всем + страх 2 с; по Печати воли +8 и страх 3 с | черновик | `src/abilities/abilityDefs/mind/terror_chorus.ts` |
-| thunder_strike | lightning | Громовой удар | Молния | цель | 40 урона молнии + 1 стак шока (любая Молния +15%/стак, до 3), 5 с | черновик | `src/abilities/abilityDefs/lightning/thunder_strike.ts` |
-| overload | lightning | Перегрузка | Молния | на себя | без урона, следующая молния с уроном +50%, 6 с, один каст | черновик | `src/abilities/abilityDefs/lightning/overload.ts` |
-| arc_split | lightning | Дуговой раскол | Молния | зона | 40/28/28 + 1 стак шока на каждую цель; раскол вдаль, на 4-м ряду - к герою | черновик | `src/abilities/abilityDefs/lightning/arc_split.ts` |
+| thunder_strike | lightning | Громовой удар | Молния | цель | 40 урона молнии + 1 стак шока (любая Молния +15%/стак, до 3), 5 с | одобрено | `src/abilities/abilityDefs/lightning/thunder_strike.ts` |
+| overload | lightning | Перегрузка | Молния | на себя | без урона, следующая молния с уроном +50%, 6 с, один каст | одобрено | `src/abilities/abilityDefs/lightning/overload.ts` |
+| arc_split | lightning | Дуговой раскол | Молния | зона | 40/28/28 + 1 стак шока на каждую цель; раскол вдаль, на 4-м ряду - к герою | одобрено | `src/abilities/abilityDefs/lightning/arc_split.ts` |
 | storm_front | lightning | Грозовой фронт | Молния | все враги | 24 урона всем + 1 стак шока на каждого (любая Молния +15%/стак, до 3) | отказ | `src/abilities/abilityDefs/lightning/storm_front.ts` |
-| chain_lightning | lightning | Цепная молния | Молния | цель | база 36, до 4 целей, прыжок манхэттен 1, урон 100/75/50/25% | черновик | `src/abilities/abilityDefs/lightning/chain_lightning.ts` |
-| thunder_pillar | lightning | Громовой столб | Молния | зона | зона: столбец через клик 36/24/24/24 молнии + 1 стак шока на каждую цель | черновик | `src/abilities/abilityDefs/lightning/thunder_pillar.ts` |
-| spark_armor | lightning | Искровая броня | Молния | на себя | на себя 6 с: каждый мили-удар по герою - 14 молнии бьющему + 1 стак шока | черновик | `src/abilities/abilityDefs/lightning/spark_armor.ts` |
-| sky_nail | lightning | Небесный гвоздь | Молния | цель | цель: каст 1.5 с; через 1.2 с после каста 48 молнии по клетке цели на момент каста + 1 шок | черновик | `src/abilities/abilityDefs/lightning/sky_nail.ts` |
-| shock_devour | lightning | Пожиратель шока | Молния | цель | цель: 22 молнии; снимает все стаки шока и +18 урона за каждый снятый стак | черновик | `src/abilities/abilityDefs/lightning/shock_devour.ts` |
-| static_field | lightning | Статическое поле | Молния | зона | зона: клик пустой, 4 угла; поле 4 с: 7 молнии/с; при первом тике по врагу +1 шок | черновик | `src/abilities/abilityDefs/lightning/static_field.ts` |
-| deafening_peal | lightning | Глухой раскат | Молния | все враги | каст 2.5 с, кд 14 с: 10 молнии всем + прерывание каста + оглушение 1.2 с | черновик | `src/abilities/abilityDefs/lightning/deafening_peal.ts` |
+| chain_lightning | lightning | Цепная молния | Молния | цель | база 36, до 4 целей, прыжок манхэттен 1, урон 100/75/50/25% | одобрено | `src/abilities/abilityDefs/lightning/chain_lightning.ts` |
+| thunder_pillar | lightning | Громовой столб | Молния | зона | зона: столбец через клик 36/24/24/24 молнии + 1 стак шока на каждую цель | одобрено | `src/abilities/abilityDefs/lightning/thunder_pillar.ts` |
+| spark_armor | lightning | Искровая броня | Молния | на себя | на себя 6 с: каждый мили-удар по герою - 14 молнии бьющему + 1 стак шока | одобрено | `src/abilities/abilityDefs/lightning/spark_armor.ts` |
+| sky_nail | lightning | Небесный гвоздь | Молния | цель | цель: каст 1.5 с; через 1.2 с после каста 48 молнии по клетке цели на момент каста + 1 шок | одобрено | `src/abilities/abilityDefs/lightning/sky_nail.ts` |
+| shock_devour | lightning | Пожиратель шока | Молния | цель | цель: 22 молнии; снимает все стаки шока и +18 урона за каждый снятый стак | одобрено | `src/abilities/abilityDefs/lightning/shock_devour.ts` |
+| static_field | lightning | Статическое поле | Молния | зона | зона: клик пустой, 4 угла; поле 4 с: 7 молнии/с; при первом тике по врагу +1 шок | одобрено | `src/abilities/abilityDefs/lightning/static_field.ts` |
+| deafening_peal | lightning | Глухой раскат | Молния | все враги | каст 2.5 с, кд 14 с: 10 молнии всем + прерывание каста + оглушение 1.2 с | одобрено | `src/abilities/abilityDefs/lightning/deafening_peal.ts` |
 | phantom_shot | illusion | Призрачный выстрел | Иллюзии | цель | 38 эфир + следующая автоатака врага промах | одобрено | `src/abilities/abilityDefs/illusion/phantom_shot.ts` |
 | image_reflect | illusion | Отражение образа | Иллюзии | на себя | 5 с, первый удар по герою без урона и без эффектов, 1 раз | одобрено | `src/abilities/abilityDefs/illusion/image_reflect.ts` |
 | ether_breach | illusion | Эфирный разлом | Иллюзии | зона | клик пустой, 34 эфир на кресте вокруг | одобрено | `src/abilities/abilityDefs/illusion/ether_breach.ts` |
@@ -162,46 +162,46 @@
 | stone_rampart | earth | Каменный вал | Земля | зона | зона: ряд из 3 клеток, 40 в клике + оглушение 1.2 с, по 28 на соседях | одобрено | `src/abilities/abilityDefs/earth/stone_rampart.ts` |
 | rockfall | earth | Обвал | Земля | зона | зона: две пачки по 2 клетки с пропуском через пустой клик; через 1.8 с по 30 земли; по рыхлости +12 | одобрено | `src/abilities/abilityDefs/earth/rockfall.ts` |
 | stone_pillar | earth | Каменный столб | Земля | зона | зона: столбец через клик, каст 1.5 с: 36 в клике, по 24 на трёх клетках столбца | одобрено | `src/abilities/abilityDefs/earth/stone_pillar.ts` |
-| bone_servant | necromancy | Костяной слуга | Некромантия | на себя | призыв костяного прислужника в слот слева/справа от героя, кд 14 с, до 2 слотов | черновик | `src/abilities/abilityDefs/necromancy/bone_servant.ts` |
-| life_siphon | necromancy | Вытягивание жизни | Некромантия | цель | канал 2.5 с: 5×8 смерти каждые 0.5 с + лечение героя 50% за тик | черновик | `src/abilities/abilityDefs/necromancy/life_siphon.ts` |
-| grave_dust | necromancy | Погребальная пыль | Некромантия | зона | клик пустой, шахматный узор: разложение 8/с на 4 с на четырёх клетках вокруг | черновик | `src/abilities/abilityDefs/necromancy/grave_dust.ts` |
-| grave_whisper | necromancy | Шёпот могилы | Некромантия | все враги | каст 2.5 с, кд 14 с: 14 урона смерти всем + урон атаки всех врагов -30% на 4 с | черновик | `src/abilities/abilityDefs/necromancy/grave_whisper.ts` |
-| devour_minion | necromancy | Пожирание слуги | Некромантия | на себя | поглощает вашего прислужника: лечение 45 + щит 40 на 5 с, без урона врагам | черновик | `src/abilities/abilityDefs/necromancy/devour_minion.ts` |
-| taint_brand | necromancy | Клеймо тлена | Некромантия | цель | цель: без урона, клеймо 6 с: усиливает Жнеца душ / Столб праха по цели; при смерти цели лечение 25 | черновик | `src/abilities/abilityDefs/necromancy/taint_brand.ts` |
-| ash_pillar | necromancy | Столб праха | Некромантия | зона | зона: столбец через клик; через 1.8 с 28/18/18/18 смерти; по Клейму тлена +12 и снятие | черновик | `src/abilities/abilityDefs/necromancy/ash_pillar.ts` |
-| soul_reaper | necromancy | Жнец душ | Некромантия | цель | цель: 28 смерти; с Клеймом тлена 54 + разложение 8/с 3 с и снятие; иначе при HP цели ≤35% - 48 | черновик | `src/abilities/abilityDefs/necromancy/soul_reaper.ts` |
-| bone_retort | necromancy | Костяной отпор | Некромантия | на себя | на себя 5 с: щит 55; каждый удар по герою - атакующий получает 14 смерти | черновик | `src/abilities/abilityDefs/necromancy/bone_retort.ts` |
-| rot_command | necromancy | Приказ гнили | Некромантия | на себя | каст 1.5 с: прислужники +40% урона атаки 6 с, удары вешают разложение 6/с 3 с | черновик | `src/abilities/abilityDefs/necromancy/rot_command.ts` |
-| blood_tithe | blood | Дань крови | Кровь | на себя | жертва 12% текущего HP: урон Крови +25% и вампиризм 20% на 6 с | черновик | `src/abilities/abilityDefs/blood/blood_tithe.ts` |
-| open_vein | blood | Вскрытие жилы | Кровь | цель | 36 урона крови + кровотечение 10/с на 5 с | черновик | `src/abilities/abilityDefs/blood/open_vein.ts` |
-| crimson_spray | blood | Багровый веер | Кровь | зона | клик + клин к герою 38/26/26 + кровотечение 8/с 3 с | черновик | `src/abilities/abilityDefs/blood/crimson_spray.ts` |
-| blood_pulse | blood | Пульс крови | Кровь | все враги | каст 2.5 с, кд 14 с: 13 урона крови всем + кровотечение 6/с 3 с | черновик | `src/abilities/abilityDefs/blood/blood_pulse.ts` |
-| scarlet_reap | blood | Жатва алого | Кровь | цель | каст 1.8 с, жертва 8% HP: 52 крови; при кровотечении +50% урона и лечение 30 | черновик | `src/abilities/abilityDefs/blood/scarlet_reap.ts` |
-| crimson_shell | blood | Багровая оболочка | Кровь | на себя | на себя: жертва 10% текущего HP, щит 58 на 5 с | черновик | `src/abilities/abilityDefs/blood/crimson_shell.ts` |
-| blood_brand | blood | Метка крови | Кровь | цель | цель: без урона, метка 6 с: усиливает Кровавый срыв / Алую дугу | черновик | `src/abilities/abilityDefs/blood/blood_brand.ts` |
-| sanguine_burst | blood | Кровавый срыв | Кровь | цель | цель: 24 крови; с Меткой крови 50 + лечение 25 и снятие; иначе при кровотечении 36 | черновик | `src/abilities/abilityDefs/blood/sanguine_burst.ts` |
-| scarlet_arc | blood | Алая дуга | Кровь | зона | зона: клик пустой, кольцо 6 клеток; через 1.6 с 22 крови; по Метке крови +12 | черновик | `src/abilities/abilityDefs/blood/scarlet_arc.ts` |
-| blood_rite | blood | Ритуал крови | Кровь | все враги | каст 2 с, кд 12 с: 10 крови всем; лечение 10 за каждого поражённого с кровотечением | черновик | `src/abilities/abilityDefs/blood/blood_rite.ts` |
-| evil_eye | witchcraft | Сглаз | Колдовство | цель | цель: 38 порча + урон атаки цели снижен на 30% на 4 с | черновик | `src/abilities/abilityDefs/witchcraft/evil_eye.ts` |
-| mana_offering | witchcraft | Жертва маны | Колдовство | на себя | на себя: дополнительно 30 маны, лечение 45, без урона врагам | черновик | `src/abilities/abilityDefs/witchcraft/mana_offering.ts` |
-| rot_seal | witchcraft | Гнилая печать | Колдовство | цель | цель: без урона, печать 6 с: усиливает Срыв порчи / Перенос порчи / Чумную полосу | черновик | `src/abilities/abilityDefs/witchcraft/rot_seal.ts` |
-| curse_rupture | witchcraft | Срыв порчи | Колдовство | цель | цель: 26 порча; с Гнилой печатью 52 и снятие; иначе при any_debuff 36 | черновик | `src/abilities/abilityDefs/witchcraft/curse_rupture.ts` |
-| skew_hex | witchcraft | Косое проклятие | Колдовство | зона | зона: диагональный клин от клика 36/24/24 порчи + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/witchcraft/skew_hex.ts` |
-| twin_bonds | witchcraft | Узы двоих | Колдовство | цель | цель: 20 порча + связь с соседом 5 с: 40% входящего урона зеркалится на связанного | черновик | `src/abilities/abilityDefs/witchcraft/twin_bonds.ts` |
-| blight_whisper | witchcraft | Шепот порчи | Колдовство | все враги | каст 2.5 с, кд 14 с: 14 порча всем + урон атаки всех врагов -25% на 4 с | черновик | `src/abilities/abilityDefs/witchcraft/blight_whisper.ts` |
-| hex_field | witchcraft | Поле сглаза | Колдовство | зона | зона: углы вокруг пустого клика; через 1.5 с 22 порча + точность автоатак -30% на 3 с | черновик | `src/abilities/abilityDefs/witchcraft/hex_field.ts` |
-| plague_band | witchcraft | Чумная полоса | Колдовство | зона | зона: ряд из 3 30/20/20 порчи + порча 6/с на 3 с; по Гнилой печати +10 | черновик | `src/abilities/abilityDefs/witchcraft/plague_band.ts` |
-| blight_transfer | witchcraft | Перенос порчи | Колдовство | цель | цель: 28 порча; с Гнилой печатью - снять и перенести на соседа манхэттен ≤2 с +18 | черновик | `src/abilities/abilityDefs/witchcraft/blight_transfer.ts` |
-| bolt_strike | mechanics | Болтовой удар | Механика | цель | цель: 38 механика; если на клетке цели ваше устройство - дополнительно 16 | черновик | `src/abilities/abilityDefs/mechanics/bolt_strike.ts` |
-| gear_carapace | mechanics | Шестерённый панцирь | Механика | на себя | на себя: щит 55 на 5 с + входящий физический урон снижен на 25% на 5 с | черновик | `src/abilities/abilityDefs/mechanics/gear_carapace.ts` |
-| assault_turret | mechanics | Штурмовая турель | Механика | зона | зона: клик пустой - турель 6 с; каждые 1.5 с 14 механика по ближайшему врагу манхэттен ≤2 | черновик | `src/abilities/abilityDefs/mechanics/assault_turret.ts` |
-| spring_trap | mechanics | Пружинный капкан | Механика | зона | зона: клик - мина 10 с; при входе врага 32 механика + оглушение 1.2 с, мина сгорает | черновик | `src/abilities/abilityDefs/mechanics/spring_trap.ts` |
-| clockwork_charge | mechanics | Часовой заряд | Механика | зона | зона: клик - заряд; через 2 с 42 механика только на клетке клика | черновик | `src/abilities/abilityDefs/mechanics/clockwork_charge.ts` |
-| sync_salvo | mechanics | Синхронный залп | Механика | на себя | на себя: все ваши устройства на поле один раз срабатывают | черновик | `src/abilities/abilityDefs/mechanics/sync_salvo.ts` |
-| chamber_feed | mechanics | Досылка | Механика | на себя | на себя: кулдауны всех способностей Механики сокращаются на 3 с | черновик | `src/abilities/abilityDefs/mechanics/chamber_feed.ts` |
-| saw_strip | mechanics | Пильная полоса | Механика | зона | зона: ряд из 3 через клик - поле 4 с: 7 механика/с | черновик | `src/abilities/abilityDefs/mechanics/saw_strip.ts` |
-| magnetic_clamp | mechanics | Магнитная клешня | Механика | цель | цель: 24 механика + цель не может сменить клетку на 2.5 с | черновик | `src/abilities/abilityDefs/mechanics/magnetic_clamp.ts` |
-| emp_pulse | mechanics | Импульс разряда | Механика | все враги | каст 2.5 с, кд 14 с: 12 механика всем + прерывание каста + точность -25% на 3 с | черновик | `src/abilities/abilityDefs/mechanics/emp_pulse.ts` |
+| bone_servant | necromancy | Костяной слуга | Некромантия | на себя | призыв костяного прислужника в слот слева/справа от героя, кд 14 с, до 2 слотов | одобрено | `src/abilities/abilityDefs/necromancy/bone_servant.ts` |
+| life_siphon | necromancy | Вытягивание жизни | Некромантия | цель | канал 2.5 с: 5×8 смерти каждые 0.5 с + лечение героя 50% за тик | одобрено | `src/abilities/abilityDefs/necromancy/life_siphon.ts` |
+| grave_dust | necromancy | Погребальная пыль | Некромантия | зона | клик пустой, шахматный узор: разложение 8/с на 4 с на четырёх клетках вокруг | одобрено | `src/abilities/abilityDefs/necromancy/grave_dust.ts` |
+| grave_whisper | necromancy | Шёпот могилы | Некромантия | все враги | каст 2.5 с, кд 14 с: 14 урона смерти всем + урон атаки всех врагов -30% на 4 с | одобрено | `src/abilities/abilityDefs/necromancy/grave_whisper.ts` |
+| devour_minion | necromancy | Пожирание слуги | Некромантия | на себя | поглощает вашего прислужника: лечение 45 + щит 40 на 5 с, без урона врагам | одобрено | `src/abilities/abilityDefs/necromancy/devour_minion.ts` |
+| taint_brand | necromancy | Клеймо тлена | Некромантия | цель | цель: без урона, клеймо 6 с: усиливает Жнеца душ / Столб праха по цели; при смерти цели лечение 25 | одобрено | `src/abilities/abilityDefs/necromancy/taint_brand.ts` |
+| ash_pillar | necromancy | Столб праха | Некромантия | зона | зона: столбец через клик; через 1.8 с 28/18/18/18 смерти; по Клейму тлена +12 и снятие | одобрено | `src/abilities/abilityDefs/necromancy/ash_pillar.ts` |
+| soul_reaper | necromancy | Жнец душ | Некромантия | цель | цель: 28 смерти; с Клеймом тлена 54 + разложение 8/с 3 с и снятие; иначе при HP цели ≤35% - 48 | одобрено | `src/abilities/abilityDefs/necromancy/soul_reaper.ts` |
+| bone_retort | necromancy | Костяной отпор | Некромантия | на себя | на себя 5 с: щит 55; каждый удар по герою - атакующий получает 14 смерти | одобрено | `src/abilities/abilityDefs/necromancy/bone_retort.ts` |
+| rot_command | necromancy | Приказ гнили | Некромантия | на себя | каст 1.5 с: прислужники +40% урона атаки 6 с, удары вешают разложение 6/с 3 с | одобрено | `src/abilities/abilityDefs/necromancy/rot_command.ts` |
+| blood_tithe | blood | Дань крови | Кровь | на себя | жертва 12% текущего HP: урон Крови +25% и вампиризм 20% на 6 с | одобрено | `src/abilities/abilityDefs/blood/blood_tithe.ts` |
+| open_vein | blood | Вскрытие жилы | Кровь | цель | 36 урона крови + кровотечение 10/с на 5 с | одобрено | `src/abilities/abilityDefs/blood/open_vein.ts` |
+| crimson_spray | blood | Багровый веер | Кровь | зона | клик + клин к герою 38/26/26 + кровотечение 8/с 3 с | одобрено | `src/abilities/abilityDefs/blood/crimson_spray.ts` |
+| blood_pulse | blood | Пульс крови | Кровь | все враги | каст 2.5 с, кд 14 с: 13 урона крови всем + кровотечение 6/с 3 с | одобрено | `src/abilities/abilityDefs/blood/blood_pulse.ts` |
+| scarlet_reap | blood | Жатва алого | Кровь | цель | каст 1.8 с, жертва 8% HP: 52 крови; при кровотечении +50% урона и лечение 30 | одобрено | `src/abilities/abilityDefs/blood/scarlet_reap.ts` |
+| crimson_shell | blood | Багровая оболочка | Кровь | на себя | на себя: жертва 10% текущего HP, щит 58 на 5 с | одобрено | `src/abilities/abilityDefs/blood/crimson_shell.ts` |
+| blood_brand | blood | Метка крови | Кровь | цель | цель: без урона, метка 6 с: усиливает Кровавый срыв / Алую дугу | одобрено | `src/abilities/abilityDefs/blood/blood_brand.ts` |
+| sanguine_burst | blood | Кровавый срыв | Кровь | цель | цель: 24 крови; с Меткой крови 50 + лечение 25 и снятие; иначе при кровотечении 36 | одобрено | `src/abilities/abilityDefs/blood/sanguine_burst.ts` |
+| scarlet_arc | blood | Алая дуга | Кровь | зона | зона: клик пустой, кольцо 6 клеток; через 1.6 с 22 крови; по Метке крови +12 | одобрено | `src/abilities/abilityDefs/blood/scarlet_arc.ts` |
+| blood_rite | blood | Ритуал крови | Кровь | все враги | каст 2 с, кд 12 с: 10 крови всем; лечение 10 за каждого поражённого с кровотечением | одобрено | `src/abilities/abilityDefs/blood/blood_rite.ts` |
+| evil_eye | witchcraft | Сглаз | Колдовство | цель | цель: 38 порча + урон атаки цели снижен на 30% на 4 с | одобрено | `src/abilities/abilityDefs/witchcraft/evil_eye.ts` |
+| mana_offering | witchcraft | Жертва маны | Колдовство | на себя | на себя: дополнительно 30 маны, лечение 45, без урона врагам | одобрено | `src/abilities/abilityDefs/witchcraft/mana_offering.ts` |
+| rot_seal | witchcraft | Гнилая печать | Колдовство | цель | цель: без урона, печать 6 с: усиливает Срыв порчи / Перенос порчи / Чумную полосу | одобрено | `src/abilities/abilityDefs/witchcraft/rot_seal.ts` |
+| curse_rupture | witchcraft | Срыв порчи | Колдовство | цель | цель: 26 порча; с Гнилой печатью 52 и снятие; иначе при any_debuff 36 | одобрено | `src/abilities/abilityDefs/witchcraft/curse_rupture.ts` |
+| skew_hex | witchcraft | Косое проклятие | Колдовство | зона | зона: диагональный клин от клика 36/24/24 порчи + скорость атаки -25% на 3 с | одобрено | `src/abilities/abilityDefs/witchcraft/skew_hex.ts` |
+| twin_bonds | witchcraft | Узы двоих | Колдовство | цель | цель: 20 порча + связь с соседом 5 с: 40% входящего урона зеркалится на связанного | одобрено | `src/abilities/abilityDefs/witchcraft/twin_bonds.ts` |
+| blight_whisper | witchcraft | Шепот порчи | Колдовство | все враги | каст 2.5 с, кд 14 с: 14 порча всем + урон атаки всех врагов -25% на 4 с | одобрено | `src/abilities/abilityDefs/witchcraft/blight_whisper.ts` |
+| hex_field | witchcraft | Поле сглаза | Колдовство | зона | зона: углы вокруг пустого клика; через 1.5 с 22 порча + точность автоатак -30% на 3 с | одобрено | `src/abilities/abilityDefs/witchcraft/hex_field.ts` |
+| plague_band | witchcraft | Чумная полоса | Колдовство | зона | зона: ряд из 3 30/20/20 порчи + порча 6/с на 3 с; по Гнилой печати +10 | одобрено | `src/abilities/abilityDefs/witchcraft/plague_band.ts` |
+| blight_transfer | witchcraft | Перенос порчи | Колдовство | цель | цель: 28 порча; с Гнилой печатью - снять и перенести на соседа манхэттен ≤2 с +18 | одобрено | `src/abilities/abilityDefs/witchcraft/blight_transfer.ts` |
+| bolt_strike | mechanics | Болтовой удар | Механика | цель | цель: 38 механика; если на клетке цели ваше устройство - дополнительно 16 | одобрено | `src/abilities/abilityDefs/mechanics/bolt_strike.ts` |
+| gear_carapace | mechanics | Шестерённый панцирь | Механика | на себя | на себя: щит 55 на 5 с + входящий физический урон снижен на 25% на 5 с | одобрено | `src/abilities/abilityDefs/mechanics/gear_carapace.ts` |
+| assault_turret | mechanics | Штурмовая турель | Механика | зона | зона: клик пустой - турель 6 с; каждые 1.5 с 14 механика по ближайшему врагу манхэттен ≤2 | одобрено | `src/abilities/abilityDefs/mechanics/assault_turret.ts` |
+| spring_trap | mechanics | Пружинный капкан | Механика | зона | зона: клик - мина 10 с; при входе врага 32 механика + оглушение 1.2 с, мина сгорает | одобрено | `src/abilities/abilityDefs/mechanics/spring_trap.ts` |
+| clockwork_charge | mechanics | Часовой заряд | Механика | зона | зона: клик - заряд; через 2 с 42 механика только на клетке клика | одобрено | `src/abilities/abilityDefs/mechanics/clockwork_charge.ts` |
+| sync_salvo | mechanics | Синхронный залп | Механика | на себя | на себя: все ваши устройства на поле один раз срабатывают | одобрено | `src/abilities/abilityDefs/mechanics/sync_salvo.ts` |
+| chamber_feed | mechanics | Досылка | Механика | на себя | на себя: кулдауны всех способностей Механики сокращаются на 3 с | одобрено | `src/abilities/abilityDefs/mechanics/chamber_feed.ts` |
+| saw_strip | mechanics | Пильная полоса | Механика | зона | зона: ряд из 3 через клик - поле 4 с: 7 механика/с | одобрено | `src/abilities/abilityDefs/mechanics/saw_strip.ts` |
+| magnetic_clamp | mechanics | Магнитная клешня | Механика | цель | цель: 24 механика + цель не может сменить клетку на 2.5 с | одобрено | `src/abilities/abilityDefs/mechanics/magnetic_clamp.ts` |
+| emp_pulse | mechanics | Импульс разряда | Механика | все враги | каст 2.5 с, кд 14 с: 12 механика всем + прерывание каста + точность -25% на 3 с | одобрено | `src/abilities/abilityDefs/mechanics/emp_pulse.ts` |
 | true_shot | hunt | Верный выстрел | Охота | цель | цель: 42 физ | черновик | `src/abilities/abilityDefs/hunt/true_shot.ts` |
 | hunter_mark | hunt | Метка охотника | Охота | цель | цель: без урона, метка 6 с: усиливает Срыв добычи / Косой град / Тихую петлю по цели | черновик | `src/abilities/abilityDefs/hunt/hunter_mark.ts` |
 | quarry_break | hunt | Срыв добычи | Охота | цель | цель: 26 физ; с Меткой охотника 52 и снятие метки | черновик | `src/abilities/abilityDefs/hunt/quarry_break.ts` |

@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "life_siphon",
   name: "Вытягивание жизни",
   aspectId: "necromancy",
-  status: "черновик",
+  status: "одобрено",
   icon: "life_siphon.png",
   hook:
     "канал 2.5 с: 5 тиков смерти по 8 (суммарно 40) + лечение 50% нанесённого, каждые 0.5 с",
@@ -25,6 +25,20 @@ const def: AbilityCatalogDef = {
   ],
   extra:
     "Канал срывается при жёстком контроле на герое или если цель пропала из боя.",
+  combat: {
+    aspect: "necromancy",
+    glyph: "✝",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    damageChannel: "magical",
+    attackRange: "ranged",
+    effects: {
+      channelStages: 5,
+      channelStageInterval: 0.5,
+      lifeSiphonHealRatio: 0.5,
+    },
+  },
 };
 
 export default def;

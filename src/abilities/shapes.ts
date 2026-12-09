@@ -151,6 +151,71 @@ export function lieHaloCells(origin: GridPos): GridPos[] {
   return reactionRingCells(origin);
 }
 
+/**
+ * Багровый веер: клик (полный) + две клетки ближе к герою (вторичный).
+ * (0,0), (-1,+1), (+1,+1).
+ */
+export function crimsonSprayCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  const deltas = [
+    { col: 0, row: 0, full: true },
+    { col: -1, row: 1, full: false },
+    { col: 1, row: 1, full: false },
+  ];
+  const out: { pos: GridPos; full: boolean }[] = [];
+  for (const d of deltas) {
+    const pos = { col: origin.col + d.col, row: origin.row + d.row };
+    if (inBounds(pos)) out.push({ pos, full: d.full });
+  }
+  return out;
+}
+
+/** Алая дуга: то же кольцо из 6 клеток. */
+export function scarletArcCells(origin: GridPos): GridPos[] {
+  return reactionRingCells(origin);
+}
+
+/** Морозный венец: то же кольцо из 6 клеток. */
+export function frostWreathCells(origin: GridPos): GridPos[] {
+  return reactionRingCells(origin);
+}
+
+/** Пепельное кольцо: ортогональный крест из 4 клеток (клик без урона). */
+export function ashRingCells(origin: GridPos): GridPos[] {
+  return orthoNeighbors(origin);
+}
+
+/**
+ * Угольная тропа: диагональ NW-SE через клик (3 клетки).
+ * (dcol -1, drow -1), (0, 0), (dcol +1, drow +1).
+ */
+export function coalTrailCells(origin: GridPos): GridPos[] {
+  const deltas = [
+    { col: -1, row: -1 },
+    { col: 0, row: 0 },
+    { col: 1, row: 1 },
+  ];
+  const out: GridPos[] = [];
+  for (const d of deltas) {
+    const p = { col: origin.col + d.col, row: origin.row + d.row };
+    if (inBounds(p)) out.push(p);
+  }
+  return out;
+}
+
+/** Двойной очаг: клетки слева и справа от пустого клика. */
+export function twinHearthCells(origin: GridPos): GridPos[] {
+  const deltas = [
+    { col: -1, row: 0 },
+    { col: 1, row: 0 },
+  ];
+  const out: GridPos[] = [];
+  for (const d of deltas) {
+    const p = { col: origin.col + d.col, row: origin.row + d.row };
+    if (inBounds(p)) out.push(p);
+  }
+  return out;
+}
+
 /** Травля: клик без эффекта, четыре диагонали (как ядовитый куст / звезда разлома). */
 export function harryingCells(origin: GridPos): GridPos[] {
   return poisonBushCells(origin);
@@ -220,6 +285,16 @@ export function stonePillarCells(origin: GridPos): { pos: GridPos; full: boolean
   return windPillarCells(origin);
 }
 
+/** Погребальная пыль: клик без эффекта, четыре диагонали. */
+export function graveDustCells(origin: GridPos): GridPos[] {
+  return poisonBushCells(origin);
+}
+
+/** Столб праха: весь столбец клика; якорь - полный урон. */
+export function ashPillarCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  return windPillarCells(origin);
+}
+
 /** Ветряной столб: весь столбец клика; якорь - полный урон. */
 export function windPillarCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
   const out: { pos: GridPos; full: boolean }[] = [];
@@ -251,6 +326,69 @@ export function boarSpiritColumn(col: number): GridPos[] {
     out.push({ col, row });
   }
   return out;
+}
+
+/**
+ * Дуговой раскол: клик (полный) + две клетки в стороны на соседнем ряду.
+ * Не на дальнем (row 0) - раскол вдаль (drow -1); на дальнем - к герою (drow +1).
+ */
+export function arcSplitCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  const out: { pos: GridPos; full: boolean }[] = [];
+  if (inBounds(origin)) out.push({ pos: { ...origin }, full: true });
+  const drow = origin.row === 0 ? 1 : -1;
+  for (const dc of [-1, 1]) {
+    const pos = { col: origin.col + dc, row: origin.row + drow };
+    if (inBounds(pos)) out.push({ pos, full: false });
+  }
+  return out;
+}
+
+/** Громовой столб: весь столбец клика. */
+export function thunderPillarCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  return windPillarCells(origin);
+}
+
+/** Статическое поле: клик без эффекта, четыре диагонали. */
+export function staticFieldCells(origin: GridPos): GridPos[] {
+  return poisonBushCells(origin);
+}
+
+/** Пильная полоса: клик + соседи слева/справа на том же ряду. */
+export function sawStripCells(origin: GridPos): GridPos[] {
+  const out: GridPos[] = [];
+  if (inBounds(origin)) out.push({ ...origin });
+  for (const dc of [-1, 1]) {
+    const pos = { col: origin.col + dc, row: origin.row };
+    if (inBounds(pos)) out.push(pos);
+  }
+  return out;
+}
+
+/**
+ * Косое проклятие: клик (полный) + ( +1,-1 ) и ( -1,+1 ).
+ */
+export function skewHexCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  const deltas = [
+    { col: 0, row: 0, full: true },
+    { col: 1, row: -1, full: false },
+    { col: -1, row: 1, full: false },
+  ];
+  const out: { pos: GridPos; full: boolean }[] = [];
+  for (const d of deltas) {
+    const pos = { col: origin.col + d.col, row: origin.row + d.row };
+    if (inBounds(pos)) out.push({ pos, full: d.full });
+  }
+  return out;
+}
+
+/** Поле сглаза: клик без эффекта, четыре угловые клетки. */
+export function hexFieldCells(origin: GridPos): GridPos[] {
+  return poisonBushCells(origin);
+}
+
+/** Чумная полоса: горизонтальный ряд из 3 (как взмах когтей). */
+export function plagueBandCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  return clawSweepCells(origin);
 }
 
 /**

@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "open_vein",
   name: "Вскрытие жилы",
   aspectId: "blood",
-  status: "черновик",
+  status: "одобрено",
   icon: "open_vein.png",
   hook: "36 урона крови + кровотечение 10/с на 5 с",
   description:
@@ -19,6 +19,14 @@ const def: AbilityCatalogDef = {
     "36 урона крови по выбранному врагу",
     "кровотечение 10 урона крови в секунду на 5 с",
   ],
+  combat: {
+    aspect: "blood",
+    glyph: "🩸",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { bleedPerSec: 10, bleedDuration: 5 },
+  },
 };
 
 export default def;

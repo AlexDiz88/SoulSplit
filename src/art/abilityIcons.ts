@@ -1,12 +1,24 @@
 import titanMightIconUrl from "../../assets/art/skills/titan_might.png";
 import dragonBreathIconUrl from "../../assets/art/skills/dragon_breath.png";
 import fireballIconUrl from "../../assets/art/skills/fireball.png";
+import flameCarapaceIconUrl from "../../assets/art/skills/flame_carapace.png";
+import heatBrandIconUrl from "../../assets/art/skills/heat_brand.png";
+import heatRuptureIconUrl from "../../assets/art/skills/heat_rupture.png";
+import coalTrailIconUrl from "../../assets/art/skills/coal_trail.png";
+import ashRingIconUrl from "../../assets/art/skills/ash_ring.png";
+import hellishHeatIconUrl from "../../assets/art/skills/hellish_heat.png";
+import twinHearthIconUrl from "../../assets/art/skills/twin_hearth.png";
+import heatFallIconUrl from "../../assets/art/skills/heat_fall.png";
 import frostShieldIconUrl from "../../assets/art/skills/frost_shield.png";
 import frostboltIconUrl from "../../assets/art/skills/frostbolt.png";
 import avalancheIconUrl from "../../assets/art/skills/avalanche.png";
 import frostArmorIconUrl from "../../assets/art/skills/frost_armor.png";
 import crystalCageIconUrl from "../../assets/art/skills/crystal_cage.png";
 import frostBreathIconUrl from "../../assets/art/skills/frost_breath.png";
+import frostBrandIconUrl from "../../assets/art/skills/frost_brand.png";
+import iceShardIconUrl from "../../assets/art/skills/ice_shard.png";
+import frostWreathIconUrl from "../../assets/art/skills/frost_wreath.png";
+import bitterChillIconUrl from "../../assets/art/skills/bitter_chill.png";
 import hammerThrowIconUrl from "../../assets/art/skills/hammer_throw.png";
 import emptySkillIconUrl from "../../assets/art/skills/no_image.png";
 import severArteryIconUrl from "../../assets/art/skills/sever_artery.png";
@@ -78,6 +90,56 @@ import guiseShatterIconUrl from "../../assets/art/skills/guise_shatter.png";
 import lieHaloIconUrl from "../../assets/art/skills/lie_halo.png";
 import deceitVeilIconUrl from "../../assets/art/skills/deceit_veil.png";
 import phantomChoirIconUrl from "../../assets/art/skills/phantom_choir.png";
+import thunderStrikeIconUrl from "../../assets/art/skills/thunder_strike.png";
+import overloadIconUrl from "../../assets/art/skills/overload.png";
+import arcSplitIconUrl from "../../assets/art/skills/arc_split.png";
+import chainLightningIconUrl from "../../assets/art/skills/chain_lightning.png";
+import thunderPillarIconUrl from "../../assets/art/skills/thunder_pillar.png";
+import sparkArmorIconUrl from "../../assets/art/skills/spark_armor.png";
+import skyNailIconUrl from "../../assets/art/skills/sky_nail.png";
+import shockDevourIconUrl from "../../assets/art/skills/shock_devour.png";
+import staticFieldIconUrl from "../../assets/art/skills/static_field.png";
+import deafeningPealIconUrl from "../../assets/art/skills/deafening_peal.png";
+import boneServantIconUrl from "../../assets/art/skills/bone_servant.png";
+import lifeSiphonIconUrl from "../../assets/art/skills/life_siphon.png";
+import graveDustIconUrl from "../../assets/art/skills/grave_dust.png";
+import graveWhisperIconUrl from "../../assets/art/skills/grave_whisper.png";
+import devourMinionIconUrl from "../../assets/art/skills/devour_minion.png";
+import taintBrandIconUrl from "../../assets/art/skills/taint_brand.png";
+import ashPillarIconUrl from "../../assets/art/skills/ash_pillar.png";
+import soulReaperIconUrl from "../../assets/art/skills/soul_reaper.png";
+import boneRetortIconUrl from "../../assets/art/skills/bone_retort.png";
+import rotCommandIconUrl from "../../assets/art/skills/rot_command.png";
+import bloodTitheIconUrl from "../../assets/art/skills/blood_tithe.png";
+import openVeinIconUrl from "../../assets/art/skills/open_vein.png";
+import crimsonSprayIconUrl from "../../assets/art/skills/crimson_spray.png";
+import bloodPulseIconUrl from "../../assets/art/skills/blood_pulse.png";
+import scarletReapIconUrl from "../../assets/art/skills/scarlet_reap.png";
+import crimsonShellIconUrl from "../../assets/art/skills/crimson_shell.png";
+import bloodBrandIconUrl from "../../assets/art/skills/blood_brand.png";
+import sanguineBurstIconUrl from "../../assets/art/skills/sanguine_burst.png";
+import scarletArcIconUrl from "../../assets/art/skills/scarlet_arc.png";
+import bloodRiteIconUrl from "../../assets/art/skills/blood_rite.png";
+import boltStrikeIconUrl from "../../assets/art/skills/bolt_strike.png";
+import gearCarapaceIconUrl from "../../assets/art/skills/gear_carapace.png";
+import assaultTurretIconUrl from "../../assets/art/skills/assault_turret.png";
+import springTrapIconUrl from "../../assets/art/skills/spring_trap.png";
+import clockworkChargeIconUrl from "../../assets/art/skills/clockwork_charge.png";
+import syncSalvoIconUrl from "../../assets/art/skills/sync_salvo.png";
+import chamberFeedIconUrl from "../../assets/art/skills/chamber_feed.png";
+import sawStripIconUrl from "../../assets/art/skills/saw_strip.png";
+import magneticClampIconUrl from "../../assets/art/skills/magnetic_clamp.png";
+import empPulseIconUrl from "../../assets/art/skills/emp_pulse.png";
+import evilEyeIconUrl from "../../assets/art/skills/evil_eye.png";
+import manaOfferingIconUrl from "../../assets/art/skills/mana_offering.png";
+import rotSealIconUrl from "../../assets/art/skills/rot_seal.png";
+import curseRuptureIconUrl from "../../assets/art/skills/curse_rupture.png";
+import skewHexIconUrl from "../../assets/art/skills/skew_hex.png";
+import twinBondsIconUrl from "../../assets/art/skills/twin_bonds.png";
+import blightWhisperIconUrl from "../../assets/art/skills/blight_whisper.png";
+import hexFieldIconUrl from "../../assets/art/skills/hex_field.png";
+import plagueBandIconUrl from "../../assets/art/skills/plague_band.png";
+import blightTransferIconUrl from "../../assets/art/skills/blight_transfer.png";
 import type { AbilityId } from "../types";
 
 /** Круглый плейсхолдер пустого слота панели способностей. */
@@ -91,8 +153,20 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   frost_armor: frostArmorIconUrl,
   crystal_cage: crystalCageIconUrl,
   frost_breath: frostBreathIconUrl,
+  frost_brand: frostBrandIconUrl,
+  ice_shard: iceShardIconUrl,
+  frost_wreath: frostWreathIconUrl,
+  bitter_chill: bitterChillIconUrl,
   fireball: fireballIconUrl,
   flame_cone: dragonBreathIconUrl,
+  flame_carapace: flameCarapaceIconUrl,
+  heat_brand: heatBrandIconUrl,
+  heat_rupture: heatRuptureIconUrl,
+  coal_trail: coalTrailIconUrl,
+  ash_ring: ashRingIconUrl,
+  hellish_heat: hellishHeatIconUrl,
+  twin_hearth: twinHearthIconUrl,
+  heat_fall: heatFallIconUrl,
   hammer_throw: hammerThrowIconUrl,
   titan_might: titanMightIconUrl,
   demoralizing_shout: demoralizingShoutIconUrl,
@@ -164,4 +238,54 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   lie_halo: lieHaloIconUrl,
   deceit_veil: deceitVeilIconUrl,
   phantom_choir: phantomChoirIconUrl,
+  thunder_strike: thunderStrikeIconUrl,
+  overload: overloadIconUrl,
+  arc_split: arcSplitIconUrl,
+  chain_lightning: chainLightningIconUrl,
+  thunder_pillar: thunderPillarIconUrl,
+  spark_armor: sparkArmorIconUrl,
+  sky_nail: skyNailIconUrl,
+  shock_devour: shockDevourIconUrl,
+  static_field: staticFieldIconUrl,
+  deafening_peal: deafeningPealIconUrl,
+  bone_servant: boneServantIconUrl,
+  life_siphon: lifeSiphonIconUrl,
+  grave_dust: graveDustIconUrl,
+  grave_whisper: graveWhisperIconUrl,
+  devour_minion: devourMinionIconUrl,
+  taint_brand: taintBrandIconUrl,
+  ash_pillar: ashPillarIconUrl,
+  soul_reaper: soulReaperIconUrl,
+  bone_retort: boneRetortIconUrl,
+  rot_command: rotCommandIconUrl,
+  blood_tithe: bloodTitheIconUrl,
+  open_vein: openVeinIconUrl,
+  crimson_spray: crimsonSprayIconUrl,
+  blood_pulse: bloodPulseIconUrl,
+  scarlet_reap: scarletReapIconUrl,
+  crimson_shell: crimsonShellIconUrl,
+  blood_brand: bloodBrandIconUrl,
+  sanguine_burst: sanguineBurstIconUrl,
+  scarlet_arc: scarletArcIconUrl,
+  blood_rite: bloodRiteIconUrl,
+  bolt_strike: boltStrikeIconUrl,
+  gear_carapace: gearCarapaceIconUrl,
+  assault_turret: assaultTurretIconUrl,
+  spring_trap: springTrapIconUrl,
+  clockwork_charge: clockworkChargeIconUrl,
+  sync_salvo: syncSalvoIconUrl,
+  chamber_feed: chamberFeedIconUrl,
+  saw_strip: sawStripIconUrl,
+  magnetic_clamp: magneticClampIconUrl,
+  emp_pulse: empPulseIconUrl,
+  evil_eye: evilEyeIconUrl,
+  mana_offering: manaOfferingIconUrl,
+  rot_seal: rotSealIconUrl,
+  curse_rupture: curseRuptureIconUrl,
+  skew_hex: skewHexIconUrl,
+  twin_bonds: twinBondsIconUrl,
+  blight_whisper: blightWhisperIconUrl,
+  hex_field: hexFieldIconUrl,
+  plague_band: plagueBandIconUrl,
+  blight_transfer: blightTransferIconUrl,
 };

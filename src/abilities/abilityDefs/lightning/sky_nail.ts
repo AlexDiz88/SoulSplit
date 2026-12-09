@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "sky_nail",
   name: "Небесный гвоздь",
   aspectId: "lightning",
-  status: "черновик",
+  status: "одобрено",
   icon: "sky_nail.png",
   hook: "цель: каст 1.5 с; через 1.2 с после каста 48 молнии по клетке цели на момент каста + 1 шок",
   description:
@@ -26,6 +26,21 @@ const def: AbilityCatalogDef = {
   extra:
     "Цель выбирается при старте каста; клетка удара фиксируется в момент завершения каста. шок: +15%/стак, до 3.",
   zone: null,
+  combat: {
+    aspect: "lightning",
+    glyph: "⬇",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: {
+      castTime: 1.5,
+      skyNailDelay: 1.2,
+      shockDuration: 5,
+      shockStacksAdd: 1,
+      shockMaxStacks: 3,
+      shockDamageAmpPerStack: 0.15,
+    },
+  },
 };
 
 export default def;

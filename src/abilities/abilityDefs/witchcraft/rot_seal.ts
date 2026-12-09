@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "rot_seal",
   name: "Гнилая печать",
   aspectId: "witchcraft",
-  status: "черновик",
+  status: "одобрено",
   icon: "rot_seal.png",
   hook: "цель: без урона, печать 6 с: усиливает Срыв порчи / Перенос порчи / Чумную полосу",
   description:
@@ -23,6 +23,14 @@ const def: AbilityCatalogDef = {
   ],
   extra: "На цели одна Гнилая печать. Повтор обновляет срок.",
   zone: null,
+  combat: {
+    aspect: "witchcraft",
+    glyph: "☯",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { rotSealDuration: 6 },
+  },
 };
 
 export default def;

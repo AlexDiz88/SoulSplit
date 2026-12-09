@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "grave_whisper",
   name: "Шёпот могилы",
   aspectId: "necromancy",
-  status: "черновик",
+  status: "одобрено",
   icon: "grave_whisper.png",
   hook:
     "каст 2.5 с, кд 14 с: 14 урона смерти всем + урон атаки всех врагов -30% на 4 с",
@@ -22,6 +22,18 @@ const def: AbilityCatalogDef = {
     "время каста 2.5 с",
     "урон атаки всех врагов снижен на 30% на 4 с",
   ],
+  combat: {
+    aspect: "necromancy",
+    glyph: "☾",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 0,
+    effects: {
+      castTime: 2.5,
+      atkDebuffDuration: 4,
+      atkDebuffMult: 0.7,
+    },
+  },
 };
 
 export default def;

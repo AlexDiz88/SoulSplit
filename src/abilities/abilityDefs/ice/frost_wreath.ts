@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "frost_wreath",
   name: "Морозный венец",
   aspectId: "ice",
-  status: "черновик",
+  status: "одобрено",
   icon: "frost_wreath.png",
   hook: "зона: клик пустой, кольцо 6 клеток; через 1.5 с 22 льда + скорость атаки -25% на 3 с; по клейму +10",
   description:
@@ -37,6 +38,19 @@ const def: AbilityCatalogDef = {
       "A - через 1.5 с: 22 урона льда (+10 при Клейме стужи)",
       "A: (dcol -1, drow -2), (0, -2), (-2, -1), (+1, -1), (-1, +1), (0, +1)",
     ],
+  },
+  combat: {
+    aspect: "ice",
+    glyph: "❄",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      reactionDelay: 1.5,
+      frostWreathBrandBonus: 10,
+      slowDuration: 3,
+      slowPotency: attackSpeedReduceToSlowPotency(0.25),
+    },
   },
 };
 

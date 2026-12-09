@@ -7,28 +7,43 @@ import {
 } from "../abilities/definitions";
 import {
   airVeilCells,
+  arcSplitCells,
+  ashPillarCells,
+  ashRingCells,
   boarSpiritColumn,
+  graveDustCells,
   chargedFissureCells,
   clawSweepCells,
+  coalTrailCells,
+  crimsonSprayCells,
   dragonBreathCells,
   etherBreachCells,
   faultLineCells,
   frostBreathCells,
+  frostWreathCells,
   GRID_SIZE,
+  hexFieldCells,
   inBounds,
   lieHaloCells,
   orthoNeighbors,
   chargedRingCells,
   harryingCells,
+  plagueBandCells,
   poisonBushCells,
   reactionRingCells,
   riftStarCells,
   rockfallCells,
   saltWedgeCells,
+  sawStripCells,
+  scarletArcCells,
   skewBreachCells,
+  skewHexCells,
   squallCells,
+  staticFieldCells,
   stonePillarCells,
   stoneRampartCells,
+  thunderPillarCells,
+  twinHearthCells,
   windPillarCells,
 } from "../abilities/shapes";
 import { ABILITY_ICON_URLS } from "../art/abilityIcons";
@@ -174,6 +189,17 @@ interface HarryingField {
   gfx: Graphics;
 }
 
+interface FrostWreathField {
+  pos: GridPos;
+  remaining: number;
+  delay: number;
+  damage: number;
+  brandBonus: number;
+  slowDuration: number;
+  slowPotency: number;
+  gfx: Graphics;
+}
+
 interface ChargedFissureArm {
   pos: GridPos;
   remaining: number;
@@ -203,6 +229,121 @@ interface RockfallField {
   delay: number;
   damage: number;
   friableBonus: number;
+  gfx: Graphics;
+}
+
+interface HexFieldArm {
+  pos: GridPos;
+  remaining: number;
+  delay: number;
+  damage: number;
+  blindDuration: number;
+  blindPotency: number;
+  gfx: Graphics;
+}
+
+interface AshRingField {
+  pos: GridPos;
+  remaining: number;
+  delay: number;
+  damage: number;
+  brandBonus: number;
+  gfx: Graphics;
+}
+
+interface CoalTrailField {
+  pos: GridPos;
+  remaining: number;
+  duration: number;
+  dps: number;
+  lastTick: number;
+  elapsed: number;
+  gfx: Graphics;
+}
+
+interface HeatFallField {
+  pos: GridPos;
+  remaining: number;
+  delay: number;
+  damage: number;
+  brandBonus: number;
+  gfx: Graphics;
+}
+
+interface SkyNailField {
+  pos: GridPos;
+  remaining: number;
+  delay: number;
+  damage: number;
+  overloadMult: number;
+  gfx: Graphics;
+}
+
+interface AshPillarField {
+  pos: GridPos;
+  remaining: number;
+  delay: number;
+  damage: number;
+  secondaryRatio: number;
+  brandBonus: number;
+  gfx: Graphics;
+}
+
+interface ScarletArcField {
+  pos: GridPos;
+  remaining: number;
+  delay: number;
+  damage: number;
+  brandBonus: number;
+  gfx: Graphics;
+}
+
+interface StaticFieldGround {
+  anchor: GridPos;
+  remaining: number;
+  duration: number;
+  dps: number;
+  lastTick: number;
+  elapsed: number;
+  overloadMult: number;
+  shockedIds: Set<string>;
+  gfx: Graphics;
+}
+
+interface MechTurretField {
+  pos: GridPos;
+  remaining: number;
+  interval: number;
+  shotCd: number;
+  damage: number;
+  range: number;
+  gfx: Graphics;
+}
+
+interface MechTrapField {
+  pos: GridPos;
+  remaining: number;
+  damage: number;
+  stunDuration: number;
+  gfx: Graphics;
+}
+
+interface MechChargeField {
+  pos: GridPos;
+  remaining: number;
+  delay: number;
+  damage: number;
+  gfx: Graphics;
+}
+
+interface MechSawField {
+  origin: GridPos;
+  cells: GridPos[];
+  remaining: number;
+  duration: number;
+  dps: number;
+  lastTick: number;
+  elapsed: number;
   gfx: Graphics;
 }
 
@@ -259,9 +400,25 @@ export class Battle {
   private reactionRings: ReactionRingField[] = [];
   private chargedRings: ChargedRingField[] = [];
   private harryingFields: HarryingField[] = [];
+  private frostWreaths: FrostWreathField[] = [];
   private chargedFissureArms: ChargedFissureArm[] = [];
   private fissureFields: FissureGroundField[] = [];
   private rockfallFields: RockfallField[] = [];
+  private hexFields: HexFieldArm[] = [];
+  private twinBondMirroring = false;
+  private ashRings: AshRingField[] = [];
+  private coalTrailFields: CoalTrailField[] = [];
+  private heatFallFields: HeatFallField[] = [];
+  private skyNailFields: SkyNailField[] = [];
+  private staticFields: StaticFieldGround[] = [];
+  private ashPillarFields: AshPillarField[] = [];
+  private scarletArcs: ScarletArcField[] = [];
+  private mechTurrets: MechTurretField[] = [];
+  private mechTraps: MechTrapField[] = [];
+  private mechCharges: MechChargeField[] = [];
+  private mechSaws: MechSawField[] = [];
+  /** Множитель Перегрузки на текущий каст молнии (все хиты одного resolve). */
+  private overloadCastMult = 1;
   private allySummonSeq = 0;
   private readonly hud: BattleHudApi;
   private readonly background: Sprite;
@@ -497,9 +654,19 @@ export class Battle {
     this.clearReactionRings();
     this.clearChargedRings();
     this.clearHarryingFields();
+    this.clearFrostWreaths();
     this.clearChargedFissureArms();
     this.clearFissureFields();
     this.clearRockfallFields();
+    this.clearHexFields();
+    this.clearAshRings();
+    this.clearCoalTrailFields();
+    this.clearHeatFallFields();
+    this.clearSkyNailFields();
+    this.clearStaticFields();
+    this.clearAshPillarFields();
+    this.clearScarletArcs();
+    this.clearMechDevices();
     this.app.ticker.remove(this.onTick);
     this.app.canvas.removeEventListener("pointerdown", this.onPointer);
     this.app.canvas.removeEventListener("pointermove", this.onPointerMove);
@@ -1010,6 +1177,19 @@ export class Battle {
     });
     this.statsTracker.noteKill(kindId);
     this.config.onEnemyKilled?.(kindId);
+    if (u.hasStatus("taint_brand") && this.hero.alive) {
+      const healAmt = ABILITIES.taint_brand?.effects?.brandKillHeal ?? 25;
+      const healed = this.hero.heal(healAmt);
+      if (healed > 0) {
+        this.vfx.floatingText(
+          this.hero.center.x,
+          this.hero.center.y - 24,
+          `+${Math.ceil(healed)}`,
+          0x6fcf6a,
+        );
+        this.statsTracker.noteHeroAbilityHeal("taint_brand", healed);
+      }
+    }
   }
 
   /** Сразу после смерти (не ждать обвала рядов) - иначе квест-трекер отстаёт до конца боя. */
@@ -1171,7 +1351,15 @@ export class Battle {
         (def.id === "reaction_ring" ||
           def.id === "charged_ring" ||
           def.id === "rift_star" ||
-          def.id === "harrying") &&
+          def.id === "harrying" ||
+          def.id === "frost_wreath" ||
+          def.id === "ash_ring" ||
+          def.id === "twin_hearth" ||
+          def.id === "static_field" ||
+          def.id === "scarlet_arc" ||
+          def.id === "hex_field" ||
+          def.id === "assault_turret" ||
+          def.id === "spring_trap") &&
         this.unitAtCell(cell)
       ) {
         this.hud.showToast("Нужна пустая клетка");
@@ -1205,7 +1393,15 @@ export class Battle {
         def.id === "rift_star" ||
         def.id === "harrying" ||
         def.id === "ether_breach" ||
-        def.id === "lie_halo"
+        def.id === "lie_halo" ||
+        def.id === "frost_wreath" ||
+        def.id === "ash_ring" ||
+        def.id === "twin_hearth" ||
+        def.id === "static_field" ||
+        def.id === "scarlet_arc" ||
+        def.id === "hex_field" ||
+        def.id === "assault_turret" ||
+        def.id === "spring_trap"
       ) {
         this.hud.showToast("Нужна пустая клетка");
         return;
@@ -1315,8 +1511,8 @@ export class Battle {
               ? squallCells(cell)
               : def.id === "air_veil"
                 ? airVeilCells(cell)
-                : def.id === "poison_bush"
-                  ? poisonBushCells(cell)
+                : def.id === "poison_bush" || def.id === "grave_dust"
+                  ? (def.id === "grave_dust" ? graveDustCells(cell) : poisonBushCells(cell))
                   : def.id === "frost_breath"
                     ? frostBreathCells(cell)
                     : def.id === "salt_wedge" || def.id === "skew_breach" || def.id === "fault_line"
@@ -1326,28 +1522,62 @@ export class Battle {
                             ? faultLineCells(cell)
                             : saltWedgeCells(cell)
                         ).map((h) => h.pos)
-                      : def.id === "reaction_ring" || def.id === "charged_ring" || def.id === "lie_halo"
+                      : def.id === "reaction_ring" ||
+                          def.id === "charged_ring" ||
+                          def.id === "lie_halo" ||
+                          def.id === "frost_wreath" ||
+                          def.id === "scarlet_arc"
                         ? (def.id === "charged_ring"
                             ? chargedRingCells(cell)
                             : def.id === "lie_halo"
                               ? lieHaloCells(cell)
-                              : reactionRingCells(cell))
+                              : def.id === "frost_wreath"
+                                ? frostWreathCells(cell)
+                                : def.id === "scarlet_arc"
+                                  ? scarletArcCells(cell)
+                                  : reactionRingCells(cell))
                         : def.id === "charged_fissure"
                           ? chargedFissureCells(cell)
                           : def.id === "rockfall"
                             ? rockfallCells(cell)
                             : def.id === "rift_star"
                               ? riftStarCells(cell)
-                              : def.id === "wind_pillar" || def.id === "stone_pillar"
+                              : def.id === "wind_pillar" ||
+                                  def.id === "stone_pillar" ||
+                                  def.id === "ash_pillar"
                                 ? (def.id === "stone_pillar"
                                     ? stonePillarCells(cell)
-                                    : windPillarCells(cell)
+                                    : def.id === "ash_pillar"
+                                      ? ashPillarCells(cell)
+                                      : windPillarCells(cell)
                                   ).map((h) => h.pos)
                                 : def.id === "harrying"
                                   ? harryingCells(cell)
                                   : def.id === "ether_breach"
                                     ? etherBreachCells(cell)
-                                    : [cell];
+                                    : def.id === "ash_ring"
+                                      ? ashRingCells(cell)
+                                      : def.id === "coal_trail"
+                                        ? coalTrailCells(cell)
+                                        : def.id === "twin_hearth"
+                                          ? twinHearthCells(cell)
+                                          : def.id === "arc_split"
+                                            ? arcSplitCells(cell).map((h) => h.pos)
+                                            : def.id === "thunder_pillar"
+                                              ? thunderPillarCells(cell).map((h) => h.pos)
+                                              : def.id === "static_field"
+                                                ? staticFieldCells(cell)
+                                                : def.id === "crimson_spray"
+                                                  ? crimsonSprayCells(cell).map((h) => h.pos)
+                                                  : def.id === "saw_strip"
+                                                    ? sawStripCells(cell)
+                                                    : def.id === "skew_hex"
+                                                      ? skewHexCells(cell).map((h) => h.pos)
+                                                      : def.id === "plague_band"
+                                                        ? plagueBandCells(cell).map((h) => h.pos)
+                                                        : def.id === "hex_field"
+                                                          ? hexFieldCells(cell)
+                                                          : [cell];
     const centers = hits.map((pos) => {
       const c = this.cellCenter(pos);
       return { x: c.x, y: c.y, size: CELL - 6 };
@@ -1390,7 +1620,15 @@ export class Battle {
       def.id === "charged_fissure" ||
       def.id === "rockfall" ||
       def.id === "ether_breach" ||
-      def.id === "lie_halo"
+      def.id === "lie_halo" ||
+      def.id === "frost_wreath" ||
+      def.id === "ash_ring" ||
+      def.id === "twin_hearth" ||
+      def.id === "static_field" ||
+      def.id === "scarlet_arc" ||
+      def.id === "hex_field" ||
+      def.id === "assault_turret" ||
+      def.id === "spring_trap"
     ) {
       const aim = this.aimCell(cell, clicked);
       if (!aim || this.unitAtCell(aim)) {
@@ -1398,8 +1636,18 @@ export class Battle {
         return;
       }
     }
-    if (def.id === "wolf_spirit" && this.firstFreeSummonSlot() == null) {
+    if (
+      (def.id === "wolf_spirit" || def.id === "bone_servant") &&
+      this.firstFreeSummonSlot() == null
+    ) {
       this.hud.showToast("Нет свободного слота призыва");
+      return;
+    }
+    if (
+      (def.id === "devour_minion" || def.id === "rot_command") &&
+      !this.livingAllySummons().length
+    ) {
+      this.hud.showToast("Нужен прислужник");
       return;
     }
     if (this.casting) {
@@ -1517,6 +1765,32 @@ export class Battle {
         });
         break;
       }
+      case "life_siphon": {
+        const clicked = this.channelStrikeContext?.clicked;
+        if (!clicked?.alive) return;
+        const to = { x: clicked.view.x, y: clicked.view.y };
+        const healRatio = def.effects?.lifeSiphonHealRatio ?? 0.5;
+        void this.vfx.lifeSiphon(from, to, () => {
+          if (!clicked.alive) return;
+          const before = clicked.hp;
+          this.dealAbilityDamage(caster, clicked, def.damage, def);
+          const dealt = Math.max(0, before - clicked.hp);
+          const healAmt = Math.ceil(dealt * healRatio);
+          if (healAmt > 0 && caster.alive) {
+            const healed = caster.heal(healAmt);
+            if (healed > 0) {
+              this.vfx.floatingText(
+                caster.center.x,
+                caster.center.y - 24,
+                `+${Math.ceil(healed)}`,
+                0x6fcf6a,
+              );
+              this.statsTracker.noteHeroAbilityHeal(def.id, healed);
+            }
+          }
+        });
+        break;
+      }
       default:
         break;
     }
@@ -1620,6 +1894,159 @@ export class Battle {
           if (!u) continue;
           this.dealAbilityDamage(caster, u, hit.full ? def.damage : def.damage * secondaryRatio, def);
         }
+        break;
+      }
+      case "flame_carapace": {
+        const shieldAmt = def.effects?.shieldAmount ?? 58;
+        const shieldDur = def.effects?.shieldDuration ?? 6;
+        const hideDur = def.effects?.damageTakenReduceDuration ?? 6;
+        const hideMult = def.effects?.damageTakenReduceMult ?? 0.85;
+        caster.addStatus({
+          id: "shield",
+          kind: "shield",
+          remaining: shieldDur,
+          potency: shieldAmt,
+          sourceAbilityId: def.id,
+        });
+        caster.addStatus({
+          id: "flame_carapace",
+          kind: "flame_carapace",
+          remaining: hideDur,
+          potency: hideMult,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ПАНЦИРЬ", ASPECT_COLOR.fire);
+        await this.vfx.flameCarapace(caster.center.x, caster.center.y, caster.cardSize * 0.58);
+        break;
+      }
+      case "heat_brand": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const brandDur = def.effects?.heatBrandDuration ?? 6;
+        await this.vfx.heatBrand(from, to, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          clicked.addStatus({
+            id: "heat_brand",
+            kind: "heat_brand",
+            remaining: brandDur,
+            potency: 1,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "КЛЕЙМО", ASPECT_COLOR.fire);
+        });
+        break;
+      }
+      case "heat_rupture": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const branded = clicked.hasStatus("heat_brand");
+        const markedDmg = def.effects?.heatBrandMarkedDamage ?? 48;
+        const baseBurn = this.scaleDotPotency(caster, def.aspect, def.effects?.burnPerSec ?? 6);
+        const markedBurn = this.scaleDotPotency(
+          caster,
+          def.aspect,
+          def.effects?.heatBrandBurnPerSec ?? 10,
+        );
+        const baseBurnDur = def.effects?.burnDuration ?? 3;
+        const markedBurnDur = def.effects?.heatBrandBurnDuration ?? 3;
+        await this.vfx.heatRupture(from, to, branded, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          const stillBranded = clicked.hasStatus("heat_brand");
+          const dmg = stillBranded ? markedDmg : def.damage;
+          this.dealAbilityDamage(caster, clicked, dmg, def);
+          clicked.addStatus({
+            id: "burn",
+            kind: "burn",
+            remaining: stillBranded ? markedBurnDur : baseBurnDur,
+            potency: stillBranded ? markedBurn : baseBurn,
+            sourceAbilityId: def.id,
+          });
+          if (stillBranded) {
+            clicked.clearStatus("heat_brand");
+            this.vfx.floatingText(clicked.center.x, clicked.center.y - 28, "СРЫВ", ASPECT_COLOR.fire);
+          } else {
+            this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "ГОРЕНИЕ", ASPECT_COLOR.fire);
+          }
+        });
+        break;
+      }
+      case "coal_trail": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = coalTrailCells(aim);
+        const centers = hits.map((pos) => this.cellCenter(pos));
+        await this.vfx.coalTrail(centers, CELL, () => {
+          for (const pos of hits) {
+            const u = this.unitAtCell(pos);
+            if (u) this.dealAbilityDamage(caster, u, def.damage, def);
+            this.spawnCoalTrailField(pos, def);
+          }
+        });
+        break;
+      }
+      case "ash_ring": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        this.spawnAshRing(aim, def);
+        const ring = ashRingCells(aim).map((pos) => this.cellCenter(pos));
+        await this.vfx.ashRingArm(this.cellCenter(aim), ring, CELL);
+        break;
+      }
+      case "hellish_heat": {
+        const bonus = def.effects?.hellishHeatBonusDamage ?? 8;
+        const burnDur = def.effects?.burnDuration ?? 4;
+        const burnPot = this.scaleDotPotency(caster, def.aspect, def.effects?.burnPerSec ?? 8);
+        const enemies = this.livingEnemies();
+        const centers = enemies.map((u) => ({ ...u.center }));
+        await this.vfx.hellishHeat(from, centers, () => {
+          for (const u of this.livingEnemies()) {
+            const burning = u.hasStatus("burn");
+            let dmg = def.damage;
+            if (burning) dmg += bonus;
+            this.dealAbilityDamage(caster, u, dmg, def);
+            if (burning) {
+              u.addStatus({
+                id: "burn",
+                kind: "burn",
+                remaining: burnDur,
+                potency: burnPot,
+                sourceAbilityId: def.id,
+              });
+              this.vfx.floatingText(u.center.x, u.center.y - 28, "ЗНОЙ", ASPECT_COLOR.fire);
+            }
+          }
+        });
+        break;
+      }
+      case "twin_hearth": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        const hits = twinHearthCells(aim);
+        const centers = hits.map((pos) => this.cellCenter(pos));
+        await this.vfx.twinHearth(this.cellCenter(aim), centers, CELL, () => {
+          for (const pos of hits) {
+            const u = this.unitAtCell(pos);
+            if (!u) continue;
+            this.dealAbilityDamage(caster, u, def.damage, def);
+          }
+        });
+        break;
+      }
+      case "heat_fall": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        this.spawnHeatFall(aim, def);
+        await this.vfx.heatFallArm(this.cellCenter(aim), CELL);
         break;
       }
       case "hammer_throw": {
@@ -2201,6 +2628,85 @@ export class Battle {
         }
         break;
       }
+      case "frost_brand": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const brandDur = def.effects?.frostBrandDuration ?? 6;
+        await this.vfx.frostBrand(from, to, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          clicked.addStatus({
+            id: "frost_brand",
+            kind: "frost_brand",
+            remaining: brandDur,
+            potency: 1,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "КЛЕЙМО", ASPECT_COLOR.ice);
+        });
+        break;
+      }
+      case "ice_shard": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const branded = clicked.hasStatus("frost_brand");
+        const markedDmg = def.effects?.frostBrandMarkedDamage ?? 50;
+        const fragileDur = def.effects?.fragileDuration ?? 4;
+        const fragilePot = def.effects?.fragilePotency ?? 0.35;
+        await this.vfx.iceShard(from, to, branded, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          const stillBranded = clicked.hasStatus("frost_brand");
+          const dmg = stillBranded ? markedDmg : def.damage;
+          this.dealAbilityDamage(caster, clicked, dmg, def);
+          if (stillBranded) {
+            clicked.clearStatus("frost_brand");
+            this.vfx.floatingText(clicked.center.x, clicked.center.y - 28, "СРЫВ", ASPECT_COLOR.ice);
+          } else {
+            clicked.addStatus({
+              id: "fragile",
+              kind: "fragile",
+              remaining: fragileDur,
+              potency: fragilePot,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(clicked.center.x, clicked.center.y - 22, "ХРУПКОСТЬ", 0xa8e6ff);
+          }
+        });
+        break;
+      }
+      case "frost_wreath": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        this.spawnFrostWreath(aim, def);
+        const ring = frostWreathCells(aim).map((pos) => this.cellCenter(pos));
+        await this.vfx.frostWreathArm(this.cellCenter(aim), ring, CELL);
+        break;
+      }
+      case "bitter_chill": {
+        const slowDur = def.effects?.slowDuration ?? 3;
+        const slowPot = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.3);
+        const enemies = this.livingEnemies();
+        const centers = enemies.map((u) => ({ ...u.center }));
+        await this.vfx.bitterChill(from, centers, () => {
+          for (const u of this.livingEnemies()) {
+            this.dealAbilityDamage(caster, u, def.damage, def);
+            u.addStatus({
+              id: "slow",
+              kind: "slow",
+              remaining: slowDur,
+              potency: slowPot,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "СТУЖА", ASPECT_COLOR.ice);
+          }
+        });
+        break;
+      }
       case "arcane_missiles": {
         if (!clicked?.alive) return;
         this.channelStrikeContext = { clicked };
@@ -2292,6 +2798,8 @@ export class Battle {
                 s.kind === "poison" ||
                 s.kind === "acid" ||
                 s.kind === "unstable" ||
+                s.kind === "decay" ||
+                s.kind === "blight" ||
                 (s.kind === "freeze" && s.potency > 0)
               ) {
                 s.remaining += extend;
@@ -2979,9 +3487,1554 @@ export class Battle {
         });
         break;
       }
+      case "thunder_strike": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const to = this.cellCenter(aim);
+        this.armOverloadCast(caster);
+        try {
+          await this.vfx.thunderStrike(from, to, () => {
+            const hit = this.occupantAtImpact(aim, to);
+            if (!hit) return;
+            this.dealAbilityDamage(caster, hit, def.damage, def);
+            this.applyShock(hit, def.id);
+            this.vfx.floatingText(hit.center.x, hit.center.y - 20, "ШОК", ASPECT_COLOR.lightning);
+          });
+        } finally {
+          this.clearOverloadCast();
+        }
+        break;
+      }
+      case "overload": {
+        const dur = def.effects?.overloadDuration ?? 6;
+        const amp = def.effects?.overloadDamageAmp ?? 0.5;
+        caster.addStatus({
+          id: "overload",
+          kind: "overload",
+          remaining: dur,
+          potency: amp,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ПЕРЕГРУЗКА", ASPECT_COLOR.lightning);
+        await this.vfx.overload(caster.center.x, caster.center.y, caster.cardSize * 0.7);
+        break;
+      }
+      case "arc_split": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = arcSplitCells(aim);
+        const centers = hits.map((h) => ({
+          x: this.cellCenter(h.pos).x,
+          y: this.cellCenter(h.pos).y,
+          full: h.full,
+        }));
+        const secondaryRatio = def.effects?.zoneSecondaryRatio ?? 28 / 40;
+        this.armOverloadCast(caster);
+        try {
+          await this.vfx.arcSplit(this.cellCenter(aim), centers, CELL, () => {
+            for (const hit of hits) {
+              const u = this.unitAtCell(hit.pos);
+              if (!u) continue;
+              this.dealAbilityDamage(
+                caster,
+                u,
+                hit.full ? def.damage : def.damage * secondaryRatio,
+                def,
+              );
+              this.applyShock(u, def.id);
+              this.vfx.floatingText(u.center.x, u.center.y - 20, "ДУГА", ASPECT_COLOR.lightning);
+            }
+          });
+        } finally {
+          this.clearOverloadCast();
+        }
+        break;
+      }
+      case "chain_lightning": {
+        if (!clicked || !clicked.alive) return;
+        const base = def.effects?.chainBaseDamage ?? def.damage ?? 36;
+        const maxTargets = def.effects?.chainMaxTargets ?? 4;
+        const jumpDist = def.effects?.chainJumpManhattan ?? 1;
+        const ratios = [1, 0.75, 0.5, 0.25];
+        const chain: Unit[] = [clicked];
+        const used = new Set<string>([clicked.id]);
+        let cursor = clicked;
+        while (chain.length < maxTargets) {
+          const next =
+            this.livingEnemies()
+              .filter((u) => !used.has(u.id))
+              .filter(
+                (u) =>
+                  Math.abs(u.pos.col - cursor.pos.col) + Math.abs(u.pos.row - cursor.pos.row) ===
+                  jumpDist,
+              )
+              .sort(
+                (a, b) =>
+                  this.distanceOf(a.pos.row) - this.distanceOf(b.pos.row) ||
+                  a.pos.col - b.pos.col,
+              )[0] ?? null;
+          if (!next) break;
+          chain.push(next);
+          used.add(next.id);
+          cursor = next;
+        }
+        const hops = chain.map((u) => ({ ...u.center }));
+        this.armOverloadCast(caster);
+        try {
+          await this.vfx.chainLightning(from, hops, (index) => {
+            const u = chain[index];
+            if (!u?.alive) return;
+            const ratio = ratios[index] ?? 0.25;
+            this.dealAbilityDamage(caster, u, base * ratio, def);
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "ЦЕПЬ", ASPECT_COLOR.lightning);
+          });
+        } finally {
+          this.clearOverloadCast();
+        }
+        break;
+      }
+      case "thunder_pillar": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = thunderPillarCells(aim);
+        const centers = hits.map((h) => ({
+          x: this.cellCenter(h.pos).x,
+          y: this.cellCenter(h.pos).y,
+          full: h.full,
+        }));
+        const secondaryRatio = def.effects?.zoneSecondaryRatio ?? 24 / 36;
+        this.armOverloadCast(caster);
+        try {
+          await this.vfx.thunderPillar(centers, CELL, () => {
+            for (const hit of hits) {
+              const u = this.unitAtCell(hit.pos);
+              if (!u) continue;
+              this.dealAbilityDamage(
+                caster,
+                u,
+                hit.full ? def.damage : def.damage * secondaryRatio,
+                def,
+              );
+              this.applyShock(u, def.id);
+              this.vfx.floatingText(u.center.x, u.center.y - 20, "СТОЛБ", ASPECT_COLOR.lightning);
+            }
+          });
+        } finally {
+          this.clearOverloadCast();
+        }
+        break;
+      }
+      case "spark_armor": {
+        const dur = def.effects?.sparkArmorDuration ?? 6;
+        caster.addStatus({
+          id: "spark_armor",
+          kind: "spark_armor",
+          remaining: dur,
+          potency: 1,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ИСКРЫ", ASPECT_COLOR.lightning);
+        await this.vfx.sparkArmorAura(caster.center.x, caster.center.y, caster.cardSize * 0.58);
+        break;
+      }
+      case "sky_nail": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        this.armOverloadCast(caster);
+        const overloadMult = this.overloadCastMult;
+        this.clearOverloadCast();
+        this.spawnSkyNail(aim, def, overloadMult);
+        await this.vfx.skyNailArm(this.cellCenter(aim));
+        break;
+      }
+      case "shock_devour": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const bonusPer = def.effects?.shockDevourBonusPerStack ?? 18;
+        const shock = clicked.statuses.find((s) => s.kind === "shock");
+        const stacks = shock ? Math.max(0, Math.round(shock.potency)) : 0;
+        this.armOverloadCast(caster);
+        try {
+          await this.vfx.shockDevour(from, to, stacks > 0, () => {
+            if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+            const still = clicked.statuses.find((s) => s.kind === "shock");
+            const got = still ? Math.max(0, Math.round(still.potency)) : 0;
+            if (got > 0) clicked.clearStatus("shock");
+            const dmg = def.damage + got * bonusPer;
+            this.dealAbilityDamage(caster, clicked, dmg, def);
+            if (got > 0) {
+              this.vfx.floatingText(
+                clicked.center.x,
+                clicked.center.y - 28,
+                `ШОК x${got}`,
+                ASPECT_COLOR.lightning,
+              );
+            }
+          });
+        } finally {
+          this.clearOverloadCast();
+        }
+        break;
+      }
+      case "static_field": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        this.armOverloadCast(caster);
+        const overloadMult = this.overloadCastMult;
+        this.clearOverloadCast();
+        this.spawnStaticField(aim, def, overloadMult);
+        const corners = staticFieldCells(aim).map((pos) => this.cellCenter(pos));
+        await this.vfx.staticFieldArm(this.cellCenter(aim), corners, CELL);
+        break;
+      }
+      case "deafening_peal": {
+        const stunDur = def.effects?.stunDuration ?? 1.2;
+        const enemies = this.livingEnemies();
+        const centers = enemies.map((u) => ({ ...u.center }));
+        this.armOverloadCast(caster);
+        try {
+          await this.vfx.deafeningPeal(from, centers, () => {
+            for (const u of this.livingEnemies()) {
+              this.dealAbilityDamage(caster, u, def.damage, def);
+              this.interruptUnitCast(u);
+              u.addStatus({
+                id: "stun",
+                kind: "stun",
+                remaining: stunDur,
+                potency: 1,
+                sourceAbilityId: def.id,
+              });
+              this.vfx.floatingText(u.center.x, u.center.y - 20, "РАСКАТ", ASPECT_COLOR.lightning);
+            }
+          });
+        } finally {
+          this.clearOverloadCast();
+        }
+        break;
+      }
+      case "bone_servant": {
+        const slot = this.firstFreeSummonSlot();
+        if (slot == null) {
+          this.hud.showToast("Нет свободного слота призыва");
+          return;
+        }
+        const servant = this.spawnAllySummon(slot, def);
+        if (!servant) return;
+        this.vfx.floatingText(servant.view.x, servant.view.y - 28, "СЛУГА", ASPECT_COLOR.necromancy);
+        await this.vfx.boneServant(from, { x: servant.view.x, y: servant.view.y });
+        break;
+      }
+      case "life_siphon": {
+        if (!clicked?.alive) return;
+        this.channelStrikeContext = { clicked };
+        try {
+          await this.runHeroChannel(def);
+        } finally {
+          this.channelStrikeContext = null;
+        }
+        break;
+      }
+      case "grave_dust": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = graveDustCells(aim);
+        const centers = hits.map((pos) => this.cellCenter(pos));
+        const decayDur = def.effects?.decayDuration ?? 4;
+        const decayBase = def.effects?.decayPerSec ?? 8;
+        await this.vfx.graveDust(this.cellCenter(aim), centers, CELL, () => {
+          for (const pos of hits) {
+            const u = this.unitAtCell(pos);
+            if (!u) continue;
+            const decayPot = this.scaleDotPotency(caster, def.aspect, decayBase);
+            u.addStatus({
+              id: "decay",
+              kind: "decay",
+              remaining: decayDur,
+              potency: decayPot,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "ТЛЕН", ASPECT_COLOR.necromancy);
+          }
+        });
+        break;
+      }
+      case "grave_whisper": {
+        const debuffDur = def.effects?.atkDebuffDuration ?? 4;
+        const debuffMult = def.effects?.atkDebuffMult ?? 0.7;
+        const enemies = this.livingEnemies();
+        const centers = enemies.map((u) => ({ ...u.center }));
+        await this.vfx.graveWhisper(from, centers, () => {
+          for (const u of this.livingEnemies()) {
+            this.dealAbilityDamage(caster, u, def.damage, def);
+            u.addStatus({
+              id: "atk_debuff",
+              kind: "atk_debuff",
+              remaining: debuffDur,
+              potency: debuffMult,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "ШЁПОТ", ASPECT_COLOR.necromancy);
+          }
+        });
+        break;
+      }
+      case "devour_minion": {
+        const minion = this.livingAllySummons()[0];
+        if (!minion) {
+          this.hud.showToast("Нужен прислужник");
+          return;
+        }
+        const fromMinion = { x: minion.view.x, y: minion.view.y };
+        minion.alive = false;
+        minion.hp = 0;
+        minion.view.visible = false;
+        const healAmt = def.effects?.devourHeal ?? 45;
+        const shieldAmt = def.effects?.shieldAmount ?? 40;
+        const shieldDur = def.effects?.shieldDuration ?? 5;
+        const healed = caster.heal(healAmt);
+        if (healed > 0) {
+          this.vfx.floatingText(
+            caster.center.x,
+            caster.center.y - 24,
+            `+${Math.ceil(healed)}`,
+            0x6fcf6a,
+          );
+          this.statsTracker.noteHeroAbilityHeal(def.id, healed);
+        }
+        caster.addStatus({
+          id: "shield",
+          kind: "shield",
+          remaining: shieldDur,
+          potency: shieldAmt,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 40, "ПОЖИРАНИЕ", ASPECT_COLOR.necromancy);
+        await this.vfx.devourMinion(fromMinion, caster.center);
+        break;
+      }
+      case "taint_brand": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const brandDur = def.effects?.taintBrandDuration ?? 6;
+        await this.vfx.taintBrand(from, to, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          clicked.addStatus({
+            id: "taint_brand",
+            kind: "taint_brand",
+            remaining: brandDur,
+            potency: 1,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "КЛЕЙМО", ASPECT_COLOR.necromancy);
+        });
+        break;
+      }
+      case "ash_pillar": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        this.spawnAshPillar(aim, def);
+        const packs = ashPillarCells(aim).map((h) => ({
+          ...this.cellCenter(h.pos),
+          full: h.full,
+        }));
+        await this.vfx.ashPillarArm(packs, CELL);
+        break;
+      }
+      case "soul_reaper": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const branded = clicked.hasStatus("taint_brand");
+        const markedDmg = def.effects?.taintBrandMarkedDamage ?? 54;
+        const execThreshold = def.effects?.executeHpThreshold ?? 0.35;
+        const execDmg = def.effects?.executeDamage ?? 48;
+        const decayDur = def.effects?.decayDuration ?? 3;
+        const decayBase = def.effects?.decayPerSec ?? 8;
+        const hpRatio = clicked.stats.maxHp > 0 ? clicked.hp / clicked.stats.maxHp : 1;
+        const empowered = branded || hpRatio <= execThreshold;
+        await this.vfx.soulReaper(from, to, empowered, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          const stillBranded = clicked.hasStatus("taint_brand");
+          let dmg = def.damage;
+          if (stillBranded) dmg = markedDmg;
+          else if (clicked.stats.maxHp > 0 && clicked.hp / clicked.stats.maxHp <= execThreshold) {
+            dmg = execDmg;
+          }
+          this.dealAbilityDamage(caster, clicked, dmg, def);
+          if (stillBranded) {
+            clicked.clearStatus("taint_brand");
+            const decayPot = this.scaleDotPotency(caster, def.aspect, decayBase);
+            clicked.addStatus({
+              id: "decay",
+              kind: "decay",
+              remaining: decayDur,
+              potency: decayPot,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(clicked.center.x, clicked.center.y - 28, "ЖНЕЦ", ASPECT_COLOR.necromancy);
+          }
+        });
+        break;
+      }
+      case "bone_retort": {
+        const shieldAmt = def.effects?.shieldAmount ?? 55;
+        const shieldDur = def.effects?.shieldDuration ?? 5;
+        const retortDur = def.effects?.boneRetortDuration ?? 5;
+        caster.addStatus({
+          id: "shield",
+          kind: "shield",
+          remaining: shieldDur,
+          potency: shieldAmt,
+          sourceAbilityId: def.id,
+        });
+        caster.addStatus({
+          id: "bone_retort",
+          kind: "bone_retort",
+          remaining: retortDur,
+          potency: def.effects?.boneRetortThorns ?? 14,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ОТПОР", ASPECT_COLOR.necromancy);
+        await this.vfx.boneRetortAura(caster.center.x, caster.center.y, caster.cardSize * 0.58);
+        break;
+      }
+      case "rot_command": {
+        const summons = this.livingAllySummons();
+        if (!summons.length) {
+          this.hud.showToast("Нужен прислужник");
+          return;
+        }
+        const buffDur = def.effects?.rotCommandDuration ?? def.effects?.atkBuffDuration ?? 6;
+        const buffPot = def.effects?.atkBuffPotency ?? 0.4;
+        for (const s of summons) {
+          s.addStatus({
+            id: "atk_buff",
+            kind: "atk_buff",
+            remaining: buffDur,
+            potency: buffPot,
+            sourceAbilityId: def.id,
+          });
+          s.addStatus({
+            id: "rot_command",
+            kind: "rot_command",
+            remaining: buffDur,
+            potency: 1,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(s.center.x, s.center.y - 20, "ГНИЛЬ", ASPECT_COLOR.necromancy);
+        }
+        await this.vfx.rotCommand(
+          caster.center,
+          summons.map((s) => ({ x: s.center.x, y: s.center.y })),
+        );
+        break;
+      }
+      case "blood_tithe": {
+        this.sacrificeCurrentHp(def.effects?.hpSacrificeFraction ?? 0.12);
+        const dur = def.effects?.bloodTitheDuration ?? 6;
+        const amp = def.effects?.bloodDamageAmp ?? 0.25;
+        caster.addStatus({
+          id: "blood_tithe",
+          kind: "blood_tithe",
+          remaining: dur,
+          potency: amp,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ДАНЬ", ASPECT_COLOR.blood);
+        await this.vfx.bloodTithe(caster.center.x, caster.center.y, caster.cardSize * 0.7);
+        break;
+      }
+      case "open_vein": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const bleedDur = def.effects?.bleedDuration ?? 5;
+        const bleedPot = this.scaleDotPotency(caster, def.aspect, def.effects?.bleedPerSec ?? 10);
+        await this.vfx.openVein(from, to, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          this.dealAbilityDamage(caster, clicked, def.damage, def);
+          clicked.addStatus({
+            id: "bleed",
+            kind: "bleed",
+            remaining: bleedDur,
+            potency: bleedPot,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "КРОВОТЕЧЕНИЕ", ASPECT_COLOR.blood);
+        });
+        break;
+      }
+      case "crimson_spray": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = crimsonSprayCells(aim);
+        const centers = hits.map((h) => ({
+          x: this.cellCenter(h.pos).x,
+          y: this.cellCenter(h.pos).y,
+          full: h.full,
+        }));
+        const secondaryRatio = def.effects?.zoneSecondaryRatio ?? 26 / 38;
+        const bleedDur = def.effects?.bleedDuration ?? 3;
+        const bleedPot = this.scaleDotPotency(caster, def.aspect, def.effects?.bleedPerSec ?? 8);
+        await this.vfx.crimsonSpray(this.cellCenter(aim), centers, CELL, () => {
+          for (const hit of hits) {
+            const u = this.unitAtCell(hit.pos);
+            if (!u) continue;
+            this.dealAbilityDamage(
+              caster,
+              u,
+              hit.full ? def.damage : def.damage * secondaryRatio,
+              def,
+            );
+            u.addStatus({
+              id: "bleed",
+              kind: "bleed",
+              remaining: bleedDur,
+              potency: bleedPot,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "КРОВОТЕЧЕНИЕ", ASPECT_COLOR.blood);
+          }
+        });
+        break;
+      }
+      case "blood_pulse": {
+        const enemies = this.livingEnemies();
+        const centers = enemies.map((u) => ({ ...u.center }));
+        const bleedDur = def.effects?.bleedDuration ?? 3;
+        const bleedPot = this.scaleDotPotency(caster, def.aspect, def.effects?.bleedPerSec ?? 6);
+        await this.vfx.bloodPulse(from, centers, () => {
+          for (const u of this.livingEnemies()) {
+            this.dealAbilityDamage(caster, u, def.damage, def);
+            u.addStatus({
+              id: "bleed",
+              kind: "bleed",
+              remaining: bleedDur,
+              potency: bleedPot,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "ПУЛЬС", ASPECT_COLOR.blood);
+          }
+        });
+        break;
+      }
+      case "scarlet_reap": {
+        if (!clicked || !clicked.alive) return;
+        this.sacrificeCurrentHp(def.effects?.hpSacrificeFraction ?? 0.08);
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const bleeding = clicked.hasStatus("bleed");
+        const bleedAmp = def.effects?.scarletReapBleedAmp ?? 0.5;
+        const bleedHeal = def.effects?.scarletReapBleedHeal ?? 30;
+        await this.vfx.scarletReap(from, to, bleeding, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          const stillBleed = clicked.hasStatus("bleed");
+          const dmg = stillBleed ? def.damage * (1 + bleedAmp) : def.damage;
+          this.dealAbilityDamage(caster, clicked, dmg, def);
+          if (stillBleed) {
+            this.healHero(bleedHeal);
+            this.vfx.floatingText(clicked.center.x, clicked.center.y - 28, "ЖАТВА", ASPECT_COLOR.blood);
+          }
+        });
+        break;
+      }
+      case "crimson_shell": {
+        this.sacrificeCurrentHp(def.effects?.hpSacrificeFraction ?? 0.1);
+        const shieldAmt = def.effects?.shieldAmount ?? 58;
+        const shieldDur = def.effects?.shieldDuration ?? 5;
+        caster.addStatus({
+          id: "shield",
+          kind: "shield",
+          remaining: shieldDur,
+          potency: shieldAmt,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ОБОЛОЧКА", ASPECT_COLOR.blood);
+        await this.vfx.crimsonShell(caster.center.x, caster.center.y, caster.cardSize * 0.58);
+        break;
+      }
+      case "blood_brand": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const sealDur = def.effects?.bloodBrandDuration ?? 6;
+        await this.vfx.bloodBrand(from, to, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          clicked.addStatus({
+            id: "blood_brand",
+            kind: "blood_brand",
+            remaining: sealDur,
+            potency: 1,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "МЕТКА", ASPECT_COLOR.blood);
+        });
+        break;
+      }
+      case "sanguine_burst": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const branded = clicked.hasStatus("blood_brand");
+        const markedDmg = def.effects?.sanguineBrandDamage ?? 50;
+        const bleedDmg = def.effects?.sanguineBleedDamage ?? 36;
+        const brandHeal = def.effects?.sanguineBrandHeal ?? 25;
+        await this.vfx.sanguineBurst(from, to, branded, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          const stillBrand = clicked.hasStatus("blood_brand");
+          let dmg = def.damage;
+          if (stillBrand) {
+            dmg = markedDmg;
+            clicked.clearStatus("blood_brand");
+            this.healHero(brandHeal);
+            this.vfx.floatingText(clicked.center.x, clicked.center.y - 28, "СРЫВ", ASPECT_COLOR.blood);
+          } else if (clicked.hasStatus("bleed")) {
+            dmg = bleedDmg;
+            this.vfx.floatingText(clicked.center.x, clicked.center.y - 28, "КРОВЬ", ASPECT_COLOR.blood);
+          }
+          this.dealAbilityDamage(caster, clicked, dmg, def);
+        });
+        break;
+      }
+      case "scarlet_arc": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        this.spawnScarletArc(aim, def);
+        const ring = scarletArcCells(aim).map((pos) => this.cellCenter(pos));
+        await this.vfx.scarletArcArm(this.cellCenter(aim), ring, CELL);
+        break;
+      }
+      case "blood_rite": {
+        const enemies = this.livingEnemies();
+        const centers = enemies.map((u) => ({ ...u.center }));
+        const healPer = def.effects?.bloodRiteBleedHeal ?? 10;
+        await this.vfx.bloodRite(from, centers, () => {
+          let healTotal = 0;
+          for (const u of this.livingEnemies()) {
+            const hadBleed = u.hasStatus("bleed");
+            this.dealAbilityDamage(caster, u, def.damage, def);
+            if (hadBleed) healTotal += healPer;
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "РИТУАЛ", ASPECT_COLOR.blood);
+          }
+          if (healTotal > 0) this.healHero(healTotal);
+        });
+        break;
+      }
+      case "bolt_strike": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const to = this.cellCenter(aim);
+        const bonus = def.effects?.boltDeviceBonus ?? 16;
+        await this.vfx.boltStrike(from, to, () => {
+          const hit = this.occupantAtImpact(aim, to);
+          if (!hit) return;
+          let dmg = def.damage;
+          if (this.mechDeviceOnCell(aim)) {
+            dmg += bonus;
+            this.vfx.floatingText(hit.center.x, hit.center.y - 28, "МЕХАНИЗМ", ASPECT_COLOR.mechanics);
+          }
+          this.dealAbilityDamage(caster, hit, dmg, def);
+        });
+        break;
+      }
+      case "gear_carapace": {
+        const shieldAmt = def.effects?.shieldAmount ?? 55;
+        const shieldDur = def.effects?.shieldDuration ?? 5;
+        const hideDur = def.effects?.physDamageReduceDuration ?? 5;
+        const hideMult = def.effects?.physDamageReduceMult ?? 0.75;
+        caster.addStatus({
+          id: "shield",
+          kind: "shield",
+          remaining: shieldDur,
+          potency: shieldAmt,
+          sourceAbilityId: def.id,
+        });
+        caster.addStatus({
+          id: "gear_carapace",
+          kind: "gear_carapace",
+          remaining: hideDur,
+          potency: hideMult,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ПАНЦИРЬ", ASPECT_COLOR.mechanics);
+        await this.vfx.gearCarapace(caster.center.x, caster.center.y, caster.cardSize * 0.58);
+        break;
+      }
+      case "assault_turret": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        if (this.mechDeviceOnCell(aim)) {
+          this.hud.showToast("Клетка занята устройством");
+          return;
+        }
+        this.spawnMechTurret(aim, def);
+        await this.vfx.assaultTurretPlace(this.cellCenter(aim), CELL);
+        break;
+      }
+      case "spring_trap": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        if (this.mechDeviceOnCell(aim, "trap")) {
+          this.hud.showToast("Клетка занята устройством");
+          return;
+        }
+        this.spawnMechTrap(aim, def);
+        await this.vfx.springTrapPlace(this.cellCenter(aim));
+        break;
+      }
+      case "clockwork_charge": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.mechDeviceOnCell(aim, "charge")) {
+          this.hud.showToast("Клетка занята устройством");
+          return;
+        }
+        this.spawnMechCharge(aim, def);
+        await this.vfx.clockworkChargeArm(this.cellCenter(aim));
+        break;
+      }
+      case "sync_salvo": {
+        const devicePts = this.mechDeviceCenters();
+        await this.vfx.syncSalvo(from, devicePts, () => {
+          this.triggerMechSalvo();
+        });
+        break;
+      }
+      case "chamber_feed": {
+        const reduce = def.effects?.chamberFeedReduceSec ?? 3;
+        for (const ab of Object.values(ABILITIES)) {
+          if (ab.aspect !== "mechanics") continue;
+          const id = ab.id;
+          this.hero.abilityCd[id] = Math.max(0, (this.hero.abilityCd[id] ?? 0) - reduce);
+        }
+        this.refreshSkillBar();
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ДОСЫЛКА", ASPECT_COLOR.mechanics);
+        await this.vfx.chamberFeed(caster.center.x, caster.center.y, caster.cardSize * 0.55);
+        break;
+      }
+      case "saw_strip": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        this.spawnMechSaw(aim, def);
+        const centers = sawStripCells(aim).map((pos) => this.cellCenter(pos));
+        await this.vfx.sawStrip(centers, CELL);
+        break;
+      }
+      case "magnetic_clamp": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const to = this.cellCenter(aim);
+        const rootDur = def.effects?.rootDuration ?? 2.5;
+        await this.vfx.magneticClamp(from, to, () => {
+          const hit = this.occupantAtImpact(aim, to);
+          if (!hit) return;
+          this.dealAbilityDamage(caster, hit, def.damage, def);
+          hit.addStatus({
+            id: "root",
+            kind: "root",
+            remaining: rootDur,
+            potency: 1,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(hit.center.x, hit.center.y - 20, "КЛЕШНЯ", ASPECT_COLOR.mechanics);
+        });
+        break;
+      }
+      case "emp_pulse": {
+        const enemies = this.livingEnemies();
+        const centers = enemies.map((u) => ({ ...u.center }));
+        const blindDur = def.effects?.blindDuration ?? 3;
+        const blindPot = def.effects?.blindPotency ?? 0.25;
+        await this.vfx.empPulse(from, centers, () => {
+          for (const u of this.livingEnemies()) {
+            this.dealAbilityDamage(caster, u, def.damage, def);
+            this.interruptUnitCast(u);
+            u.addStatus({
+              id: "blind",
+              kind: "blind",
+              remaining: blindDur,
+              potency: blindPot,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "РАЗРЯД", ASPECT_COLOR.mechanics);
+          }
+        });
+        break;
+      }
+      case "evil_eye": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const debuffDur = def.effects?.atkDebuffDuration ?? 4;
+        const debuffMult = def.effects?.atkDebuffMult ?? 0.7;
+        await this.vfx.evilEye(from, to, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          this.dealAbilityDamage(caster, clicked, def.damage, def);
+          clicked.addStatus({
+            id: "atk_debuff",
+            kind: "atk_debuff",
+            remaining: debuffDur,
+            potency: debuffMult,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "СГЛАЗ", ASPECT_COLOR.witchcraft);
+        });
+        break;
+      }
+      case "mana_offering": {
+        const healAmt = def.effects?.healAmount ?? 45;
+        const healed = caster.heal(healAmt);
+        if (healed > 0) {
+          this.vfx.floatingText(
+            caster.center.x,
+            caster.center.y - 28,
+            `+${Math.ceil(healed)}`,
+            0x6fcf6a,
+          );
+          this.statsTracker.noteHeroAbilityHeal(def.id, healed);
+        }
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ЖЕРТВА", ASPECT_COLOR.witchcraft);
+        await this.vfx.manaOffering(caster.center.x, caster.center.y, caster.cardSize * 0.7);
+        break;
+      }
+      case "rot_seal": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const sealDur = def.effects?.rotSealDuration ?? 6;
+        await this.vfx.rotSeal(from, to, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          clicked.addStatus({
+            id: "rot_seal",
+            kind: "rot_seal",
+            remaining: sealDur,
+            potency: 1,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "ПЕЧАТЬ", ASPECT_COLOR.witchcraft);
+        });
+        break;
+      }
+      case "curse_rupture": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const sealed = clicked.hasStatus("rot_seal");
+        const markedDmg = def.effects?.rotSealMarkedDamage ?? 52;
+        const debuffDmg = def.effects?.anyDebuffDamage ?? 36;
+        await this.vfx.curseRupture(from, to, sealed, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          const stillSealed = clicked.hasStatus("rot_seal");
+          let dmg = def.damage;
+          if (stillSealed) {
+            dmg = markedDmg;
+            clicked.clearStatus("rot_seal");
+            this.vfx.floatingText(clicked.center.x, clicked.center.y - 28, "СРЫВ", ASPECT_COLOR.witchcraft);
+          } else if (clicked.hasAnyDebuff({ includeDot: true })) {
+            dmg = debuffDmg;
+          }
+          this.dealAbilityDamage(caster, clicked, dmg, def);
+        });
+        break;
+      }
+      case "skew_hex": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = skewHexCells(aim);
+        const centers = hits.map((h) => ({
+          x: this.cellCenter(h.pos).x,
+          y: this.cellCenter(h.pos).y,
+          full: h.full,
+        }));
+        const secondaryRatio = def.effects?.zoneSecondaryRatio ?? 24 / 36;
+        const slowDur = def.effects?.slowDuration ?? 3;
+        const slowPot = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.25);
+        await this.vfx.skewHex(this.cellCenter(aim), centers, CELL, () => {
+          for (const hit of hits) {
+            const u = this.unitAtCell(hit.pos);
+            if (!u) continue;
+            this.dealAbilityDamage(
+              caster,
+              u,
+              hit.full ? def.damage : def.damage * secondaryRatio,
+              def,
+            );
+            u.addStatus({
+              id: "slow",
+              kind: "slow",
+              remaining: slowDur,
+              potency: slowPot,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "ПРОКЛЯТИЕ", ASPECT_COLOR.witchcraft);
+          }
+        });
+        break;
+      }
+      case "twin_bonds": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const bondDur = def.effects?.twinBondDuration ?? 5;
+        const partner =
+          orthoNeighbors(aim)
+            .map((pos) => this.unitAtCell(pos))
+            .find((u) => u && u !== clicked && u.alive) ?? null;
+        const secondaryPt = partner ? { ...partner.center } : null;
+        await this.vfx.twinBonds(from, to, secondaryPt, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          this.dealAbilityDamage(caster, clicked, def.damage, def);
+          if (!partner || !partner.alive) return;
+          this.clearAllTwinBonds();
+          clicked.addStatus({
+            id: "twin_bonds",
+            kind: "twin_bonds",
+            remaining: bondDur,
+            potency: def.effects?.twinBondMirrorFraction ?? 0.4,
+            sourceAbilityId: def.id,
+            linkPartnerId: partner.id,
+          });
+          partner.addStatus({
+            id: "twin_bonds",
+            kind: "twin_bonds",
+            remaining: bondDur,
+            potency: def.effects?.twinBondMirrorFraction ?? 0.4,
+            sourceAbilityId: def.id,
+            linkPartnerId: clicked.id,
+          });
+          this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "УЗЫ", ASPECT_COLOR.witchcraft);
+          this.vfx.floatingText(partner.center.x, partner.center.y - 20, "УЗЫ", ASPECT_COLOR.witchcraft);
+        });
+        break;
+      }
+      case "blight_whisper": {
+        const debuffDur = def.effects?.atkDebuffDuration ?? 4;
+        const debuffMult = def.effects?.atkDebuffMult ?? 0.75;
+        const enemies = this.livingEnemies();
+        const centers = enemies.map((u) => ({ ...u.center }));
+        await this.vfx.blightWhisper(from, centers, () => {
+          for (const u of this.livingEnemies()) {
+            this.dealAbilityDamage(caster, u, def.damage, def);
+            u.addStatus({
+              id: "atk_debuff",
+              kind: "atk_debuff",
+              remaining: debuffDur,
+              potency: debuffMult,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "ШЕПОТ", ASPECT_COLOR.witchcraft);
+          }
+        });
+        break;
+      }
+      case "hex_field": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        this.spawnHexField(aim, def);
+        const corners = hexFieldCells(aim).map((pos) => this.cellCenter(pos));
+        await this.vfx.hexFieldArm(this.cellCenter(aim), corners, CELL);
+        break;
+      }
+      case "plague_band": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = plagueBandCells(aim);
+        const centers = hits.map((h) => ({
+          x: this.cellCenter(h.pos).x,
+          y: this.cellCenter(h.pos).y,
+          full: h.full,
+        }));
+        const secondaryRatio = def.effects?.zoneSecondaryRatio ?? 20 / 30;
+        const blightDur = def.effects?.blightDuration ?? 3;
+        const blightBase = def.effects?.blightPerSec ?? 6;
+        const sealBonus = def.effects?.rotSealBonus ?? 10;
+        await this.vfx.plagueBand(from, centers, CELL, () => {
+          const blightPot = this.scaleDotPotency(caster, def.aspect, blightBase);
+          for (const hit of hits) {
+            const u = this.unitAtCell(hit.pos);
+            if (!u) continue;
+            let dmg = hit.full ? def.damage : def.damage * secondaryRatio;
+            if (u.hasStatus("rot_seal")) dmg += sealBonus;
+            this.dealAbilityDamage(caster, u, dmg, def);
+            u.addStatus({
+              id: "blight",
+              kind: "blight",
+              remaining: blightDur,
+              potency: blightPot,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "ЧУМА", ASPECT_COLOR.witchcraft);
+          }
+        });
+        break;
+      }
+      case "blight_transfer": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const transferBonus = def.effects?.blightTransferBonus ?? 18;
+        const seal = clicked.statuses.find((s) => s.kind === "rot_seal");
+        const transferTarget = seal ? this.findBlightTransferTarget(clicked) : null;
+        const secondaryPt = transferTarget ? { ...transferTarget.center } : null;
+        await this.vfx.blightTransfer(
+          from,
+          to,
+          secondaryPt,
+          () => {
+            if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+            this.dealAbilityDamage(caster, clicked, def.damage, def);
+          },
+          () => {
+            if (!seal || !transferTarget || !transferTarget.alive) return;
+            const remaining = Math.max(0.1, seal.remaining);
+            clicked.clearStatus("rot_seal");
+            transferTarget.addStatus({
+              id: "rot_seal",
+              kind: "rot_seal",
+              remaining,
+              potency: 1,
+              sourceAbilityId: "rot_seal",
+            });
+            this.dealAbilityDamage(caster, transferTarget, transferBonus, def);
+            this.vfx.floatingText(
+              transferTarget.center.x,
+              transferTarget.center.y - 28,
+              "ПЕРЕНОС",
+              ASPECT_COLOR.witchcraft,
+            );
+          },
+        );
+        break;
+      }
       default:
         break;
     }
+  }
+
+  private clearAllTwinBonds(): void {
+    for (const u of this.units) {
+      if (u.hasStatus("twin_bonds")) u.clearStatus("twin_bonds");
+    }
+  }
+
+  private findBlightTransferTarget(from: Unit): Unit | null {
+    const candidates = this.livingEnemies()
+      .filter((u) => u !== from)
+      .map((u) => ({
+        u,
+        dist: Math.abs(u.pos.col - from.pos.col) + Math.abs(u.pos.row - from.pos.row),
+      }))
+      .filter((c) => c.dist >= 1 && c.dist <= 2);
+    if (!candidates.length) return null;
+    candidates.sort((a, b) => a.dist - b.dist || b.u.hp - a.u.hp);
+    return candidates[0]!.u;
+  }
+
+  private maybeMirrorTwinBondDamage(victim: Unit, dealt: number): void {
+    if (this.twinBondMirroring || dealt <= 0 || !victim.alive) return;
+    const bond = victim.statuses.find((s) => s.kind === "twin_bonds");
+    if (!bond?.linkPartnerId) return;
+    const partner = this.units.find((u) => u.id === bond.linkPartnerId && u.alive) ?? null;
+    if (!partner) {
+      victim.clearStatus("twin_bonds");
+      return;
+    }
+    const frac = bond.potency > 0 ? bond.potency : 0.4;
+    const mirror = Math.round(dealt * frac);
+    if (mirror <= 0) return;
+    this.twinBondMirroring = true;
+    try {
+      const result = partner.applyDamage(mirror, {
+        packet: { channel: "magical", range: "ranged", isRiposte: true },
+      });
+      partner.flash(ASPECT_COLOR.witchcraft);
+      if (result.dealt > 0) {
+        this.vfx.floatingText(
+          partner.center.x,
+          partner.center.y - 18,
+          `${result.dealt}`,
+          ASPECT_COLOR.witchcraft,
+        );
+      }
+      if (!partner.alive) {
+        this.vfx.floatingText(partner.center.x, partner.center.y, "ПАЛ", 0xc45a4a);
+        victim.clearStatus("twin_bonds");
+      }
+      if (result.castBroken) this.showCastInterrupted(partner);
+    } finally {
+      this.twinBondMirroring = false;
+    }
+  }
+
+  private spawnHexField(pos: GridPos, def: AbilityDef): void {
+    const delay = def.effects?.reactionDelay ?? 1.5;
+    const damage = def.damage;
+    const blindDuration = def.effects?.blindDuration ?? 3;
+    const blindPotency = def.effects?.blindPotency ?? 0.3;
+    const existing = this.hexFields.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = delay;
+      existing.delay = delay;
+      existing.damage = damage;
+      existing.blindDuration = blindDuration;
+      existing.blindPotency = blindPotency;
+      return;
+    }
+    const gfx = new Graphics();
+    this.drawHexFieldGfx(gfx, pos, 0);
+    this.telegraphLayer.addChild(gfx);
+    this.hexFields.push({
+      pos: { ...pos },
+      remaining: delay,
+      delay,
+      damage,
+      blindDuration,
+      blindPotency,
+      gfx,
+    });
+  }
+
+  private drawHexFieldGfx(gfx: Graphics, origin: GridPos, progress: number): void {
+    gfx.clear();
+    const anchor = this.cellCenter(origin);
+    const cells = hexFieldCells(origin);
+    const pulse = 0.55 + Math.sin(progress * Math.PI * 6) * 0.2;
+    gfx.circle(anchor.x, anchor.y, CELL * 0.16).stroke({
+      color: 0xa57ad4,
+      width: 2,
+      alpha: 0.45 + progress * 0.4,
+    });
+    for (const pos of cells) {
+      const c = this.cellCenter(pos);
+      gfx.circle(c.x, c.y, CELL * 0.28).stroke({
+        color: 0x7a4aa8,
+        width: 2,
+        alpha: (0.35 + progress * 0.5) * pulse,
+      });
+      gfx.moveTo(anchor.x, anchor.y).lineTo(c.x, c.y).stroke({
+        color: 0x7a4aa8,
+        width: 1,
+        alpha: 0.2 + progress * 0.35,
+      });
+    }
+  }
+
+  private updateHexFields(dt: number): void {
+    if (!this.hexFields.length) return;
+    const keep: HexFieldArm[] = [];
+    for (const field of this.hexFields) {
+      field.remaining -= dt;
+      const progress = 1 - Math.max(0, field.remaining) / field.delay;
+      this.drawHexFieldGfx(field.gfx, field.pos, progress);
+      if (field.remaining > 0) {
+        keep.push(field);
+        continue;
+      }
+      field.gfx.destroy();
+      const corners = hexFieldCells(field.pos);
+      const centers = corners.map((pos) => this.cellCenter(pos));
+      const anchor = this.cellCenter(field.pos);
+      const damage = field.damage;
+      const blindDur = field.blindDuration;
+      const blindPot = field.blindPotency;
+      void this.vfx.hexFieldDetonate(anchor, centers, CELL, () => {
+        for (const pos of corners) {
+          const u = this.unitAtCell(pos);
+          if (!u) continue;
+          this.dealAbilityDamage(this.hero, u, damage, ABILITIES.hex_field);
+          u.addStatus({
+            id: "blind",
+            kind: "blind",
+            remaining: blindDur,
+            potency: blindPot,
+            sourceAbilityId: "hex_field",
+          });
+          this.vfx.floatingText(u.center.x, u.center.y - 20, "СГЛАЗ", ASPECT_COLOR.witchcraft);
+        }
+      });
+    }
+    this.hexFields = keep;
+  }
+
+  private clearHexFields(): void {
+    for (const field of this.hexFields) field.gfx.destroy();
+    this.hexFields = [];
+  }
+
+  private mechDeviceOnCell(pos: GridPos, allowKind?: "trap" | "charge"): boolean {
+    const same = (p: GridPos) => p.col === pos.col && p.row === pos.row;
+    if (this.mechTurrets.some((f) => same(f.pos))) return true;
+    if (allowKind !== "trap" && this.mechTraps.some((f) => same(f.pos))) return true;
+    if (allowKind !== "charge" && this.mechCharges.some((f) => same(f.pos))) return true;
+    return false;
+  }
+
+  private mechDeviceCenters(): { x: number; y: number }[] {
+    const out: { x: number; y: number }[] = [];
+    for (const f of this.mechTurrets) out.push(this.cellCenter(f.pos));
+    for (const f of this.mechTraps) out.push(this.cellCenter(f.pos));
+    for (const f of this.mechCharges) out.push(this.cellCenter(f.pos));
+    return out;
+  }
+
+  private spawnMechTurret(pos: GridPos, def: AbilityDef): void {
+    this.clearMechTurrets();
+    const duration = def.effects?.turretDuration ?? 6;
+    const interval = def.effects?.turretInterval ?? 1.5;
+    const range = def.effects?.turretRange ?? 2;
+    const gfx = new Graphics();
+    this.drawMechTurretGfx(gfx, pos);
+    this.telegraphLayer.addChild(gfx);
+    this.mechTurrets.push({
+      pos: { ...pos },
+      remaining: duration,
+      interval,
+      shotCd: 0,
+      damage: def.damage,
+      range,
+      gfx,
+    });
+  }
+
+  private drawMechTurretGfx(gfx: Graphics, pos: GridPos): void {
+    gfx.clear();
+    const c = this.cellCenter(pos);
+    gfx.roundRect(c.x - CELL * 0.22, c.y - CELL * 0.22, CELL * 0.44, CELL * 0.44, 5).fill({
+      color: 0x4a5560,
+      alpha: 0.55,
+    });
+    gfx.roundRect(c.x - CELL * 0.22, c.y - CELL * 0.22, CELL * 0.44, CELL * 0.44, 5).stroke({
+      color: 0xa8b0bc,
+      width: 2,
+      alpha: 0.9,
+    });
+    gfx.circle(c.x, c.y, CELL * 0.1).fill({ color: 0xd8dee8, alpha: 0.7 });
+  }
+
+  private nearestEnemyInManhattan(origin: GridPos, range: number): Unit | null {
+    let best: Unit | null = null;
+    let bestDist = Infinity;
+    for (const u of this.livingEnemies()) {
+      const d = Math.abs(u.pos.col - origin.col) + Math.abs(u.pos.row - origin.row);
+      if (d > range) continue;
+      if (d < bestDist || (d === bestDist && (!best || u.pos.col < best.pos.col))) {
+        best = u;
+        bestDist = d;
+      }
+    }
+    return best;
+  }
+
+  private fireMechTurret(field: MechTurretField): void {
+    const target = this.nearestEnemyInManhattan(field.pos, field.range);
+    if (!target) return;
+    const from = this.cellCenter(field.pos);
+    const to = { ...target.center };
+    const dmg = field.damage;
+    void this.vfx.assaultTurretShot(from, to, () => {
+      if (!target.alive) return;
+      this.dealAbilityDamage(this.hero, target, dmg, ABILITIES.assault_turret);
+    });
+  }
+
+  private updateMechTurrets(dt: number): void {
+    if (!this.mechTurrets.length) return;
+    const keep: MechTurretField[] = [];
+    for (const field of this.mechTurrets) {
+      field.remaining -= dt;
+      field.shotCd -= dt;
+      const pulse = 0.85 + Math.sin(field.remaining * 5) * 0.15;
+      field.gfx.alpha = Math.min(1, field.remaining / 0.35) * pulse;
+      this.drawMechTurretGfx(field.gfx, field.pos);
+      if (field.shotCd <= 0 && field.remaining > 0) {
+        field.shotCd = field.interval;
+        this.fireMechTurret(field);
+      }
+      if (field.remaining > 0) keep.push(field);
+      else field.gfx.destroy();
+    }
+    this.mechTurrets = keep;
+  }
+
+  private clearMechTurrets(): void {
+    for (const field of this.mechTurrets) field.gfx.destroy();
+    this.mechTurrets = [];
+  }
+
+  private spawnMechTrap(pos: GridPos, def: AbilityDef): void {
+    const duration = def.effects?.trapDuration ?? 10;
+    const stun = def.effects?.stunDuration ?? 1.2;
+    const existing = this.mechTraps.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = duration;
+      existing.damage = def.damage;
+      existing.stunDuration = stun;
+      return;
+    }
+    if (this.mechDeviceOnCell(pos)) {
+      this.removeMechDevicesAt(pos);
+    }
+    const gfx = new Graphics();
+    this.drawMechTrapGfx(gfx, pos);
+    this.telegraphLayer.addChild(gfx);
+    this.mechTraps.push({
+      pos: { ...pos },
+      remaining: duration,
+      damage: def.damage,
+      stunDuration: stun,
+      gfx,
+    });
+  }
+
+  private drawMechTrapGfx(gfx: Graphics, pos: GridPos): void {
+    gfx.clear();
+    const c = this.cellCenter(pos);
+    gfx.circle(c.x, c.y, CELL * 0.2).stroke({ color: 0xa8b0bc, width: 2.5, alpha: 0.75 });
+    gfx.circle(c.x, c.y, CELL * 0.08).fill({ color: 0x708090, alpha: 0.65 });
+  }
+
+  private triggerMechTrap(field: MechTrapField, target: Unit): void {
+    field.gfx.destroy();
+    this.mechTraps = this.mechTraps.filter((f) => f !== field);
+    const at = this.cellCenter(field.pos);
+    const dmg = field.damage;
+    const stunDur = field.stunDuration;
+    void this.vfx.springTrapTrigger(at, () => {
+      if (!target.alive) return;
+      this.dealAbilityDamage(this.hero, target, dmg, ABILITIES.spring_trap);
+      target.addStatus({
+        id: "stun",
+        kind: "stun",
+        remaining: stunDur,
+        potency: 1,
+        sourceAbilityId: "spring_trap",
+      });
+      this.vfx.floatingText(target.center.x, target.center.y - 20, "КАПКАН", ASPECT_COLOR.mechanics);
+    });
+  }
+
+  private updateMechTraps(dt: number): void {
+    if (!this.mechTraps.length) return;
+    const keep: MechTrapField[] = [];
+    for (const field of this.mechTraps) {
+      field.remaining -= dt;
+      const u = this.unitAtCell(field.pos);
+      if (u?.alive && u.team === "enemy") {
+        this.triggerMechTrap(field, u);
+        continue;
+      }
+      const pulse = 0.85 + Math.sin(field.remaining * 4) * 0.15;
+      field.gfx.alpha = Math.min(1, field.remaining / 0.4) * pulse;
+      this.drawMechTrapGfx(field.gfx, field.pos);
+      if (field.remaining > 0) keep.push(field);
+      else field.gfx.destroy();
+    }
+    this.mechTraps = keep;
+  }
+
+  private clearMechTraps(): void {
+    for (const field of this.mechTraps) field.gfx.destroy();
+    this.mechTraps = [];
+  }
+
+  private spawnMechCharge(pos: GridPos, def: AbilityDef): void {
+    const delay = def.effects?.chargeDelay ?? 2;
+    const existing = this.mechCharges.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = delay;
+      existing.delay = delay;
+      existing.damage = def.damage;
+      return;
+    }
+    if (this.mechDeviceOnCell(pos)) this.removeMechDevicesAt(pos);
+    const gfx = new Graphics();
+    this.drawMechChargeGfx(gfx, pos, 0);
+    this.telegraphLayer.addChild(gfx);
+    this.mechCharges.push({
+      pos: { ...pos },
+      remaining: delay,
+      delay,
+      damage: def.damage,
+      gfx,
+    });
+  }
+
+  private drawMechChargeGfx(gfx: Graphics, pos: GridPos, progress: number): void {
+    gfx.clear();
+    const c = this.cellCenter(pos);
+    const pulse = 0.55 + Math.sin(progress * Math.PI * 8) * 0.25;
+    gfx.circle(c.x, c.y, CELL * 0.18).stroke({
+      color: 0xa8b0bc,
+      width: 2.5,
+      alpha: 0.45 + progress * 0.45,
+    });
+    gfx.circle(c.x, c.y, CELL * 0.08).fill({ color: 0xffd080, alpha: 0.4 + pulse * 0.4 });
+  }
+
+  private detonateMechCharge(field: MechChargeField): void {
+    field.gfx.destroy();
+    const at = this.cellCenter(field.pos);
+    const pos = { ...field.pos };
+    const dmg = field.damage;
+    void this.vfx.clockworkChargeDetonate(at, () => {
+      const u = this.unitAtCell(pos);
+      if (!u) return;
+      this.dealAbilityDamage(this.hero, u, dmg, ABILITIES.clockwork_charge);
+    });
+  }
+
+  private updateMechCharges(dt: number): void {
+    if (!this.mechCharges.length) return;
+    const keep: MechChargeField[] = [];
+    for (const field of this.mechCharges) {
+      field.remaining -= dt;
+      const progress = 1 - Math.max(0, field.remaining) / field.delay;
+      this.drawMechChargeGfx(field.gfx, field.pos, progress);
+      if (field.remaining > 0) {
+        keep.push(field);
+        continue;
+      }
+      this.detonateMechCharge(field);
+    }
+    this.mechCharges = keep;
+  }
+
+  private clearMechCharges(): void {
+    for (const field of this.mechCharges) field.gfx.destroy();
+    this.mechCharges = [];
+  }
+
+  private spawnMechSaw(origin: GridPos, def: AbilityDef): void {
+    const duration = def.effects?.sawStripDuration ?? 4;
+    const dps = def.effects?.sawStripDps ?? def.damage;
+    const cells = sawStripCells(origin);
+    const existing = this.mechSaws.find(
+      (f) => f.origin.col === origin.col && f.origin.row === origin.row,
+    );
+    if (existing) {
+      existing.remaining = duration;
+      existing.duration = duration;
+      existing.dps = dps;
+      existing.cells = cells;
+      existing.elapsed = 0;
+      existing.lastTick = -1;
+      this.mechSawTick(existing);
+      existing.lastTick = 0;
+      return;
+    }
+    const gfx = new Graphics();
+    this.drawMechSawGfx(gfx, cells);
+    this.telegraphLayer.addChild(gfx);
+    const field: MechSawField = {
+      origin: { ...origin },
+      cells,
+      remaining: duration,
+      duration,
+      dps,
+      lastTick: -1,
+      elapsed: 0,
+      gfx,
+    };
+    this.mechSaws.push(field);
+    this.mechSawTick(field);
+    field.lastTick = 0;
+  }
+
+  private drawMechSawGfx(gfx: Graphics, cells: GridPos[]): void {
+    gfx.clear();
+    for (const pos of cells) {
+      const c = this.cellCenter(pos);
+      gfx.ellipse(c.x, c.y + 4, CELL * 0.36, CELL * 0.16).fill({ color: 0x3a424c, alpha: 0.5 });
+      gfx
+        .moveTo(c.x - CELL * 0.28, c.y)
+        .lineTo(c.x + CELL * 0.28, c.y)
+        .stroke({ color: 0xa8b0bc, width: 3, alpha: 0.85 });
+    }
+  }
+
+  private mechSawTick(field: MechSawField): void {
+    for (const pos of field.cells) {
+      const u = this.unitAtCell(pos);
+      if (!u?.alive || u.team !== "enemy") continue;
+      this.dealAbilityDamage(this.hero, u, field.dps, ABILITIES.saw_strip);
+    }
+  }
+
+  private updateMechSaws(dt: number): void {
+    if (!this.mechSaws.length) return;
+    const keep: MechSawField[] = [];
+    for (const field of this.mechSaws) {
+      field.remaining -= dt;
+      field.elapsed += dt;
+      const tickIndex = Math.floor(field.elapsed);
+      if (tickIndex > field.lastTick) {
+        const upto = Math.min(field.duration - 1, tickIndex);
+        for (let t = field.lastTick + 1; t <= upto; t++) this.mechSawTick(field);
+        field.lastTick = upto;
+      }
+      const pulse = 0.9 + Math.sin(field.remaining * 8) * 0.1;
+      field.gfx.alpha = Math.min(1, field.remaining / 0.35) * pulse;
+      this.drawMechSawGfx(field.gfx, field.cells);
+      if (field.remaining > 0) keep.push(field);
+      else field.gfx.destroy();
+    }
+    this.mechSaws = keep;
+  }
+
+  private clearMechSaws(): void {
+    for (const field of this.mechSaws) field.gfx.destroy();
+    this.mechSaws = [];
+  }
+
+  private removeMechDevicesAt(pos: GridPos): void {
+    const same = (p: GridPos) => p.col === pos.col && p.row === pos.row;
+    for (const f of this.mechTurrets.filter((x) => same(x.pos))) f.gfx.destroy();
+    this.mechTurrets = this.mechTurrets.filter((f) => !same(f.pos));
+    for (const f of this.mechTraps.filter((x) => same(x.pos))) f.gfx.destroy();
+    this.mechTraps = this.mechTraps.filter((f) => !same(f.pos));
+    for (const f of this.mechCharges.filter((x) => same(x.pos))) f.gfx.destroy();
+    this.mechCharges = this.mechCharges.filter((f) => !same(f.pos));
+  }
+
+  private triggerMechSalvo(): void {
+    for (const turret of [...this.mechTurrets]) this.fireMechTurret(turret);
+    for (const charge of [...this.mechCharges]) {
+      this.mechCharges = this.mechCharges.filter((f) => f !== charge);
+      this.detonateMechCharge(charge);
+    }
+    for (const trap of [...this.mechTraps]) {
+      const u = this.unitAtCell(trap.pos);
+      if (u?.alive && u.team === "enemy") this.triggerMechTrap(trap, u);
+    }
+  }
+
+  private clearMechDevices(): void {
+    this.clearMechTurrets();
+    this.clearMechTraps();
+    this.clearMechCharges();
+    this.clearMechSaws();
   }
 
   /** Сдвиг на 1 клетку ближе к герою. Если занято или за краем - без сдвига. */
@@ -3595,6 +5648,433 @@ export class Battle {
     this.harryingFields = [];
   }
 
+  private spawnFrostWreath(pos: GridPos, def: AbilityDef): void {
+    const delay = def.effects?.reactionDelay ?? 1.5;
+    const damage = def.damage;
+    const brandBonus = def.effects?.frostWreathBrandBonus ?? 10;
+    const slowDuration = def.effects?.slowDuration ?? 3;
+    const slowPotency = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.25);
+    const existing = this.frostWreaths.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = delay;
+      existing.delay = delay;
+      existing.damage = damage;
+      existing.brandBonus = brandBonus;
+      existing.slowDuration = slowDuration;
+      existing.slowPotency = slowPotency;
+      return;
+    }
+    const gfx = new Graphics();
+    this.drawFrostWreathGfx(gfx, pos, 0);
+    this.telegraphLayer.addChild(gfx);
+    this.frostWreaths.push({
+      pos: { ...pos },
+      remaining: delay,
+      delay,
+      damage,
+      brandBonus,
+      slowDuration,
+      slowPotency,
+      gfx,
+    });
+  }
+
+  private drawFrostWreathGfx(gfx: Graphics, origin: GridPos, progress: number): void {
+    gfx.clear();
+    const anchor = this.cellCenter(origin);
+    const cells = frostWreathCells(origin);
+    const pulse = 0.55 + Math.sin(progress * Math.PI * 6) * 0.2;
+    gfx.circle(anchor.x, anchor.y, CELL * 0.16).stroke({
+      color: 0xe8f7ff,
+      width: 2,
+      alpha: 0.45 + progress * 0.4,
+    });
+    for (const pos of cells) {
+      const c = this.cellCenter(pos);
+      gfx.circle(c.x, c.y, CELL * 0.28).stroke({
+        color: ASPECT_COLOR.ice,
+        width: 2,
+        alpha: (0.35 + progress * 0.5) * pulse,
+      });
+      gfx.moveTo(anchor.x, anchor.y).lineTo(c.x, c.y).stroke({
+        color: ASPECT_COLOR.ice,
+        width: 1,
+        alpha: 0.2 + progress * 0.35,
+      });
+    }
+  }
+
+  private updateFrostWreaths(dt: number): void {
+    if (!this.frostWreaths.length) return;
+    const keep: FrostWreathField[] = [];
+    for (const field of this.frostWreaths) {
+      field.remaining -= dt;
+      const progress = 1 - Math.max(0, field.remaining) / field.delay;
+      this.drawFrostWreathGfx(field.gfx, field.pos, progress);
+      if (field.remaining > 0) {
+        keep.push(field);
+        continue;
+      }
+      field.gfx.destroy();
+      const ring = frostWreathCells(field.pos);
+      const centers = ring.map((pos) => this.cellCenter(pos));
+      const anchor = this.cellCenter(field.pos);
+      const damage = field.damage;
+      const bonus = field.brandBonus;
+      const slowDur = field.slowDuration;
+      const slowPot = field.slowPotency;
+      void this.vfx.frostWreathDetonate(anchor, centers, CELL, () => {
+        for (const pos of ring) {
+          const u = this.unitAtCell(pos);
+          if (!u) continue;
+          let dmg = damage;
+          if (u.hasStatus("frost_brand")) {
+            dmg += bonus;
+            this.vfx.floatingText(u.center.x, u.center.y - 28, "КЛЕЙМО", ASPECT_COLOR.ice);
+          }
+          this.dealAbilityDamage(this.hero, u, dmg, ABILITIES.frost_wreath);
+          u.addStatus({
+            id: "slow",
+            kind: "slow",
+            remaining: slowDur,
+            potency: slowPot,
+            sourceAbilityId: "frost_wreath",
+          });
+        }
+      });
+    }
+    this.frostWreaths = keep;
+  }
+
+  private clearFrostWreaths(): void {
+    for (const field of this.frostWreaths) field.gfx.destroy();
+    this.frostWreaths = [];
+  }
+
+  private spawnAshRing(pos: GridPos, def: AbilityDef): void {
+    const delay = def.effects?.reactionDelay ?? 1.5;
+    const damage = def.damage;
+    const brandBonus = def.effects?.ashRingBrandBonus ?? 10;
+    const existing = this.ashRings.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = delay;
+      existing.delay = delay;
+      existing.damage = damage;
+      existing.brandBonus = brandBonus;
+      return;
+    }
+    const gfx = new Graphics();
+    this.drawAshRingGfx(gfx, pos, 0);
+    this.telegraphLayer.addChild(gfx);
+    this.ashRings.push({
+      pos: { ...pos },
+      remaining: delay,
+      delay,
+      damage,
+      brandBonus,
+      gfx,
+    });
+  }
+
+  private drawAshRingGfx(gfx: Graphics, origin: GridPos, progress: number): void {
+    gfx.clear();
+    const anchor = this.cellCenter(origin);
+    const cells = ashRingCells(origin);
+    const pulse = 0.55 + Math.sin(progress * Math.PI * 6) * 0.2;
+    gfx.circle(anchor.x, anchor.y, CELL * 0.16).stroke({
+      color: 0xffc090,
+      width: 2,
+      alpha: 0.45 + progress * 0.4,
+    });
+    for (const pos of cells) {
+      const c = this.cellCenter(pos);
+      gfx.circle(c.x, c.y, CELL * 0.28).stroke({
+        color: ASPECT_COLOR.fire,
+        width: 2,
+        alpha: (0.35 + progress * 0.5) * pulse,
+      });
+      gfx.moveTo(anchor.x, anchor.y).lineTo(c.x, c.y).stroke({
+        color: ASPECT_COLOR.fire,
+        width: 1,
+        alpha: 0.2 + progress * 0.35,
+      });
+    }
+  }
+
+  private updateAshRings(dt: number): void {
+    if (!this.ashRings.length) return;
+    const keep: AshRingField[] = [];
+    for (const field of this.ashRings) {
+      field.remaining -= dt;
+      const progress = 1 - Math.max(0, field.remaining) / field.delay;
+      this.drawAshRingGfx(field.gfx, field.pos, progress);
+      if (field.remaining > 0) {
+        keep.push(field);
+        continue;
+      }
+      field.gfx.destroy();
+      const ring = ashRingCells(field.pos);
+      const centers = ring.map((pos) => this.cellCenter(pos));
+      const anchor = this.cellCenter(field.pos);
+      const damage = field.damage;
+      const bonus = field.brandBonus;
+      void this.vfx.ashRingDetonate(anchor, centers, CELL, () => {
+        for (const pos of ring) {
+          const u = this.unitAtCell(pos);
+          if (!u) continue;
+          let dmg = damage;
+          if (u.hasStatus("heat_brand")) {
+            dmg += bonus;
+            this.vfx.floatingText(u.center.x, u.center.y - 28, "КЛЕЙМО", ASPECT_COLOR.fire);
+          }
+          this.dealAbilityDamage(this.hero, u, dmg, ABILITIES.ash_ring);
+        }
+      });
+    }
+    this.ashRings = keep;
+  }
+
+  private clearAshRings(): void {
+    for (const field of this.ashRings) field.gfx.destroy();
+    this.ashRings = [];
+  }
+
+  private spawnScarletArc(pos: GridPos, def: AbilityDef): void {
+    const delay = def.effects?.reactionDelay ?? 1.6;
+    const damage = def.damage;
+    const brandBonus = def.effects?.scarletArcBrandBonus ?? 12;
+    const existing = this.scarletArcs.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = delay;
+      existing.delay = delay;
+      existing.damage = damage;
+      existing.brandBonus = brandBonus;
+      return;
+    }
+    const gfx = new Graphics();
+    this.drawScarletArcGfx(gfx, pos, 0);
+    this.telegraphLayer.addChild(gfx);
+    this.scarletArcs.push({
+      pos: { ...pos },
+      remaining: delay,
+      delay,
+      damage,
+      brandBonus,
+      gfx,
+    });
+  }
+
+  private drawScarletArcGfx(gfx: Graphics, origin: GridPos, progress: number): void {
+    gfx.clear();
+    const anchor = this.cellCenter(origin);
+    const cells = scarletArcCells(origin);
+    const pulse = 0.55 + Math.sin(progress * Math.PI * 6) * 0.2;
+    gfx.circle(anchor.x, anchor.y, CELL * 0.16).stroke({
+      color: 0xff9090,
+      width: 2,
+      alpha: 0.45 + progress * 0.4,
+    });
+    for (const pos of cells) {
+      const c = this.cellCenter(pos);
+      gfx.circle(c.x, c.y, CELL * 0.28).stroke({
+        color: ASPECT_COLOR.blood,
+        width: 2,
+        alpha: (0.35 + progress * 0.5) * pulse,
+      });
+      gfx.moveTo(anchor.x, anchor.y).lineTo(c.x, c.y).stroke({
+        color: ASPECT_COLOR.blood,
+        width: 1,
+        alpha: 0.2 + progress * 0.35,
+      });
+    }
+  }
+
+  private updateScarletArcs(dt: number): void {
+    if (!this.scarletArcs.length) return;
+    const keep: ScarletArcField[] = [];
+    for (const field of this.scarletArcs) {
+      field.remaining -= dt;
+      const progress = 1 - Math.max(0, field.remaining) / field.delay;
+      this.drawScarletArcGfx(field.gfx, field.pos, progress);
+      if (field.remaining > 0) {
+        keep.push(field);
+        continue;
+      }
+      field.gfx.destroy();
+      const ring = scarletArcCells(field.pos);
+      const centers = ring.map((pos) => this.cellCenter(pos));
+      const anchor = this.cellCenter(field.pos);
+      const damage = field.damage;
+      const bonus = field.brandBonus;
+      void this.vfx.scarletArcDetonate(anchor, centers, CELL, () => {
+        for (const pos of ring) {
+          const u = this.unitAtCell(pos);
+          if (!u) continue;
+          let dmg = damage;
+          if (u.hasStatus("blood_brand")) {
+            dmg += bonus;
+            this.vfx.floatingText(u.center.x, u.center.y - 28, "МЕТКА", ASPECT_COLOR.blood);
+          }
+          this.dealAbilityDamage(this.hero, u, dmg, ABILITIES.scarlet_arc);
+        }
+      });
+    }
+    this.scarletArcs = keep;
+  }
+
+  private clearScarletArcs(): void {
+    for (const field of this.scarletArcs) field.gfx.destroy();
+    this.scarletArcs = [];
+  }
+
+  private spawnCoalTrailField(pos: GridPos, def: AbilityDef): void {
+    const duration = def.effects?.fissureDuration ?? 4;
+    const dps = def.effects?.fissureDps ?? 6;
+    const existing = this.coalTrailFields.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = duration;
+      existing.duration = duration;
+      existing.dps = dps;
+      existing.elapsed = 0;
+      existing.lastTick = -1;
+      this.coalTrailTick(existing);
+      existing.lastTick = 0;
+      return;
+    }
+    const c = this.cellCenter(pos);
+    const gfx = new Graphics();
+    this.drawCoalTrailGfx(gfx, c.x, c.y);
+    this.telegraphLayer.addChild(gfx);
+    const field: CoalTrailField = {
+      pos: { ...pos },
+      remaining: duration,
+      duration,
+      dps,
+      lastTick: -1,
+      elapsed: 0,
+      gfx,
+    };
+    this.coalTrailFields.push(field);
+    this.coalTrailTick(field);
+    field.lastTick = 0;
+  }
+
+  private drawCoalTrailGfx(gfx: Graphics, x: number, y: number): void {
+    gfx.clear();
+    gfx.ellipse(x, y + 6, CELL * 0.36, CELL * 0.2).fill({ color: 0x4a2010, alpha: 0.55 });
+    gfx.ellipse(x, y + 6, CELL * 0.36, CELL * 0.2).stroke({ color: ASPECT_COLOR.fire, width: 2, alpha: 0.85 });
+    gfx.ellipse(x - 4, y + 2, CELL * 0.1, CELL * 0.06).fill({ color: 0xff7a3d, alpha: 0.45 });
+  }
+
+  private coalTrailTick(field: CoalTrailField): void {
+    const u = this.unitAtCell(field.pos);
+    if (!u?.alive || u.team !== "enemy") return;
+    this.dealAbilityDamage(this.hero, u, field.dps, ABILITIES.coal_trail);
+  }
+
+  private updateCoalTrailFields(dt: number): void {
+    if (!this.coalTrailFields.length) return;
+    const keep: CoalTrailField[] = [];
+    for (const field of this.coalTrailFields) {
+      field.remaining -= dt;
+      field.elapsed += dt;
+      const tickIndex = Math.floor(field.elapsed);
+      if (tickIndex > field.lastTick) {
+        const upto = Math.min(field.duration - 1, tickIndex);
+        for (let t = field.lastTick + 1; t <= upto; t++) this.coalTrailTick(field);
+        field.lastTick = upto;
+      }
+      const c = this.cellCenter(field.pos);
+      const pulse = 0.9 + Math.sin(field.remaining * 6) * 0.1;
+      field.gfx.alpha = Math.min(1, field.remaining / 0.4) * pulse;
+      this.drawCoalTrailGfx(field.gfx, c.x, c.y);
+      if (field.remaining > 0) keep.push(field);
+      else field.gfx.destroy();
+    }
+    this.coalTrailFields = keep;
+  }
+
+  private clearCoalTrailFields(): void {
+    for (const field of this.coalTrailFields) field.gfx.destroy();
+    this.coalTrailFields = [];
+  }
+
+  private spawnHeatFall(pos: GridPos, def: AbilityDef): void {
+    const delay = def.effects?.reactionDelay ?? 1;
+    const damage = def.damage;
+    const brandBonus = def.effects?.heatFallBrandBonus ?? 12;
+    const existing = this.heatFallFields.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = delay;
+      existing.delay = delay;
+      existing.damage = damage;
+      existing.brandBonus = brandBonus;
+      return;
+    }
+    const gfx = new Graphics();
+    this.drawHeatFallGfx(gfx, pos, 0);
+    this.telegraphLayer.addChild(gfx);
+    this.heatFallFields.push({
+      pos: { ...pos },
+      remaining: delay,
+      delay,
+      damage,
+      brandBonus,
+      gfx,
+    });
+  }
+
+  private drawHeatFallGfx(gfx: Graphics, origin: GridPos, progress: number): void {
+    gfx.clear();
+    const c = this.cellCenter(origin);
+    const pulse = 0.55 + Math.sin(progress * Math.PI * 6) * 0.2;
+    gfx.circle(c.x, c.y, CELL * 0.2).stroke({
+      color: ASPECT_COLOR.fire,
+      width: 2.5,
+      alpha: (0.4 + progress * 0.5) * pulse,
+    });
+    gfx
+      .moveTo(c.x - 10, c.y - 28)
+      .lineTo(c.x, c.y - 14)
+      .lineTo(c.x + 10, c.y - 28)
+      .stroke({ color: 0xffc090, width: 2, alpha: 0.5 + progress * 0.4 });
+  }
+
+  private updateHeatFallFields(dt: number): void {
+    if (!this.heatFallFields.length) return;
+    const keep: HeatFallField[] = [];
+    for (const field of this.heatFallFields) {
+      field.remaining -= dt;
+      const progress = 1 - Math.max(0, field.remaining) / field.delay;
+      this.drawHeatFallGfx(field.gfx, field.pos, progress);
+      if (field.remaining > 0) {
+        keep.push(field);
+        continue;
+      }
+      field.gfx.destroy();
+      const pos = field.pos;
+      const center = this.cellCenter(pos);
+      const damage = field.damage;
+      const bonus = field.brandBonus;
+      void this.vfx.heatFallDetonate(center, CELL, () => {
+        const u = this.unitAtCell(pos);
+        if (!u) return;
+        let dmg = damage;
+        if (u.hasStatus("heat_brand")) {
+          dmg += bonus;
+          this.vfx.floatingText(u.center.x, u.center.y - 28, "КЛЕЙМО", ASPECT_COLOR.fire);
+        }
+        this.dealAbilityDamage(this.hero, u, dmg, ABILITIES.heat_fall);
+      });
+    }
+    this.heatFallFields = keep;
+  }
+
+  private clearHeatFallFields(): void {
+    for (const field of this.heatFallFields) field.gfx.destroy();
+    this.heatFallFields = [];
+  }
+
   private spawnChargedFissure(pos: GridPos, def: AbilityDef): void {
     const delay = def.effects?.fissureDelay ?? 1.5;
     const dps = def.effects?.fissureDps ?? 7;
@@ -3861,6 +6341,277 @@ export class Battle {
     this.rockfallFields = [];
   }
 
+  private spawnAshPillar(pos: GridPos, def: AbilityDef): void {
+    const delay = def.effects?.reactionDelay ?? 1.8;
+    const damage = def.damage;
+    const secondaryRatio = def.effects?.zoneSecondaryRatio ?? 18 / 28;
+    const brandBonus = def.effects?.ashPillarBrandBonus ?? 12;
+    const existing = this.ashPillarFields.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = delay;
+      existing.delay = delay;
+      existing.damage = damage;
+      existing.secondaryRatio = secondaryRatio;
+      existing.brandBonus = brandBonus;
+      return;
+    }
+    const gfx = new Graphics();
+    this.drawAshPillarGfx(gfx, pos, 0);
+    this.telegraphLayer.addChild(gfx);
+    this.ashPillarFields.push({
+      pos: { ...pos },
+      remaining: delay,
+      delay,
+      damage,
+      secondaryRatio,
+      brandBonus,
+      gfx,
+    });
+  }
+
+  private drawAshPillarGfx(gfx: Graphics, origin: GridPos, progress: number): void {
+    gfx.clear();
+    const packs = ashPillarCells(origin);
+    const pulse = 0.55 + Math.sin(progress * Math.PI * 6) * 0.2;
+    for (const hit of packs) {
+      const c = this.cellCenter(hit.pos);
+      const r = CELL * (hit.full ? 0.22 : 0.16);
+      gfx.ellipse(c.x, c.y, r, r * 0.7).stroke({
+        color: 0x8aaa78,
+        width: 2,
+        alpha: (0.35 + progress * 0.5) * pulse,
+      });
+    }
+  }
+
+  private updateAshPillarFields(dt: number): void {
+    if (!this.ashPillarFields.length) return;
+    const keep: AshPillarField[] = [];
+    for (const field of this.ashPillarFields) {
+      field.remaining -= dt;
+      const progress = 1 - Math.max(0, field.remaining) / field.delay;
+      this.drawAshPillarGfx(field.gfx, field.pos, progress);
+      if (field.remaining > 0) {
+        keep.push(field);
+        continue;
+      }
+      field.gfx.destroy();
+      const packs = ashPillarCells(field.pos);
+      const centers = packs.map((h) => ({
+        ...this.cellCenter(h.pos),
+        full: h.full,
+      }));
+      const damage = field.damage;
+      const secondaryRatio = field.secondaryRatio;
+      const brandBonus = field.brandBonus;
+      void this.vfx.ashPillarDetonate(centers, CELL, () => {
+        for (const hit of packs) {
+          const u = this.unitAtCell(hit.pos);
+          if (!u) continue;
+          let dmg = hit.full ? damage : damage * secondaryRatio;
+          if (u.hasStatus("taint_brand")) {
+            dmg += brandBonus;
+            u.clearStatus("taint_brand");
+            this.vfx.floatingText(u.center.x, u.center.y - 28, "КЛЕЙМО", ASPECT_COLOR.necromancy);
+          }
+          this.dealAbilityDamage(this.hero, u, dmg, ABILITIES.ash_pillar);
+        }
+      });
+    }
+    this.ashPillarFields = keep;
+  }
+
+  private clearAshPillarFields(): void {
+    for (const field of this.ashPillarFields) field.gfx.destroy();
+    this.ashPillarFields = [];
+  }
+
+  private spawnSkyNail(pos: GridPos, def: AbilityDef, overloadMult: number): void {
+    const delay = def.effects?.skyNailDelay ?? 1.2;
+    const damage = def.damage;
+    const existing = this.skyNailFields.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = delay;
+      existing.delay = delay;
+      existing.damage = damage;
+      existing.overloadMult = overloadMult;
+      return;
+    }
+    const gfx = new Graphics();
+    this.drawSkyNailGfx(gfx, pos, 0);
+    this.telegraphLayer.addChild(gfx);
+    this.skyNailFields.push({
+      pos: { ...pos },
+      remaining: delay,
+      delay,
+      damage,
+      overloadMult,
+      gfx,
+    });
+  }
+
+  private drawSkyNailGfx(gfx: Graphics, origin: GridPos, progress: number): void {
+    gfx.clear();
+    const c = this.cellCenter(origin);
+    const pulse = 0.55 + Math.sin(progress * Math.PI * 6) * 0.2;
+    gfx.circle(c.x, c.y, CELL * 0.18).stroke({
+      color: ASPECT_COLOR.lightning,
+      width: 2,
+      alpha: (0.4 + progress * 0.45) * pulse,
+    });
+    gfx.moveTo(c.x, c.y - CELL * 0.55).lineTo(c.x, c.y - CELL * 0.15).stroke({
+      color: ASPECT_COLOR.lightning,
+      width: 2,
+      alpha: 0.35 + progress * 0.4,
+    });
+  }
+
+  private updateSkyNailFields(dt: number): void {
+    if (!this.skyNailFields.length) return;
+    const keep: SkyNailField[] = [];
+    for (const field of this.skyNailFields) {
+      field.remaining -= dt;
+      const progress = 1 - Math.max(0, field.remaining) / field.delay;
+      this.drawSkyNailGfx(field.gfx, field.pos, progress);
+      if (field.remaining > 0) {
+        keep.push(field);
+        continue;
+      }
+      field.gfx.destroy();
+      const aim = { ...field.pos };
+      const to = this.cellCenter(aim);
+      const damage = field.damage;
+      const ov = field.overloadMult;
+      void this.vfx.skyNailStrike(to, () => {
+        const prev = this.overloadCastMult;
+        this.overloadCastMult = ov;
+        try {
+          const hit = this.occupantAtImpact(aim, to);
+          if (!hit) return;
+          this.dealAbilityDamage(this.hero, hit, damage, ABILITIES.sky_nail);
+          this.applyShock(hit, "sky_nail");
+          this.vfx.floatingText(hit.center.x, hit.center.y - 20, "ГВОЗДЬ", ASPECT_COLOR.lightning);
+        } finally {
+          this.overloadCastMult = prev;
+        }
+      });
+    }
+    this.skyNailFields = keep;
+  }
+
+  private clearSkyNailFields(): void {
+    for (const field of this.skyNailFields) field.gfx.destroy();
+    this.skyNailFields = [];
+  }
+
+  private spawnStaticField(pos: GridPos, def: AbilityDef, overloadMult: number): void {
+    const duration = def.effects?.staticFieldDuration ?? 4;
+    const dps = def.effects?.staticFieldDps ?? def.damage;
+    const existing = this.staticFields.find(
+      (f) => f.anchor.col === pos.col && f.anchor.row === pos.row,
+    );
+    if (existing) {
+      existing.remaining = duration;
+      existing.duration = duration;
+      existing.dps = dps;
+      existing.elapsed = 0;
+      existing.lastTick = -1;
+      existing.overloadMult = overloadMult;
+      existing.shockedIds = new Set();
+      this.staticFieldTick(existing);
+      existing.lastTick = 0;
+      return;
+    }
+    const gfx = new Graphics();
+    this.drawStaticFieldGfx(gfx, pos);
+    this.telegraphLayer.addChild(gfx);
+    const field: StaticFieldGround = {
+      anchor: { ...pos },
+      remaining: duration,
+      duration,
+      dps,
+      lastTick: -1,
+      elapsed: 0,
+      overloadMult,
+      shockedIds: new Set(),
+      gfx,
+    };
+    this.staticFields.push(field);
+    this.staticFieldTick(field);
+    field.lastTick = 0;
+  }
+
+  private drawStaticFieldGfx(gfx: Graphics, origin: GridPos): void {
+    gfx.clear();
+    const anchor = this.cellCenter(origin);
+    const cells = staticFieldCells(origin);
+    gfx.circle(anchor.x, anchor.y, CELL * 0.12).stroke({
+      color: ASPECT_COLOR.lightning,
+      width: 1.5,
+      alpha: 0.4,
+    });
+    for (const pos of cells) {
+      const c = this.cellCenter(pos);
+      gfx.circle(c.x, c.y, CELL * 0.26).stroke({
+        color: ASPECT_COLOR.lightning,
+        width: 2,
+        alpha: 0.7,
+      });
+      gfx.moveTo(anchor.x, anchor.y).lineTo(c.x, c.y).stroke({
+        color: ASPECT_COLOR.lightning,
+        width: 1,
+        alpha: 0.35,
+      });
+    }
+  }
+
+  private staticFieldTick(field: StaticFieldGround): void {
+    const corners = staticFieldCells(field.anchor);
+    const prev = this.overloadCastMult;
+    this.overloadCastMult = field.overloadMult;
+    try {
+      for (const pos of corners) {
+        const u = this.unitAtCell(pos);
+        if (!u?.alive || u.team !== "enemy") continue;
+        this.dealAbilityDamage(this.hero, u, field.dps, ABILITIES.static_field);
+        void this.vfx.staticFieldTick(this.cellCenter(pos));
+        if (!field.shockedIds.has(u.id)) {
+          field.shockedIds.add(u.id);
+          this.applyShock(u, "static_field");
+          this.vfx.floatingText(u.center.x, u.center.y - 20, "ШОК", ASPECT_COLOR.lightning);
+        }
+      }
+    } finally {
+      this.overloadCastMult = prev;
+    }
+  }
+
+  private updateStaticFields(dt: number): void {
+    if (!this.staticFields.length) return;
+    const keep: StaticFieldGround[] = [];
+    for (const field of this.staticFields) {
+      field.remaining -= dt;
+      field.elapsed += dt;
+      const tickIndex = Math.floor(field.elapsed);
+      if (tickIndex > field.lastTick) {
+        const upto = Math.min(field.duration - 1, tickIndex);
+        for (let t = field.lastTick + 1; t <= upto; t++) this.staticFieldTick(field);
+        field.lastTick = upto;
+      }
+      this.drawStaticFieldGfx(field.gfx, field.anchor);
+      const pulse = 0.85 + Math.sin(field.remaining * 7) * 0.15;
+      field.gfx.alpha = Math.min(1, field.remaining / 0.35) * pulse;
+      if (field.remaining > 0) keep.push(field);
+      else field.gfx.destroy();
+    }
+    this.staticFields = keep;
+  }
+
+  private clearStaticFields(): void {
+    for (const field of this.staticFields) field.gfx.destroy();
+    this.staticFields = [];
+  }
+
   private aimCell(cell: GridPos | null, clicked: Unit | null): GridPos | null {
     if (cell) return { ...cell };
     if (clicked) return { ...clicked.pos };
@@ -3889,15 +6640,19 @@ export class Battle {
 
   private abilityManaCost(def: AbilityDef): number {
     const base = def.manaCost ?? 0;
-    if (base <= 0) return base;
-    let cost = this.hero.sheet
-      ? manaCost(base, getStat(this.hero.sheet, "manaCostReduction"))
-      : base;
-    if (def.aspect === "arcane" && this.hero.hasStatus("mana_overheat")) {
+    const extra = def.effects?.extraManaCost ?? 0;
+    if (base <= 0 && extra <= 0) return 0;
+    let cost =
+      base <= 0
+        ? 0
+        : this.hero.sheet
+          ? manaCost(base, getStat(this.hero.sheet, "manaCostReduction"))
+          : base;
+    if (def.aspect === "arcane" && this.hero.hasStatus("mana_overheat") && cost > 0) {
       const mult = ABILITIES.mana_overheat?.effects?.arcaneManaCostMult ?? 1.4;
       cost = Math.round(cost * mult);
     }
-    return cost;
+    return cost + extra;
   }
 
   private spendMana(def: AbilityDef): void {
@@ -4106,6 +6861,64 @@ export class Battle {
     if (result.castBroken) this.showCastInterrupted(originalAttacker);
   }
 
+  private armOverloadCast(caster: Unit): void {
+    this.overloadCastMult = 1;
+    const ov = caster.statuses.find((s) => s.kind === "overload");
+    if (!ov) return;
+    this.overloadCastMult = 1 + ov.potency;
+    caster.clearStatus("overload");
+  }
+
+  private clearOverloadCast(): void {
+    this.overloadCastMult = 1;
+  }
+
+  private applyShock(target: Unit, sourceAbilityId: AbilityId): void {
+    const max = ABILITIES.thunder_strike?.effects?.shockMaxStacks ?? 3;
+    const dur = ABILITIES.thunder_strike?.effects?.shockDuration ?? 5;
+    const existing = target.statuses.find((s) => s.kind === "shock");
+    const stacks = Math.min(max, (existing?.potency ?? 0) + 1);
+    target.addStatus({
+      id: "shock",
+      kind: "shock",
+      remaining: dur,
+      potency: stacks,
+      sourceAbilityId,
+    });
+  }
+
+  /** Жертва доли текущего HP: не опускает ниже 1. */
+  private sacrificeCurrentHp(fraction: number): number {
+    if (!this.hero.alive || fraction <= 0) return 0;
+    const lose = Math.floor(this.hero.hp * fraction);
+    const actual = Math.min(lose, Math.max(0, this.hero.hp - 1));
+    if (actual <= 0) return 0;
+    this.hero.hp -= actual;
+    this.hero.redraw();
+    this.vfx.floatingText(
+      this.hero.center.x,
+      this.hero.center.y - 36,
+      `-${actual}`,
+      ASPECT_COLOR.blood,
+    );
+    return actual;
+  }
+
+  private healHero(amount: number): number {
+    if (!this.hero.alive || amount <= 0) return 0;
+    const healed = this.hero.heal(amount);
+    if (healed > 0) {
+      this.vfx.floatingText(
+        this.hero.center.x,
+        this.hero.center.y - 24,
+        `+${Math.ceil(healed)}`,
+        0x6fcf6a,
+      );
+      this.statsTracker.notePassiveHeal(healed);
+    }
+    return healed;
+  }
+
   private dealAbilityDamage(attacker: Unit, target: Unit, base: number, def?: AbilityDef): void {
     const aspect = def?.aspect ?? attacker.aspect;
     let packetBase = base;
@@ -4113,12 +6926,26 @@ export class Battle {
       const overheat = attacker.statuses.find((s) => s.kind === "mana_overheat");
       if (overheat) packetBase = base * (1 + overheat.potency);
     }
+    if (def?.aspect === "blood") {
+      const tithe = attacker.statuses.find((s) => s.kind === "blood_tithe");
+      if (tithe) packetBase = packetBase * (1 + tithe.potency);
+    }
     if (def?.aspect === "earth" && target.hasStatus("friable")) {
       const amp =
         ABILITIES.crumble?.effects?.friableDamageAmp ??
         ABILITIES.fault_line?.effects?.friableDamageAmp ??
         0.25;
       packetBase *= 1 + amp;
+    }
+    if (def?.aspect === "lightning") {
+      const shock = target.statuses.find((s) => s.kind === "shock");
+      if (shock) {
+        const per = ABILITIES.thunder_strike?.effects?.shockDamageAmpPerStack ?? 0.15;
+        packetBase *= 1 + shock.potency * per;
+      }
+      if (this.overloadCastMult > 1 && base > 0 && def.id !== "spark_armor") {
+        packetBase *= this.overloadCastMult;
+      }
     }
     const { dmg, crit } = this.scaleAbilityPacket(attacker, aspect, packetBase);
     const packet = this.abilityAttackPacket(def);
@@ -4136,17 +6963,55 @@ export class Battle {
       floatY: 10,
       hitColor: crit ? 0xffb060 : 0xffe6a0,
     });
+    if (
+      def?.aspect === "blood" &&
+      attacker.hasStatus("blood_tithe") &&
+      attacker.alive &&
+      result.dealt > 0
+    ) {
+      const frac = ABILITIES.blood_tithe?.effects?.lifestealFraction ?? 0.2;
+      const healed = attacker.heal(Math.round(result.dealt * frac));
+      if (healed > 0) {
+        this.vfx.floatingText(
+          attacker.center.x,
+          attacker.center.y - 24,
+          `+${Math.ceil(healed)}`,
+          0x6fcf6a,
+        );
+        if (attacker.team === "player") this.statsTracker.notePassiveHeal(healed);
+      }
+    }
     if (result.thornsBase && result.thornsBase > 0) {
       this.applyBeastHideThorns(target, attacker, result.thornsBase);
+    }
+    if (result.boneRetortProc) {
+      this.applyBoneRetortThorns(target, attacker);
+    }
+    if (
+      (result.outcome === "none" || result.outcome === "blocked") &&
+      target.hasStatus("flame_carapace")
+    ) {
+      this.applyFlameCarapaceThorns(target, attacker);
     }
     if (result.outcome === "parried") {
       this.applyParryRiposte(target, attacker);
     }
     if (result.outcome === "none" || result.outcome === "blocked") {
-      if (!target.alive) this.vfx.floatingText(target.center.x, target.center.y, "ПАЛ", 0xc45a4a);
+      if (!target.alive) {
+        this.vfx.floatingText(target.center.x, target.center.y, "ПАЛ", 0xc45a4a);
+        if (target.hasStatus("twin_bonds")) {
+          const partnerId = target.statuses.find((s) => s.kind === "twin_bonds")?.linkPartnerId;
+          target.clearStatus("twin_bonds");
+          if (partnerId) {
+            const partner = this.units.find((u) => u.id === partnerId);
+            partner?.clearStatus("twin_bonds");
+          }
+        }
+      }
       if (result.castBroken) this.showCastInterrupted(target);
       else if (def?.effects?.interruptsCast) this.interruptUnitCast(target);
     }
+    if (result.dealt > 0) this.maybeMirrorTwinBondDamage(target, result.dealt);
   }
 
   /** Возврат урона шкуры зверя: доля от урона до снижения шкурой. */
@@ -4175,6 +7040,60 @@ export class Battle {
     if (result.castBroken) this.showCastInterrupted(attacker);
   }
 
+  /** Костяной отпор: фиксированный урон смерти атакующему. */
+  private applyBoneRetortThorns(defender: Unit, attacker: Unit): void {
+    if (!defender.alive || !attacker.alive || !defender.hasStatus("bone_retort")) return;
+    if (attacker === defender) return;
+    const retort = defender.statuses.find((s) => s.kind === "bone_retort");
+    const thorns =
+      retort?.potency ??
+      ABILITIES.bone_retort?.effects?.boneRetortThorns ??
+      14;
+    if (thorns <= 0) return;
+    const result = attacker.applyDamage(thorns, {
+      packet: { channel: "magical", range: "melee", isRiposte: true },
+    });
+    attacker.flash(ASPECT_COLOR.necromancy);
+    void this.vfx.boneRetortThorns(attacker.center.x, attacker.center.y);
+    if (result.dealt > 0) {
+      this.vfx.floatingText(
+        attacker.center.x,
+        attacker.center.y - 18,
+        `${result.dealt}`,
+        ASPECT_COLOR.necromancy,
+      );
+    }
+    if (!attacker.alive) {
+      this.vfx.floatingText(attacker.center.x, attacker.center.y, "ПАЛ", 0xc45a4a);
+    }
+    if (result.castBroken) this.showCastInterrupted(attacker);
+  }
+
+  /** Огненный ответ пламенного панциря: фиксированный урон огня. */
+  private applyFlameCarapaceThorns(defender: Unit, attacker: Unit): void {
+    if (!defender.alive || !attacker.alive || !defender.hasStatus("flame_carapace")) return;
+    if (attacker === defender) return;
+    const thorns = ABILITIES.flame_carapace?.effects?.thornsFlat ?? 12;
+    if (thorns <= 0) return;
+    const result = attacker.applyDamage(thorns, {
+      packet: { channel: "magical", range: "melee", isRiposte: true },
+    });
+    attacker.flash(ASPECT_COLOR.fire);
+    void this.vfx.flameCarapaceThorns(attacker.center.x, attacker.center.y);
+    if (result.dealt > 0) {
+      this.vfx.floatingText(
+        attacker.center.x,
+        attacker.center.y - 18,
+        `${result.dealt}`,
+        ASPECT_COLOR.fire,
+      );
+    }
+    if (!attacker.alive) {
+      this.vfx.floatingText(attacker.center.x, attacker.center.y, "ПАЛ", 0xc45a4a);
+    }
+    if (result.castBroken) this.showCastInterrupted(attacker);
+  }
+
   /** DoT potency (урон/сек): плоский ability% + aspect%, без крита на наложении. */
   private scaleDotPotency(attacker: Unit, aspect: Aspect, perSec: number): number {
     if (!attacker.sheet) return Math.round(perSec * attacker.atkMultiplier());
@@ -4183,6 +7102,10 @@ export class Battle {
 
   private livingEnemies(): Unit[] {
     return this.units.filter((u) => u.team === "enemy" && u.alive);
+  }
+
+  private livingAllySummons(): Unit[] {
+    return this.units.filter((u) => u.team === "player" && u.alive && u.summonSlot != null);
   }
 
   private weaponReachForHand(attacker: Unit, hand: AutoHand): number {
@@ -4302,6 +7225,21 @@ export class Battle {
         void this.vfx.frostArmorProc(attacker.center.x, attacker.center.y);
       }
       if (
+        melee &&
+        target.team === "player" &&
+        target.hasStatus("spark_armor") &&
+        attacker.team === "enemy" &&
+        attacker.alive &&
+        (result.outcome === "none" || result.outcome === "blocked")
+      ) {
+        const armor = ABILITIES.spark_armor;
+        const reflect = armor?.effects?.sparkArmorReflectDamage ?? armor?.damage ?? 14;
+        this.dealAbilityDamage(target, attacker, reflect, armor);
+        this.applyShock(attacker, "spark_armor");
+        this.vfx.floatingText(attacker.center.x, attacker.center.y - 24, "ИСКРА", ASPECT_COLOR.lightning);
+        void this.vfx.sparkArmorProc(attacker.center.x, attacker.center.y);
+      }
+      if (
         target.team === "player" &&
         target.hasStatus("wind_cloak") &&
         attacker.team === "enemy" &&
@@ -4325,6 +7263,37 @@ export class Battle {
       }
       if (result.thornsBase && result.thornsBase > 0) {
         this.applyBeastHideThorns(target, attacker, result.thornsBase);
+      }
+      if (result.boneRetortProc) {
+        this.applyBoneRetortThorns(target, attacker);
+      }
+      if (result.dealt > 0) this.maybeMirrorTwinBondDamage(target, result.dealt);
+      if (
+        (result.outcome === "none" || result.outcome === "blocked") &&
+        target.hasStatus("flame_carapace")
+      ) {
+        this.applyFlameCarapaceThorns(target, attacker);
+      }
+      if (
+        attacker.team === "player" &&
+        attacker.summonSlot != null &&
+        attacker.hasStatus("rot_command") &&
+        target.team === "enemy" &&
+        target.alive &&
+        (result.outcome === "none" || result.outcome === "blocked")
+      ) {
+        const rotDef = ABILITIES.rot_command;
+        const decayDur = rotDef?.effects?.decayDuration ?? 3;
+        const decayBase = rotDef?.effects?.decayPerSec ?? 6;
+        const decayPot = this.scaleDotPotency(this.hero, "necromancy", decayBase);
+        target.addStatus({
+          id: "decay",
+          kind: "decay",
+          remaining: decayDur,
+          potency: decayPot,
+          sourceAbilityId: "rot_command",
+        });
+        this.vfx.floatingText(target.center.x, target.center.y - 20, "ГНИЛЬ", ASPECT_COLOR.necromancy);
       }
       if (result.outcome === "parried") {
         this.applyParryRiposte(target, attacker);
@@ -4481,9 +7450,22 @@ export class Battle {
     this.updateReactionRings(combatDt);
     this.updateChargedRings(combatDt);
     this.updateHarryingFields(combatDt);
+    this.updateFrostWreaths(combatDt);
     this.updateChargedFissureArms(combatDt);
     this.updateFissureFields(combatDt);
     this.updateRockfallFields(combatDt);
+    this.updateHexFields(combatDt);
+    this.updateAshRings(combatDt);
+    this.updateCoalTrailFields(combatDt);
+    this.updateHeatFallFields(combatDt);
+    this.updateSkyNailFields(combatDt);
+    this.updateStaticFields(combatDt);
+    this.updateAshPillarFields(combatDt);
+    this.updateScarletArcs(combatDt);
+    this.updateMechTurrets(combatDt);
+    this.updateMechTraps(combatDt);
+    this.updateMechCharges(combatDt);
+    this.updateMechSaws(combatDt);
     this.gcdRemaining = Math.max(0, this.gcdRemaining - combatDt);
     const potionCdBefore = this.potionCdRemaining;
     this.potionCdRemaining = Math.max(0, this.potionCdRemaining - combatDt);
@@ -4525,6 +7507,10 @@ export class Battle {
           });
           this.vfx.floatingText(u.center.x, u.center.y - 20, "ОХЛАЖДЕНИЕ", 0xa8e6ff);
         }
+        if (ended.kind === "twin_bonds" && ended.linkPartnerId) {
+          const partner = this.units.find((x) => x.id === ended.linkPartnerId);
+          partner?.clearStatus("twin_bonds");
+        }
       }
       if (u.team === "player") {
         for (const heal of statusTick.healed) {
@@ -4538,6 +7524,7 @@ export class Battle {
         for (const dot of statusTick.dots) {
           if (dot.sourceAbilityId) this.statsTracker.noteHeroAbilityDot(dot.sourceAbilityId, dot.dealt);
           else this.statsTracker.noteHeroDamage(dot.dealt);
+          if (dot.dealt > 0) this.maybeMirrorTwinBondDamage(u, dot.dealt);
         }
       }
       if (statusTick.dotPopup && statusTick.dotPopup > 0) {

@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "ice_shard",
   name: "Ледяной осколок",
   aspectId: "ice",
-  status: "черновик",
+  status: "одобрено",
   icon: "ice_shard.png",
   hook: "цель: 26 льда; с Клеймом стужи 50 и снятие; иначе хрупкость: следующий удар +35%, 4 с",
   description:
@@ -22,6 +22,18 @@ const def: AbilityCatalogDef = {
     "иначе: хрупкость на 4 с - следующий удар по цели наносит на 35% больше урона, затем хрупкость снимается",
   ],
   zone: null,
+  combat: {
+    aspect: "ice",
+    glyph: "❄",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: {
+      frostBrandMarkedDamage: 50,
+      fragileDuration: 4,
+      fragilePotency: 0.35,
+    },
+  },
 };
 
 export default def;

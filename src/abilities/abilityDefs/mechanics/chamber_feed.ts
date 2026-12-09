@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "chamber_feed",
   name: "Досылка",
   aspectId: "mechanics",
-  status: "черновик",
+  status: "одобрено",
   icon: "chamber_feed.png",
   hook: "на себя: кулдауны всех способностей Механики сокращаются на 3 с",
   description:
@@ -22,6 +22,14 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Сокращает и собственный кулдаун этой кнопки на 3 с после применения.",
   zone: null,
+  combat: {
+    aspect: "mechanics",
+    glyph: "↻",
+    targetMode: "ally",
+    range: "any",
+    reach: 0,
+    effects: { chamberFeedReduceSec: 3 },
+  },
 };
 
 export default def;

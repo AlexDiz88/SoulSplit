@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "shock_devour",
   name: "Пожиратель шока",
   aspectId: "lightning",
-  status: "черновик",
+  status: "одобрено",
   icon: "shock_devour.png",
   hook: "цель: 22 молнии; снимает все стаки шока и +18 урона за каждый снятый стак",
   description:
@@ -24,6 +24,16 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Не вешает новый шок. Максимум 3 стака = до +54 к базовому удару.",
   zone: null,
+  combat: {
+    aspect: "lightning",
+    glyph: "✧",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: {
+      shockDevourBonusPerStack: 18,
+    },
+  },
 };
 
 export default def;

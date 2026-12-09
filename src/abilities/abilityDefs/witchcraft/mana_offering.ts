@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "mana_offering",
   name: "Жертва маны",
   aspectId: "witchcraft",
-  status: "черновик",
+  status: "одобрено",
   icon: "mana_offering.png",
   hook: "на себя: дополнительно 30 маны, лечение 45, без урона врагам",
   description:
@@ -22,6 +22,17 @@ const def: AbilityCatalogDef = {
     "если маны не хватает на дополнительный расход - способность не срабатывает",
   ],
   zone: null,
+  combat: {
+    aspect: "witchcraft",
+    glyph: "✝",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: {
+      extraManaCost: 30,
+      healAmount: 45,
+    },
+  },
 };
 
 export default def;

@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "heat_brand",
   name: "Клеймо жара",
   aspectId: "fire",
-  status: "черновик",
+  status: "одобрено",
   icon: "heat_brand.png",
   hook: "цель: без урона, клеймо 6 с: усиливает Срыв жара / Пепельное кольцо / Падение жара по цели",
   description:
@@ -23,6 +23,14 @@ const def: AbilityCatalogDef = {
   ],
   extra: "На цели одно Клеймо жара. Повтор обновляет срок.",
   zone: null,
+  combat: {
+    aspect: "fire",
+    glyph: "✷",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { heatBrandDuration: 6 },
+  },
 };
 
 export default def;

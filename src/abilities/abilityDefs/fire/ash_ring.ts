@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "ash_ring",
   name: "Пепельное кольцо",
   aspectId: "fire",
-  status: "черновик",
+  status: "одобрено",
   icon: "ash_ring.png",
   hook: "зона: клик пустой, кольцо 4 клеток; через 1.5 с 22 огня; по клейму +10",
   description:
@@ -36,6 +36,17 @@ const def: AbilityCatalogDef = {
       "A - через 1.5 с: 22 урона огня (+10 при Клейме жара)",
       "A: (dcol 0, drow -1), (-1, 0), (+1, 0), (0, +1)",
     ],
+  },
+  combat: {
+    aspect: "fire",
+    glyph: "◎",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      reactionDelay: 1.5,
+      ashRingBrandBonus: 10,
+    },
   },
 };
 

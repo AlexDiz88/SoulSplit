@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "hellish_heat",
   name: "Адский зной",
   aspectId: "fire",
-  status: "черновик",
+  status: "одобрено",
   icon: "hellish_heat.png",
   hook: "все враги: каст 2.5 с, кд 14 с: 14 огня всем; с горением +8 и обновление горения 8/с на 4 с",
   description:
@@ -22,6 +22,19 @@ const def: AbilityCatalogDef = {
     "если на цели уже есть горение: дополнительно 8 урона огня и горение 8 урона в секунду на 4 с",
   ],
   zone: null,
+  combat: {
+    aspect: "fire",
+    glyph: "☀",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 4,
+    effects: {
+      castTime: 2.5,
+      hellishHeatBonusDamage: 8,
+      burnPerSec: 8,
+      burnDuration: 4,
+    },
+  },
 };
 
 export default def;

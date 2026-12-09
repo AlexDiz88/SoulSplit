@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "assault_turret",
   name: "Штурмовая турель",
   aspectId: "mechanics",
-  status: "черновик",
+  status: "одобрено",
   icon: "assault_turret.png",
   hook: "зона: клик пустой - турель 6 с; каждые 1.5 с 14 механика по ближайшему врагу манхэттен ≤2",
   description:
@@ -35,6 +35,19 @@ const def: AbilityCatalogDef = {
     notes: [
       "`+` - точка клика: установка турели, без мгновенного урона, (dcol 0, drow 0)",
     ],
+  },
+  combat: {
+    aspect: "mechanics",
+    glyph: "⌖",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      castTime: 1.5,
+      turretDuration: 6,
+      turretInterval: 1.5,
+      turretRange: 2,
+    },
   },
 };
 

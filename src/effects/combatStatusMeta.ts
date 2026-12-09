@@ -29,6 +29,22 @@ import phantomShotIconUrl from "../../assets/art/skills/phantom_shot.png";
 import mirageSealIconUrl from "../../assets/art/skills/mirage_seal.png";
 import imageReflectIconUrl from "../../assets/art/skills/image_reflect.png";
 import deceitVeilIconUrl from "../../assets/art/skills/deceit_veil.png";
+import frostBrandIconUrl from "../../assets/art/skills/frost_brand.png";
+import heatBrandIconUrl from "../../assets/art/skills/heat_brand.png";
+import flameCarapaceIconUrl from "../../assets/art/skills/flame_carapace.png";
+import thunderStrikeIconUrl from "../../assets/art/skills/thunder_strike.png";
+import overloadIconUrl from "../../assets/art/skills/overload.png";
+import sparkArmorIconUrl from "../../assets/art/skills/spark_armor.png";
+import graveDustIconUrl from "../../assets/art/skills/grave_dust.png";
+import taintBrandIconUrl from "../../assets/art/skills/taint_brand.png";
+import boneRetortIconUrl from "../../assets/art/skills/bone_retort.png";
+import rotCommandIconUrl from "../../assets/art/skills/rot_command.png";
+import bloodTitheIconUrl from "../../assets/art/skills/blood_tithe.png";
+import bloodBrandIconUrl from "../../assets/art/skills/blood_brand.png";
+import gearCarapaceIconUrl from "../../assets/art/skills/gear_carapace.png";
+import plagueBandIconUrl from "../../assets/art/skills/plague_band.png";
+import rotSealIconUrl from "../../assets/art/skills/rot_seal.png";
+import twinBondsIconUrl from "../../assets/art/skills/twin_bonds.png";
 import { ABILITIES, describeAbility } from "../abilities/definitions";
 import { ABILITY_ICON_URLS } from "../art/abilityIcons";
 import type { AbilityId, StatusEffect } from "../types";
@@ -275,6 +291,27 @@ const META: Record<StatusEffect["kind"], CombatStatusMeta> = {
     description: "Усиливает Срыв облика и Ореол лжи по цели.",
     fallbackIconUrl: mirageSealIconUrl,
   },
+  frost_brand: {
+    kind: "frost_brand",
+    polarity: "debuff",
+    name: "Клеймо стужи",
+    description: "Усиливает Ледяной осколок и Морозный венец по цели.",
+    fallbackIconUrl: frostBrandIconUrl,
+  },
+  heat_brand: {
+    kind: "heat_brand",
+    polarity: "debuff",
+    name: "Клеймо жара",
+    description: "Усиливает Срыв жара, Пепельное кольцо и Падение жара по цели.",
+    fallbackIconUrl: heatBrandIconUrl,
+  },
+  flame_carapace: {
+    kind: "flame_carapace",
+    polarity: "buff",
+    name: "Пламенный панцирь",
+    description: "Входящий урон снижен, удары по герою возвращают огонь атакующему.",
+    fallbackIconUrl: flameCarapaceIconUrl,
+  },
   image_reflect: {
     kind: "image_reflect",
     polarity: "buff",
@@ -288,6 +325,97 @@ const META: Record<StatusEffect["kind"], CombatStatusMeta> = {
     name: "Завеса обмана",
     description: "Точность автоатак по носителю снижена.",
     fallbackIconUrl: deceitVeilIconUrl,
+  },
+  shock: {
+    kind: "shock",
+    polarity: "debuff",
+    name: "Шок",
+    description: "Урон способностей Молнии по цели повышен за каждый стак (до 3).",
+    fallbackIconUrl: thunderStrikeIconUrl,
+  },
+  overload: {
+    kind: "overload",
+    polarity: "buff",
+    name: "Перегрузка",
+    description: "Следующая способность молнии с прямым уроном наносит больше урона.",
+    fallbackIconUrl: overloadIconUrl,
+  },
+  spark_armor: {
+    kind: "spark_armor",
+    polarity: "buff",
+    name: "Искровая броня",
+    description: "Мили-удары по герою отвечают разрядом молнии и шоком.",
+    fallbackIconUrl: sparkArmorIconUrl,
+  },
+  decay: {
+    kind: "decay",
+    polarity: "debuff",
+    name: "Разложение",
+    description: "Периодический магический урон смерти.",
+    fallbackIconUrl: graveDustIconUrl,
+  },
+  taint_brand: {
+    kind: "taint_brand",
+    polarity: "debuff",
+    name: "Клеймо тлена",
+    description: "Усиливает Жнеца душ и Столб праха по цели. При смерти цели герой получает лечение.",
+    fallbackIconUrl: taintBrandIconUrl,
+  },
+  bone_retort: {
+    kind: "bone_retort",
+    polarity: "buff",
+    name: "Костяной отпор",
+    description: "Каждый удар по герою наносит атакующему урон смерти.",
+    fallbackIconUrl: boneRetortIconUrl,
+  },
+  rot_command: {
+    kind: "rot_command",
+    polarity: "buff",
+    name: "Приказ гнили",
+    description: "Удары прислужника сильнее и вешают разложение.",
+    fallbackIconUrl: rotCommandIconUrl,
+  },
+  blood_tithe: {
+    kind: "blood_tithe",
+    polarity: "buff",
+    name: "Дань крови",
+    description: "Урон способностей Крови повышен, часть урона возвращается здоровьем.",
+    fallbackIconUrl: bloodTitheIconUrl,
+  },
+  blood_brand: {
+    kind: "blood_brand",
+    polarity: "debuff",
+    name: "Метка крови",
+    description: "Усиливает Кровавый срыв и Алую дугу по цели.",
+    fallbackIconUrl: bloodBrandIconUrl,
+  },
+  gear_carapace: {
+    kind: "gear_carapace",
+    polarity: "buff",
+    name: "Шестерённый панцирь",
+    description: "Входящий физический урон снижен.",
+    fallbackIconUrl: gearCarapaceIconUrl,
+  },
+  blight: {
+    kind: "blight",
+    polarity: "debuff",
+    name: "Порча",
+    description: "Периодический магический урон порчи.",
+    fallbackIconUrl: plagueBandIconUrl,
+  },
+  rot_seal: {
+    kind: "rot_seal",
+    polarity: "debuff",
+    name: "Гнилая печать",
+    description: "Усиливает Срыв порчи, Перенос порчи и Чумную полосу по цели.",
+    fallbackIconUrl: rotSealIconUrl,
+  },
+  twin_bonds: {
+    kind: "twin_bonds",
+    polarity: "debuff",
+    name: "Узы двоих",
+    description: "Часть входящего урона зеркалится на связанного врага.",
+    fallbackIconUrl: twinBondsIconUrl,
   },
 };
 
@@ -356,7 +484,9 @@ export function groupStatusesForDisplay(statuses: StatusEffect[]): StatusDisplay
           m.kind === "bleed" ||
           m.kind === "burn" ||
           m.kind === "acid" ||
-          m.kind === "unstable",
+          m.kind === "unstable" ||
+          m.kind === "decay" ||
+          m.kind === "blight",
       ) ??
       members.find((m) => m.kind === "freeze" || m.kind === "root" || m.kind === "stun" || m.kind === "blind") ??
       members.find(
@@ -367,6 +497,12 @@ export function groupStatusesForDisplay(statuses: StatusEffect[]): StatusDisplay
           m.kind === "rift_seal" ||
           m.kind === "friable" ||
           m.kind === "mirage_seal" ||
+          m.kind === "rot_seal" ||
+          m.kind === "twin_bonds" ||
+          m.kind === "taint_brand" ||
+          m.kind === "blood_brand" ||
+          m.kind === "frost_brand" ||
+          m.kind === "heat_brand" ||
           m.kind === "next_auto_miss",
       ) ??
       members.find((m) => statusPolarity(m.kind) === "buff") ??
@@ -406,6 +542,18 @@ export function statusTooltipDesc(status: StatusEffect): string {
   }
   if (status.kind === "next_auto_miss") {
     return `Следующая автоатака промахивается. Осталось ${time} с.`;
+  }
+  if (status.kind === "shock") {
+    const stacks = Math.max(1, Math.round(status.potency));
+    const amp = Math.round(stacks * 15);
+    return `Шок ${stacks}/3: урон способностей Молнии по цели повышен на ${amp}%. Осталось ${time} с.`;
+  }
+  if (status.kind === "overload") {
+    const pct = Math.round(status.potency * 100);
+    return `Следующая способность молнии с уроном усилена на ${pct}%. Осталось ${time} с.`;
+  }
+  if (status.kind === "spark_armor") {
+    return `Мили-удары по герою отвечают 14 урона молнии и шоком. Осталось ${time} с.`;
   }
   if (status.sourceAbilityId) {
     const def = ABILITIES[status.sourceAbilityId as AbilityId];

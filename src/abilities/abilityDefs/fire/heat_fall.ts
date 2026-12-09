@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "heat_fall",
   name: "Падение жара",
   aspectId: "fire",
-  status: "черновик",
+  status: "одобрено",
   icon: "heat_fall.png",
   hook: "зона: одна клетка клика; каст 2 с, через 1 с после каста 62 огня; по клейму +12",
   description:
@@ -34,6 +34,18 @@ const def: AbilityCatalogDef = {
     notes: [
       "X - клик, через 1 с после каста: 62 урона огня (+12 при Клейме жара), (dcol 0, drow 0)",
     ],
+  },
+  combat: {
+    aspect: "fire",
+    glyph: "☄",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      castTime: 2,
+      reactionDelay: 1,
+      heatFallBrandBonus: 12,
+    },
   },
 };
 

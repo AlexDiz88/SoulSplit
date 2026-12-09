@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "blood_rite",
   name: "Ритуал крови",
   aspectId: "blood",
-  status: "черновик",
+  status: "одобрено",
   icon: "blood_rite.png",
   hook: "каст 2 с, кд 12 с: 10 крови всем; лечение 10 за каждого поражённого с кровотечением",
   description:
@@ -22,6 +22,17 @@ const def: AbilityCatalogDef = {
     "за каждого поражённого врага с активным кровотечением: лечение героя 10",
   ],
   zone: null,
+  combat: {
+    aspect: "blood",
+    glyph: "卍",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 0,
+    effects: {
+      castTime: 2,
+      bloodRiteBleedHeal: 10,
+    },
+  },
 };
 
 export default def;

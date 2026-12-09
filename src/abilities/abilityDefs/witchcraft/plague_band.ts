@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "plague_band",
   name: "Чумная полоса",
   aspectId: "witchcraft",
-  status: "черновик",
+  status: "одобрено",
   icon: "plague_band.png",
   hook: "зона: ряд из 3 30/20/20 порчи + порча 6/с на 3 с; по Гнилой печати +10",
   description:
@@ -36,6 +36,19 @@ const def: AbilityCatalogDef = {
       "A - 20 урона порчей (+10 при печати), (dcol -1, drow 0)",
       "B - 20 урона порчей (+10 при печати), (dcol +1, drow 0)",
     ],
+  },
+  combat: {
+    aspect: "witchcraft",
+    glyph: "═",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      zoneSecondaryRatio: 20 / 30,
+      blightPerSec: 6,
+      blightDuration: 3,
+      rotSealBonus: 10,
+    },
   },
 };
 

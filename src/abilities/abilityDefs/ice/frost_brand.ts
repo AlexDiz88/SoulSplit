@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "frost_brand",
   name: "Клеймо стужи",
   aspectId: "ice",
-  status: "черновик",
+  status: "одобрено",
   icon: "frost_brand.png",
   hook: "цель: без урона, клеймо 6 с: усиливает Ледяной осколок / Морозный венец по цели",
   description:
@@ -23,6 +23,14 @@ const def: AbilityCatalogDef = {
   ],
   extra: "На цели одно Клеймо стужи. Повтор обновляет срок.",
   zone: null,
+  combat: {
+    aspect: "ice",
+    glyph: "❄",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { frostBrandDuration: 6 },
+  },
 };
 
 export default def;

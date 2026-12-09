@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "blight_transfer",
   name: "Перенос порчи",
   aspectId: "witchcraft",
-  status: "черновик",
+  status: "одобрено",
   icon: "blight_transfer.png",
   hook: "цель: 28 порча; с Гнилой печатью - снять и перенести на соседа манхэттен ≤2 с +18",
   description:
@@ -23,6 +23,16 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Приоритет переноса: ближайший другой враг; при равной дистанции - с наибольшим текущим здоровьем.",
   zone: null,
+  combat: {
+    aspect: "witchcraft",
+    glyph: "⇄",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: {
+      blightTransferBonus: 18,
+    },
+  },
 };
 
 export default def;

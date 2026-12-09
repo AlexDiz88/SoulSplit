@@ -72,6 +72,71 @@ import { playGuiseShatterVfx } from "./premium/GuiseShatterVfx";
 import { playLieHaloVfx } from "./premium/LieHaloVfx";
 import { playDeceitVeilVfx } from "./premium/DeceitVeilVfx";
 import { playPhantomChoirVfx } from "./premium/PhantomChoirVfx";
+import { playBoltStrikeVfx } from "./premium/BoltStrikeVfx";
+import { playGearCarapaceVfx } from "./premium/GearCarapaceVfx";
+import { playAssaultTurretPlaceVfx, playAssaultTurretShotVfx } from "./premium/AssaultTurretVfx";
+import { playSpringTrapPlaceVfx, playSpringTrapTriggerVfx } from "./premium/SpringTrapVfx";
+import {
+  playClockworkChargeArmVfx,
+  playClockworkChargeDetonateVfx,
+} from "./premium/ClockworkChargeVfx";
+import { playSyncSalvoVfx } from "./premium/SyncSalvoVfx";
+import { playChamberFeedVfx } from "./premium/ChamberFeedVfx";
+import { playSawStripVfx } from "./premium/SawStripVfx";
+import { playMagneticClampVfx } from "./premium/MagneticClampVfx";
+import { playEmpPulseVfx } from "./premium/EmpPulseVfx";
+import { playEvilEyeVfx } from "./premium/EvilEyeVfx";
+import { playManaOfferingVfx } from "./premium/ManaOfferingVfx";
+import { playRotSealVfx } from "./premium/RotSealVfx";
+import { playCurseRuptureVfx } from "./premium/CurseRuptureVfx";
+import { playSkewHexVfx } from "./premium/SkewHexVfx";
+import { playTwinBondsVfx } from "./premium/TwinBondsVfx";
+import { playBlightWhisperVfx } from "./premium/BlightWhisperVfx";
+import { playHexFieldArmVfx, playHexFieldDetonateVfx } from "./premium/HexFieldVfx";
+import { playPlagueBandVfx } from "./premium/PlagueBandVfx";
+import { playBlightTransferVfx } from "./premium/BlightTransferVfx";
+import { playFlameCarapaceVfx, playFlameCarapaceThornsVfx } from "./premium/FlameCarapaceVfx";
+import { playHeatBrandVfx } from "./premium/HeatBrandVfx";
+import { playHeatRuptureVfx } from "./premium/HeatRuptureVfx";
+import { playCoalTrailVfx } from "./premium/CoalTrailVfx";
+import { playAshRingArmVfx, playAshRingDetonateVfx } from "./premium/AshRingVfx";
+import { playHellishHeatVfx } from "./premium/HellishHeatVfx";
+import { playTwinHearthVfx } from "./premium/TwinHearthVfx";
+import { playHeatFallArmVfx, playHeatFallDetonateVfx } from "./premium/HeatFallVfx";
+import { playFrostBrandVfx } from "./premium/FrostBrandVfx";
+import { playIceShardVfx } from "./premium/IceShardVfx";
+import { playFrostWreathArmVfx, playFrostWreathDetonateVfx } from "./premium/FrostWreathVfx";
+import { playBitterChillVfx } from "./premium/BitterChillVfx";
+import { playThunderStrikeVfx } from "./premium/ThunderStrikeVfx";
+import { playOverloadVfx } from "./premium/OverloadVfx";
+import { playArcSplitVfx } from "./premium/ArcSplitVfx";
+import { playChainLightningVfx } from "./premium/ChainLightningVfx";
+import { playThunderPillarVfx } from "./premium/ThunderPillarVfx";
+import { playSparkArmorVfx, playSparkArmorProcVfx } from "./premium/SparkArmorVfx";
+import { playSkyNailArmVfx, playSkyNailStrikeVfx } from "./premium/SkyNailVfx";
+import { playShockDevourVfx } from "./premium/ShockDevourVfx";
+import { playStaticFieldArmVfx, playStaticFieldTickVfx } from "./premium/StaticFieldVfx";
+import { playDeafeningPealVfx } from "./premium/DeafeningPealVfx";
+import { playBoneServantVfx } from "./premium/BoneServantVfx";
+import { playLifeSiphonVfx } from "./premium/LifeSiphonVfx";
+import { playGraveDustVfx } from "./premium/GraveDustVfx";
+import { playGraveWhisperVfx } from "./premium/GraveWhisperVfx";
+import { playDevourMinionVfx } from "./premium/DevourMinionVfx";
+import { playTaintBrandVfx } from "./premium/TaintBrandVfx";
+import { playAshPillarArmVfx, playAshPillarDetonateVfx } from "./premium/AshPillarVfx";
+import { playSoulReaperVfx } from "./premium/SoulReaperVfx";
+import { playBoneRetortVfx, playBoneRetortThornsVfx } from "./premium/BoneRetortVfx";
+import { playRotCommandVfx } from "./premium/RotCommandVfx";
+import { playBloodTitheVfx } from "./premium/BloodTitheVfx";
+import { playOpenVeinVfx } from "./premium/OpenVeinVfx";
+import { playCrimsonSprayVfx } from "./premium/CrimsonSprayVfx";
+import { playBloodPulseVfx } from "./premium/BloodPulseVfx";
+import { playScarletReapVfx } from "./premium/ScarletReapVfx";
+import { playCrimsonShellVfx } from "./premium/CrimsonShellVfx";
+import { playBloodBrandVfx } from "./premium/BloodBrandVfx";
+import { playSanguineBurstVfx } from "./premium/SanguineBurstVfx";
+import { playScarletArcArmVfx, playScarletArcDetonateVfx } from "./premium/ScarletArcVfx";
+import { playBloodRiteVfx } from "./premium/BloodRiteVfx";
 
 export class VfxManager {
   readonly layer = new Container();
@@ -1059,6 +1124,794 @@ export class VfxManager {
   ): Promise<void> {
     await playPhantomChoirVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
       this.screenShake(amp, dur),
+    );
+  }
+
+  async frostBrand(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onSeal?: () => void,
+  ): Promise<void> {
+    await playFrostBrandVfx(this.layer, this.tweens, from, to, onSeal, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async iceShard(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    empowered: boolean,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playIceShardVfx(
+      this.layer,
+      this.tweens,
+      from,
+      to,
+      empowered,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async frostWreathArm(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playFrostWreathArmVfx(this.layer, this.tweens, anchor, ringCells, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async frostWreathDetonate(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+    onDetonate?: () => void,
+  ): Promise<void> {
+    await playFrostWreathDetonateVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      ringCells,
+      cellSize,
+      onDetonate,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async bitterChill(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playBitterChillVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async flameCarapace(x: number, y: number, radius?: number): Promise<void> {
+    await playFlameCarapaceVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async flameCarapaceThorns(x: number, y: number): Promise<void> {
+    await playFlameCarapaceThornsVfx(this.layer, this.tweens, x, y);
+  }
+
+  async heatBrand(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onSeal?: () => void,
+  ): Promise<void> {
+    await playHeatBrandVfx(this.layer, this.tweens, from, to, onSeal, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async heatRupture(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    empowered: boolean,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playHeatRuptureVfx(
+      this.layer,
+      this.tweens,
+      from,
+      to,
+      empowered,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async coalTrail(
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playCoalTrailVfx(this.layer, this.tweens, cells, cellSize, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async ashRingArm(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playAshRingArmVfx(this.layer, this.tweens, anchor, ringCells, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async ashRingDetonate(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+    onDetonate?: () => void,
+  ): Promise<void> {
+    await playAshRingDetonateVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      ringCells,
+      cellSize,
+      onDetonate,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async hellishHeat(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playHellishHeatVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async twinHearth(
+    anchor: { x: number; y: number },
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playTwinHearthVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      cells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async heatFallArm(cell: { x: number; y: number }, cellSize = 124): Promise<void> {
+    await playHeatFallArmVfx(this.layer, this.tweens, cell, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async heatFallDetonate(
+    cell: { x: number; y: number },
+    cellSize = 124,
+    onDetonate?: () => void,
+  ): Promise<void> {
+    await playHeatFallDetonateVfx(
+      this.layer,
+      this.tweens,
+      cell,
+      cellSize,
+      onDetonate,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async thunderStrike(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playThunderStrikeVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async overload(x: number, y: number, radius?: number): Promise<void> {
+    await playOverloadVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async arcSplit(
+    anchor: { x: number; y: number },
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playArcSplitVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      cells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async chainLightning(
+    from: { x: number; y: number },
+    hops: { x: number; y: number }[],
+    onHop?: (index: number) => void,
+  ): Promise<void> {
+    await playChainLightningVfx(this.layer, this.tweens, from, hops, onHop, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async thunderPillar(
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playThunderPillarVfx(this.layer, this.tweens, cells, cellSize, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async sparkArmorAura(x: number, y: number, radius?: number): Promise<void> {
+    await playSparkArmorVfx(this.layer, this.tweens, x, y, radius);
+  }
+
+  async sparkArmorProc(x: number, y: number): Promise<void> {
+    await playSparkArmorProcVfx(this.layer, this.tweens, x, y);
+  }
+
+  async skyNailArm(target: { x: number; y: number }): Promise<void> {
+    await playSkyNailArmVfx(this.layer, this.tweens, target);
+  }
+
+  async skyNailStrike(
+    target: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playSkyNailStrikeVfx(this.layer, this.tweens, target, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async shockDevour(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    empowered: boolean,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playShockDevourVfx(
+      this.layer,
+      this.tweens,
+      from,
+      to,
+      empowered,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async staticFieldArm(
+    anchor: { x: number; y: number },
+    corners: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playStaticFieldArmVfx(this.layer, this.tweens, anchor, corners, cellSize);
+  }
+
+  async staticFieldTick(at: { x: number; y: number }): Promise<void> {
+    await playStaticFieldTickVfx(this.layer, this.tweens, at);
+  }
+
+  async deafeningPeal(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playDeafeningPealVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async boneServant(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+  ): Promise<void> {
+    await playBoneServantVfx(this.layer, this.tweens, from, to, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async lifeSiphon(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playLifeSiphonVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async graveDust(
+    anchor: { x: number; y: number },
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playGraveDustVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      cells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async graveWhisper(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playGraveWhisperVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async devourMinion(
+    fromMinion: { x: number; y: number },
+    toHero: { x: number; y: number },
+  ): Promise<void> {
+    await playDevourMinionVfx(this.layer, this.tweens, fromMinion, toHero, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async taintBrand(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onSeal?: () => void,
+  ): Promise<void> {
+    await playTaintBrandVfx(this.layer, this.tweens, from, to, onSeal, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async ashPillarArm(
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playAshPillarArmVfx(this.layer, this.tweens, cells, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async ashPillarDetonate(
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+    onDetonate?: () => void,
+  ): Promise<void> {
+    await playAshPillarDetonateVfx(
+      this.layer,
+      this.tweens,
+      cells,
+      cellSize,
+      onDetonate,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async soulReaper(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    empowered: boolean,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playSoulReaperVfx(
+      this.layer,
+      this.tweens,
+      from,
+      to,
+      empowered,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async boneRetortAura(x: number, y: number, radius?: number): Promise<void> {
+    await playBoneRetortVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async boneRetortThorns(x: number, y: number): Promise<void> {
+    await playBoneRetortThornsVfx(this.layer, this.tweens, x, y);
+  }
+
+  async rotCommand(
+    hero: { x: number; y: number },
+    minions: { x: number; y: number }[],
+  ): Promise<void> {
+    await playRotCommandVfx(this.layer, this.tweens, hero, minions, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async bloodTithe(x: number, y: number, radius?: number): Promise<void> {
+    await playBloodTitheVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async openVein(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playOpenVeinVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async crimsonSpray(
+    origin: { x: number; y: number },
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playCrimsonSprayVfx(
+      this.layer,
+      this.tweens,
+      origin,
+      cells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async bloodPulse(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playBloodPulseVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async scarletReap(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    empowered: boolean,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playScarletReapVfx(
+      this.layer,
+      this.tweens,
+      from,
+      to,
+      empowered,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async crimsonShell(x: number, y: number, radius?: number): Promise<void> {
+    await playCrimsonShellVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async bloodBrand(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onSeal?: () => void,
+  ): Promise<void> {
+    await playBloodBrandVfx(this.layer, this.tweens, from, to, onSeal, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async sanguineBurst(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    empowered: boolean,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playSanguineBurstVfx(
+      this.layer,
+      this.tweens,
+      from,
+      to,
+      empowered,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async scarletArcArm(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playScarletArcArmVfx(this.layer, this.tweens, anchor, ringCells, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async scarletArcDetonate(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+    onDetonate?: () => void,
+  ): Promise<void> {
+    await playScarletArcDetonateVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      ringCells,
+      cellSize,
+      onDetonate,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async bloodRite(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playBloodRiteVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async boltStrike(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playBoltStrikeVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async gearCarapace(x: number, y: number, radius?: number): Promise<void> {
+    await playGearCarapaceVfx(this.layer, this.tweens, x, y, radius);
+  }
+
+  async assaultTurretPlace(at: { x: number; y: number }, cellSize = 124): Promise<void> {
+    await playAssaultTurretPlaceVfx(this.layer, this.tweens, at, cellSize);
+  }
+
+  async assaultTurretShot(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playAssaultTurretShotVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async springTrapPlace(at: { x: number; y: number }): Promise<void> {
+    await playSpringTrapPlaceVfx(this.layer, this.tweens, at);
+  }
+
+  async springTrapTrigger(
+    at: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playSpringTrapTriggerVfx(this.layer, this.tweens, at, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async clockworkChargeArm(at: { x: number; y: number }): Promise<void> {
+    await playClockworkChargeArmVfx(this.layer, this.tweens, at);
+  }
+
+  async clockworkChargeDetonate(
+    at: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playClockworkChargeDetonateVfx(this.layer, this.tweens, at, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async syncSalvo(
+    origin: { x: number; y: number },
+    devices: { x: number; y: number }[],
+    onPulse?: () => void,
+  ): Promise<void> {
+    await playSyncSalvoVfx(this.layer, this.tweens, origin, devices, onPulse, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async chamberFeed(x: number, y: number, radius?: number): Promise<void> {
+    await playChamberFeedVfx(this.layer, this.tweens, x, y, radius);
+  }
+
+  async sawStrip(
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onReady?: () => void,
+  ): Promise<void> {
+    await playSawStripVfx(this.layer, this.tweens, cells, cellSize, onReady);
+  }
+
+  async magneticClamp(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playMagneticClampVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async empPulse(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playEmpPulseVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async evilEye(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playEvilEyeVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async manaOffering(x: number, y: number, radius?: number): Promise<void> {
+    await playManaOfferingVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async rotSeal(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onSeal?: () => void,
+  ): Promise<void> {
+    await playRotSealVfx(this.layer, this.tweens, from, to, onSeal, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async curseRupture(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    empowered: boolean,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playCurseRuptureVfx(
+      this.layer,
+      this.tweens,
+      from,
+      to,
+      empowered,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async skewHex(
+    origin: { x: number; y: number },
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playSkewHexVfx(this.layer, this.tweens, origin, cells, cellSize, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async twinBonds(
+    from: { x: number; y: number },
+    primary: { x: number; y: number },
+    secondary: { x: number; y: number } | null,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playTwinBondsVfx(
+      this.layer,
+      this.tweens,
+      from,
+      primary,
+      secondary,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async blightWhisper(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playBlightWhisperVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async hexFieldArm(
+    anchor: { x: number; y: number },
+    corners: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playHexFieldArmVfx(this.layer, this.tweens, anchor, corners, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async hexFieldDetonate(
+    anchor: { x: number; y: number },
+    corners: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playHexFieldDetonateVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      corners,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async plagueBand(
+    from: { x: number; y: number },
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playPlagueBandVfx(this.layer, this.tweens, from, cells, cellSize, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async blightTransfer(
+    from: { x: number; y: number },
+    primary: { x: number; y: number },
+    secondary: { x: number; y: number } | null,
+    onPrimary?: () => void,
+    onSecondary?: () => void,
+  ): Promise<void> {
+    await playBlightTransferVfx(
+      this.layer,
+      this.tweens,
+      from,
+      primary,
+      secondary,
+      onPrimary,
+      onSecondary,
+      (amp, dur) => this.screenShake(amp, dur),
     );
   }
 

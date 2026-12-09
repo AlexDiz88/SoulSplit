@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "taint_brand",
   name: "Клеймо тлена",
   aspectId: "necromancy",
-  status: "черновик",
+  status: "одобрено",
   icon: "taint_brand.png",
   hook:
     "цель: без урона, клеймо 6 с: усиливает Жнеца душ / Столб праха по цели; при смерти цели лечение 25",
@@ -23,6 +23,18 @@ const def: AbilityCatalogDef = {
     "Жнец душ и Столб праха по цели с клеймом усилены (см. их Числа) и снимают клеймо",
     "если цель с клеймом умирает: лечение героя 25",
   ],
+  zone: null,
+  combat: {
+    aspect: "necromancy",
+    glyph: "☍",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: {
+      taintBrandDuration: 6,
+      brandKillHeal: 25,
+    },
+  },
 };
 
 export default def;

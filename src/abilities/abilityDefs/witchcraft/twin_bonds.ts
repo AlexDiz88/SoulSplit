@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "twin_bonds",
   name: "Узы двоих",
   aspectId: "witchcraft",
-  status: "черновик",
+  status: "одобрено",
   icon: "twin_bonds.png",
   hook: "цель: 20 порча + связь с соседом 5 с: 40% входящего урона зеркалится на связанного",
   description:
@@ -25,6 +25,18 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Новые Узы двоих снимают предыдущую связь героя. Зеркальный урон не зеркалится повторно.",
   zone: null,
+  combat: {
+    aspect: "witchcraft",
+    glyph: "⚭",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: {
+      castTime: 1.5,
+      twinBondDuration: 5,
+      twinBondMirrorFraction: 0.4,
+    },
+  },
 };
 
 export default def;

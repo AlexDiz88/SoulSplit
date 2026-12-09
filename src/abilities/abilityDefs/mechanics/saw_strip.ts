@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "saw_strip",
   name: "Пильная полоса",
   aspectId: "mechanics",
-  status: "черновик",
+  status: "одобрено",
   icon: "saw_strip.png",
   hook: "зона: ряд из 3 через клик - поле 4 с: 7 механика/с на каждой клетке полосы",
   description:
@@ -35,6 +35,17 @@ const def: AbilityCatalogDef = {
       "A - поле 7/с, (dcol -1, drow 0)",
       "B - поле 7/с, (dcol +1, drow 0)",
     ],
+  },
+  combat: {
+    aspect: "mechanics",
+    glyph: "〰",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      sawStripDuration: 4,
+      sawStripDps: 7,
+    },
   },
 };
 

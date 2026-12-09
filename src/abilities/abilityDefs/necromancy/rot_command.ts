@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "rot_command",
   name: "Приказ гнили",
   aspectId: "necromancy",
-  status: "черновик",
+  status: "одобрено",
   icon: "rot_command.png",
   hook:
     "на себя 6 с: ваши прислужники +40% урона атаки; их удары вешают разложение 6/с на 3 с; без прислужника не срабатывает",
@@ -24,6 +24,21 @@ const def: AbilityCatalogDef = {
   ],
   extra:
     "Без прислужника в слоте призыва кнопка не срабатывает. Действует на обоих слуг, если оба на поле.",
+  combat: {
+    aspect: "necromancy",
+    glyph: "⌘",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: {
+      castTime: 1.5,
+      rotCommandDuration: 6,
+      atkBuffDuration: 6,
+      atkBuffPotency: 0.4,
+      decayPerSec: 6,
+      decayDuration: 3,
+    },
+  },
 };
 
 export default def;

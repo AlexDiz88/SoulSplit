@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "clockwork_charge",
   name: "Часовой заряд",
   aspectId: "mechanics",
-  status: "черновик",
+  status: "одобрено",
   icon: "clockwork_charge.png",
   hook: "зона: клик - заряд; через 2 с 42 механика только на клетке клика (даже без врага)",
   description:
@@ -32,9 +32,15 @@ const def: AbilityCatalogDef = {
       [".", ".", "X", "."],
       [".", ".", ".", "."],
     ],
-    notes: [
-      "X - точка клика: установка заряда, срыв через 2 с, (dcol 0, drow 0)",
-    ],
+    notes: ["X - точка клика: установка заряда, срыв через 2 с, (dcol 0, drow 0)"],
+  },
+  combat: {
+    aspect: "mechanics",
+    glyph: "⏱",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: { chargeDelay: 2 },
   },
 };
 

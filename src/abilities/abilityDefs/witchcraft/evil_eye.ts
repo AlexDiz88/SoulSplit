@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "evil_eye",
   name: "Сглаз",
   aspectId: "witchcraft",
-  status: "черновик",
+  status: "одобрено",
   icon: "evil_eye.png",
   hook: "цель: 38 порча + урон атаки цели снижен на 30% на 4 с",
   description:
@@ -21,6 +21,17 @@ const def: AbilityCatalogDef = {
     "урон атаки цели снижен на 30% на 4 с",
   ],
   zone: null,
+  combat: {
+    aspect: "witchcraft",
+    glyph: "👁",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: {
+      atkDebuffDuration: 4,
+      atkDebuffMult: 0.7,
+    },
+  },
 };
 
 export default def;

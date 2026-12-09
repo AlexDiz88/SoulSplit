@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "crimson_spray",
   name: "Багровый веер",
   aspectId: "blood",
-  status: "черновик",
+  status: "одобрено",
   icon: "crimson_spray.png",
   hook: "клик + клин к герою: 38 в клике, 26 на двух боковых + кровотечение 8/с 3 с",
   description:
@@ -24,16 +24,27 @@ const def: AbilityCatalogDef = {
     anchor: "клик",
     damage: "разный",
     rows: [
-      [".", "A", ".", "A"],
+      [".", ".", ".", "."],
       [".", ".", "X", "."],
-      [".", ".", "+", "."],
+      [".", "A", ".", "A"],
       [".", ".", ".", "."],
     ],
     notes: [
-      "`+` - точка клика без мгновенного урона (вершина веера вдаль)",
-      "X - 38 урона + кровотечение, (dcol 0, drow -1) к герою",
-      "A - 26 урона + кровотечение: (dcol -1, drow -2) и (dcol +1, drow -2)",
+      "X - клик, 38 урона + кровотечение, (dcol 0, drow 0)",
+      "A - 26 урона + кровотечение: (dcol -1, drow +1) и (dcol +1, drow +1) к герою",
     ],
+  },
+  combat: {
+    aspect: "blood",
+    glyph: "扇",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      zoneSecondaryRatio: 26 / 38,
+      bleedPerSec: 8,
+      bleedDuration: 3,
+    },
   },
 };
 

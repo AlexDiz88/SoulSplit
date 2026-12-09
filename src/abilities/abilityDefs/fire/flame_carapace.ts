@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "flame_carapace",
   name: "Пламенный панцирь",
   aspectId: "fire",
-  status: "черновик",
+  status: "одобрено",
   icon: "flame_carapace.png",
   hook: "на себя: щит 58 на 6 с, входящий урон -15%, ответ 12 огня бьющему при ударе",
   description:
@@ -22,6 +22,20 @@ const def: AbilityCatalogDef = {
     "каждый удар по герою: ответ 12 урона огня бьющему",
   ],
   zone: null,
+  combat: {
+    aspect: "fire",
+    glyph: "🜂",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: {
+      shieldAmount: 58,
+      shieldDuration: 6,
+      damageTakenReduceDuration: 6,
+      damageTakenReduceMult: 0.85,
+      thornsFlat: 12,
+    },
+  },
 };
 
 export default def;

@@ -1078,6 +1078,8 @@ export class Unit {
     if (exposed) m *= 1 + exposed.potency;
     const granite = this.statuses.find((s) => s.kind === "granite_shell");
     if (granite) m *= granite.potency;
+    const carapace = this.statuses.find((s) => s.kind === "flame_carapace");
+    if (carapace) m *= carapace.potency;
     if (!opts?.ignoreBeastHide) {
       const hide = this.statuses.find((s) => s.kind === "beast_hide");
       if (hide) m *= hide.potency;
@@ -1098,6 +1100,8 @@ export class Unit {
         s.kind === "poison" ||
         s.kind === "acid" ||
         s.kind === "unstable" ||
+        s.kind === "decay" ||
+        s.kind === "blight" ||
         (s.kind === "freeze" && s.potency > 0);
       if (isDot && !includeDot) continue;
       if (
@@ -1113,6 +1117,11 @@ export class Unit {
         s.kind === "reagent" ||
         s.kind === "rift_seal" ||
         s.kind === "friable" ||
+        s.kind === "taint_brand" ||
+        s.kind === "mirage_seal" ||
+        s.kind === "blood_brand" ||
+        s.kind === "rot_seal" ||
+        s.kind === "twin_bonds" ||
         isDot
       ) {
         return true;
@@ -1130,6 +1139,8 @@ export class Unit {
         s.kind === "poison" ||
         s.kind === "acid" ||
         s.kind === "unstable" ||
+        s.kind === "decay" ||
+        s.kind === "blight" ||
         (s.kind === "freeze" && s.potency > 0),
     );
   }
@@ -1154,6 +1165,8 @@ export class Unit {
     blockedAmount?: number;
     /** Урон до снижения шкуры зверя (для возврата атакующему). */
     thornsBase?: number;
+    /** Сработал Костяной отпор (фиксированный thorns). */
+    boneRetortProc?: boolean;
     /** Первый удар поглощён Отражением образа. */
     imageReflected?: boolean;
   } {
@@ -1213,6 +1226,10 @@ export class Unit {
       mitigateIncoming(incoming, this.sheet, packet.channel) *
         this.incomingDamageMult({ ignoreBeastHide: !!hide }),
     );
+    if (packet.channel === "physical") {
+      const gear = this.statuses.find((s) => s.kind === "gear_carapace");
+      if (gear) dmg = Math.round(dmg * gear.potency);
+    }
     if (!packet.isDot) {
       const fragile = this.statuses.find((s) => s.kind === "fragile");
       if (fragile) {
@@ -1225,6 +1242,11 @@ export class Unit {
       thornsBase = dmg;
       dmg = Math.round(dmg * hide.potency);
     }
+    const boneRetortProc =
+      !packet.isDot &&
+      !packet.isRiposte &&
+      this.hasStatus("bone_retort") &&
+      (outcome === "none" || outcome === "blocked");
     let absorbed = 0;
     const shield = this.statuses.find((s) => s.kind === "shield");
     if (shield) {
@@ -1251,6 +1273,7 @@ export class Unit {
       blocked: outcome === "blocked",
       blockedAmount: blockedAmount > 0 ? blockedAmount : undefined,
       thornsBase,
+      boneRetortProc,
     };
   }
 
@@ -1344,6 +1367,8 @@ export class Unit {
     const poison: DotBucket = { amount: 0 };
     const acid: DotBucket = { amount: 0 };
     const unstable: DotBucket = { amount: 0 };
+    const decay: DotBucket = { amount: 0 };
+    const blight: DotBucket = { amount: 0 };
     const freezeDot: DotBucket = { amount: 0 };
     const regenBuckets = new Map<string, DotBucket>();
     let manaRegenAcc = 0;
@@ -1366,6 +1391,12 @@ export class Unit {
       } else if (s.kind === "unstable") {
         unstable.amount += s.potency * dt;
         unstable.sourceAbilityId = s.sourceAbilityId ?? unstable.sourceAbilityId;
+      } else if (s.kind === "decay") {
+        decay.amount += s.potency * dt;
+        decay.sourceAbilityId = s.sourceAbilityId ?? decay.sourceAbilityId;
+      } else if (s.kind === "blight") {
+        blight.amount += s.potency * dt;
+        blight.sourceAbilityId = s.sourceAbilityId ?? blight.sourceAbilityId;
       } else if (s.kind === "freeze" && s.potency > 0) {
         freezeDot.amount += s.potency * dt;
         freezeDot.sourceAbilityId = s.sourceAbilityId ?? freezeDot.sourceAbilityId;
@@ -1411,6 +1442,8 @@ export class Unit {
     applyDot(poison, "magical");
     applyDot(acid, "magical");
     applyDot(unstable, "magical");
+    applyDot(decay, "magical");
+    applyDot(blight, "magical");
     applyDot(freezeDot, "magical");
 
     if (manaRegenAcc > 0 && this.sheet) {
@@ -1427,6 +1460,8 @@ export class Unit {
         s.kind === "poison" ||
         s.kind === "acid" ||
         s.kind === "unstable" ||
+        s.kind === "decay" ||
+        s.kind === "blight" ||
         (s.kind === "freeze" && s.potency > 0),
     );
     let dotPopup: number | undefined;

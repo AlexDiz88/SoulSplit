@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "bitter_chill",
   name: "Стужа",
   aspectId: "ice",
-  status: "черновик",
+  status: "одобрено",
   icon: "bitter_chill.png",
   hook: "каст 2 с, кд 12 с: 12 льда всем + скорость атаки всех врагов -30% на 3 с",
   description:
@@ -22,6 +23,18 @@ const def: AbilityCatalogDef = {
     "скорость атаки каждого поражённого врага снижена на 30% на 3 с",
   ],
   zone: null,
+  combat: {
+    aspect: "ice",
+    glyph: "❄",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 0,
+    effects: {
+      castTime: 2,
+      slowDuration: 3,
+      slowPotency: attackSpeedReduceToSlowPotency(0.3),
+    },
+  },
 };
 
 export default def;

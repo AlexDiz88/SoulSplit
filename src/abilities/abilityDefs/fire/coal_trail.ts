@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "coal_trail",
   name: "Угольная тропа",
   aspectId: "fire",
-  status: "черновик",
+  status: "одобрено",
   icon: "coal_trail.png",
   hook: "зона: диагональ 3 клетки через клик; 18 огня сразу + поле горения 6/с на 4 с",
   description:
@@ -35,6 +35,17 @@ const def: AbilityCatalogDef = {
       "X - клик, 18 урона и поле, (dcol 0, drow 0)",
       "A - 18 урона и поле: (dcol -1, drow -1), (dcol +1, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "fire",
+    glyph: "〰",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      fissureDps: 6,
+      fissureDuration: 4,
+    },
   },
 };
 

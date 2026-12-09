@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "static_field",
   name: "Статическое поле",
   aspectId: "lightning",
-  status: "черновик",
+  status: "одобрено",
   icon: "static_field.png",
   hook: "зона: клик пустой, 4 угла; поле 4 с: 7 молнии/с на углах; при первом тике по врагу +1 шок",
   description:
@@ -36,6 +36,21 @@ const def: AbilityCatalogDef = {
       "`+` - клик без эффекта, (dcol 0, drow 0)",
       "A - поле 7/с: (dcol -1, drow -1), (+1, -1), (-1, +1), (+1, +1)",
     ],
+  },
+  combat: {
+    aspect: "lightning",
+    glyph: "▣",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      staticFieldDuration: 4,
+      staticFieldDps: 7,
+      shockDuration: 5,
+      shockStacksAdd: 1,
+      shockMaxStacks: 3,
+      shockDamageAmpPerStack: 0.15,
+    },
   },
 };
 

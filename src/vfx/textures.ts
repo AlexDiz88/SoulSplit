@@ -190,4 +190,64 @@ export const TEX = {
       { t: 0.75, color: "rgba(150, 190, 230, 0.4)" },
       { t: 1, color: "rgba(80, 120, 170, 0)" },
     ]),
+  steelGlow: () =>
+    glowTexture("steelGlow", 128, [
+      { t: 0, color: "rgba(245, 248, 255, 1)" },
+      { t: 0.22, color: "rgba(180, 190, 205, 0.9)" },
+      { t: 0.55, color: "rgba(130, 140, 155, 0.45)" },
+      { t: 0.85, color: "rgba(70, 78, 90, 0.18)" },
+      { t: 1, color: "rgba(20, 24, 30, 0)" },
+    ]),
+  steelCore: () =>
+    glowTexture("steelCore", 64, [
+      { t: 0, color: "rgba(255, 255, 255, 1)" },
+      { t: 0.35, color: "rgba(210, 220, 235, 0.95)" },
+      { t: 0.75, color: "rgba(150, 160, 180, 0.4)" },
+      { t: 1, color: "rgba(80, 90, 110, 0)" },
+    ]),
+  lightningGlow: () =>
+    glowTexture("lightningGlow", 128, [
+      { t: 0, color: "rgba(255, 255, 245, 1)" },
+      { t: 0.2, color: "rgba(239, 230, 200, 0.95)" },
+      { t: 0.5, color: "rgba(210, 195, 140, 0.45)" },
+      { t: 0.85, color: "rgba(150, 140, 90, 0.16)" },
+      { t: 1, color: "rgba(60, 50, 20, 0)" },
+    ]),
+  lightningCore: () =>
+    glowTexture("lightningCore", 64, [
+      { t: 0, color: "rgba(255, 255, 255, 1)" },
+      { t: 0.3, color: "rgba(239, 230, 200, 0.95)" },
+      { t: 0.7, color: "rgba(200, 180, 110, 0.4)" },
+      { t: 1, color: "rgba(100, 85, 40, 0)" },
+    ]),
+  necroGlow: () =>
+    glowTexture("necroGlow", 128, [
+      { t: 0, color: "rgba(220, 240, 200, 1)" },
+      { t: 0.22, color: "rgba(138, 170, 120, 0.92)" },
+      { t: 0.55, color: "rgba(90, 120, 70, 0.45)" },
+      { t: 0.85, color: "rgba(40, 60, 30, 0.18)" },
+      { t: 1, color: "rgba(10, 20, 8, 0)" },
+    ]),
+  necroCore: () =>
+    glowTexture("necroCore", 64, [
+      { t: 0, color: "rgba(255, 255, 240, 1)" },
+      { t: 0.35, color: "rgba(200, 230, 170, 0.95)" },
+      { t: 0.75, color: "rgba(120, 160, 90, 0.4)" },
+      { t: 1, color: "rgba(50, 80, 40, 0)" },
+    ]),
+  witchcraftGlow: () =>
+    glowTexture("witchcraftGlow", 128, [
+      { t: 0, color: "rgba(245, 230, 255, 1)" },
+      { t: 0.22, color: "rgba(180, 130, 220, 0.92)" },
+      { t: 0.55, color: "rgba(140, 80, 200, 0.45)" },
+      { t: 0.85, color: "rgba(90, 40, 140, 0.18)" },
+      { t: 1, color: "rgba(30, 10, 50, 0)" },
+    ]),
+  witchcraftCore: () =>
+    glowTexture("witchcraftCore", 64, [
+      { t: 0, color: "rgba(255, 255, 255, 1)" },
+      { t: 0.35, color: "rgba(220, 180, 255, 0.95)" },
+      { t: 0.75, color: "rgba(165, 100, 220, 0.4)" },
+      { t: 1, color: "rgba(100, 50, 160, 0)" },
+    ]),
 };

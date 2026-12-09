@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "skew_hex",
   name: "Косое проклятие",
   aspectId: "witchcraft",
-  status: "черновик",
+  status: "одобрено",
   icon: "skew_hex.png",
   hook: "зона: диагональный клин от клика 36/24/24 порчи + скорость атаки -25% на 3 с",
   description:
@@ -35,6 +36,18 @@ const def: AbilityCatalogDef = {
       "A - 24 урона порчей, (dcol +1, drow -1)",
       "B - 24 урона порчей, (dcol -1, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "witchcraft",
+    glyph: "⟋",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      zoneSecondaryRatio: 24 / 36,
+      slowDuration: 3,
+      slowPotency: attackSpeedReduceToSlowPotency(0.25),
+    },
   },
 };
 

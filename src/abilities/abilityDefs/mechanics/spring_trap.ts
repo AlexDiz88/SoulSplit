@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "spring_trap",
   name: "Пружинный капкан",
   aspectId: "mechanics",
-  status: "черновик",
+  status: "одобрено",
   icon: "spring_trap.png",
   hook: "зона: клик - мина 10 с; при входе врага 32 механика + оглушение 1.2 с, мина сгорает",
   description:
@@ -31,9 +31,18 @@ const def: AbilityCatalogDef = {
       [".", ".", "X", "."],
       [".", ".", ".", "."],
     ],
-    notes: [
-      "X - точка клика: установка капкана, (dcol 0, drow 0)",
-    ],
+    notes: ["X - точка клика: установка капкана, (dcol 0, drow 0)"],
+  },
+  combat: {
+    aspect: "mechanics",
+    glyph: "⬡",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      trapDuration: 10,
+      stunDuration: 1.2,
+    },
   },
 };
 

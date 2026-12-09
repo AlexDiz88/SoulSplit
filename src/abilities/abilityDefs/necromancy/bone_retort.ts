@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "bone_retort",
   name: "Костяной отпор",
   aspectId: "necromancy",
-  status: "черновик",
+  status: "одобрено",
   icon: "bone_retort.png",
   hook:
     "на себя 5 с: щит 55; каждый удар по герою - атакующий получает 14 смерти",
@@ -23,6 +23,19 @@ const def: AbilityCatalogDef = {
   ],
   extra:
     "Ответный урон срабатывает от автоатак и способностей, бьющих героя. Прислужников не поглощает.",
+  combat: {
+    aspect: "necromancy",
+    glyph: "⛨",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: {
+      shieldAmount: 55,
+      shieldDuration: 5,
+      boneRetortDuration: 5,
+      boneRetortThorns: 14,
+    },
+  },
 };
 
 export default def;

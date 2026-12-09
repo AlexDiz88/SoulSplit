@@ -30,8 +30,20 @@ export type AbilityId =
   | "frost_armor"
   | "crystal_cage"
   | "frost_breath"
+  | "frost_brand"
+  | "ice_shard"
+  | "frost_wreath"
+  | "bitter_chill"
   | "fireball"
   | "flame_cone"
+  | "flame_carapace"
+  | "heat_brand"
+  | "heat_rupture"
+  | "coal_trail"
+  | "ash_ring"
+  | "hellish_heat"
+  | "twin_hearth"
+  | "heat_fall"
   | "hammer_throw"
   | "titan_might"
   | "demoralizing_shout"
@@ -102,7 +114,57 @@ export type AbilityId =
   | "guise_shatter"
   | "lie_halo"
   | "deceit_veil"
-  | "phantom_choir";
+  | "phantom_choir"
+  | "thunder_strike"
+  | "overload"
+  | "arc_split"
+  | "chain_lightning"
+  | "thunder_pillar"
+  | "spark_armor"
+  | "sky_nail"
+  | "shock_devour"
+  | "static_field"
+  | "deafening_peal"
+  | "bone_servant"
+  | "life_siphon"
+  | "grave_dust"
+  | "grave_whisper"
+  | "devour_minion"
+  | "taint_brand"
+  | "ash_pillar"
+  | "soul_reaper"
+  | "bone_retort"
+  | "rot_command"
+  | "blood_tithe"
+  | "open_vein"
+  | "crimson_spray"
+  | "blood_pulse"
+  | "scarlet_reap"
+  | "crimson_shell"
+  | "blood_brand"
+  | "sanguine_burst"
+  | "scarlet_arc"
+  | "blood_rite"
+  | "bolt_strike"
+  | "gear_carapace"
+  | "assault_turret"
+  | "spring_trap"
+  | "clockwork_charge"
+  | "sync_salvo"
+  | "chamber_feed"
+  | "saw_strip"
+  | "magnetic_clamp"
+  | "emp_pulse"
+  | "evil_eye"
+  | "mana_offering"
+  | "rot_seal"
+  | "curse_rupture"
+  | "skew_hex"
+  | "twin_bonds"
+  | "blight_whisper"
+  | "hex_field"
+  | "plague_band"
+  | "blight_transfer";
 
 /** enemy - нужна живая цель-враг; cell - одна клетка (можно пустая); zone - форма из клеток; all_enemies - мгновенно по всем; passive - не кастуется. */
 export type TargetMode =
@@ -157,11 +219,29 @@ export interface StatusEffect {
     | "next_auto_miss"
     | "mirage_seal"
     | "image_reflect"
-    | "deceit_veil";
+    | "deceit_veil"
+    | "frost_brand"
+    | "heat_brand"
+    | "flame_carapace"
+    | "shock"
+    | "overload"
+    | "spark_armor"
+    | "decay"
+    | "taint_brand"
+    | "bone_retort"
+    | "rot_command"
+    | "blood_tithe"
+    | "blood_brand"
+    | "gear_carapace"
+    | "blight"
+    | "rot_seal"
+    | "twin_bonds";
   remaining: number;
   potency: number;
   /** Способность-источник (для DoT / регена на экране статистики). */
   sourceAbilityId?: AbilityId;
+  /** Партнёр для Уз двоих (unit.id). */
+  linkPartnerId?: string;
 }
 
 export type WeaponKind = "melee" | "spear" | "bow" | "staff";
@@ -324,6 +404,28 @@ export interface AbilityEffects {
   mirageSealMarkedDamage?: number;
   /** Ореол лжи: доп. урон по цели с Печатью миража. */
   lieHaloSealBonus?: number;
+  /** Клеймо стужи: длительность метки. */
+  frostBrandDuration?: number;
+  /** Ледяной осколок: урон по цели с Клеймом стужи (абсолютный). */
+  frostBrandMarkedDamage?: number;
+  /** Морозный венец: доп. урон по цели с Клеймом стужи. */
+  frostWreathBrandBonus?: number;
+  /** Клеймо жара: длительность метки. */
+  heatBrandDuration?: number;
+  /** Срыв жара: урон по цели с Клеймом жара (абсолютный). */
+  heatBrandMarkedDamage?: number;
+  /** Срыв жара: горение/с при Клейме жара. */
+  heatBrandBurnPerSec?: number;
+  /** Срыв жара: длительность горения при Клейме жара. */
+  heatBrandBurnDuration?: number;
+  /** Пепельное кольцо: доп. урон по цели с Клеймом жара. */
+  ashRingBrandBonus?: number;
+  /** Падение жара: доп. урон по цели с Клеймом жара. */
+  heatFallBrandBonus?: number;
+  /** Адский зной: доп. урон по уже горящей цели. */
+  hellishHeatBonusDamage?: number;
+  /** Пламенный панцирь: фиксированный огненный ответ бьющему. */
+  thornsFlat?: number;
   /** Урон по второстепенной цели (Удар вслепую и т.п.). */
   splashDamage?: number;
   /** Отражение образа: окно до первого поглощённого удара. */
@@ -333,6 +435,107 @@ export interface AbilityEffects {
   deceitVeilPotency?: number;
   /** При старте боя способность сразу на полном кулдауне (не 70-100%). */
   startOnFullCooldown?: boolean;
+  /** Шок: длительность, добавка стаков, максимум, +% урона Молнии за стак. */
+  shockDuration?: number;
+  shockStacksAdd?: number;
+  shockMaxStacks?: number;
+  shockDamageAmpPerStack?: number;
+  /** Перегрузка: длительность и +% к следующей молнии с уроном. */
+  overloadDuration?: number;
+  overloadDamageAmp?: number;
+  /** Цепная молния: база / макс. целей / манхэттен прыжка. */
+  chainBaseDamage?: number;
+  chainMaxTargets?: number;
+  chainJumpManhattan?: number;
+  /** Искровая броня: длительность и урон ответа. */
+  sparkArmorDuration?: number;
+  sparkArmorReflectDamage?: number;
+  /** Небесный гвоздь: задержка после каста. */
+  skyNailDelay?: number;
+  /** Пожиратель шока: доп. урон за снятый стак. */
+  shockDevourBonusPerStack?: number;
+  /** Статическое поле: длительность и DPS. */
+  staticFieldDuration?: number;
+  staticFieldDps?: number;
+  /** Разложение (DoT Некромантии), урон/с. */
+  decayPerSec?: number;
+  decayDuration?: number;
+  /** Вытягивание жизни: доля лечения от урона тика. */
+  lifeSiphonHealRatio?: number;
+  /** Клеймо тлена: длительность / лечение при смерти / усиленный урон Жнеца. */
+  taintBrandDuration?: number;
+  brandKillHeal?: number;
+  taintBrandMarkedDamage?: number;
+  /** Жнец душ: порог HP и урон добивания. */
+  executeHpThreshold?: number;
+  executeDamage?: number;
+  /** Столб праха: доп. урон по клейму. */
+  ashPillarBrandBonus?: number;
+  /** Пожирание слуги: лечение. */
+  devourHeal?: number;
+  /** Костяной отпор: длительность баффа и фиксированный ответ. */
+  boneRetortDuration?: number;
+  boneRetortThorns?: number;
+  /** Приказ гнили: длительность баффа на прислужниках. */
+  rotCommandDuration?: number;
+  /** Жертва доли текущего HP (Дань крови / Жатва / Оболочка). */
+  hpSacrificeFraction?: number;
+  /** Дань крови: длительность / +% урона способностей Крови / вампиризм. */
+  bloodTitheDuration?: number;
+  bloodDamageAmp?: number;
+  lifestealFraction?: number;
+  /** Метка крови: длительность. */
+  bloodBrandDuration?: number;
+  /** Кровавый срыв: урон с меткой / при кровотечении / лечение при метке. */
+  sanguineBrandDamage?: number;
+  sanguineBleedDamage?: number;
+  sanguineBrandHeal?: number;
+  /** Жатва алого: +% урона при кровотечении / лечение. */
+  scarletReapBleedAmp?: number;
+  scarletReapBleedHeal?: number;
+  /** Алая дуга: доп. урон по Метке крови. */
+  scarletArcBrandBonus?: number;
+  /** Ритуал крови: лечение за каждого поражённого с кровотечением. */
+  bloodRiteBleedHeal?: number;
+  /** Болтовой удар: доп. урон, если на клетке цели устройство Механики. */
+  boltDeviceBonus?: number;
+  /** Шестерённый панцирь: снижение входящего физического урона. */
+  physDamageReduceDuration?: number;
+  /** Множитель физ. урона (0.75 → −25%). */
+  physDamageReduceMult?: number;
+  /** Штурмовая турель. */
+  turretDuration?: number;
+  turretInterval?: number;
+  turretRange?: number;
+  /** Пружинный капкан: срок на поле. */
+  trapDuration?: number;
+  /** Часовой заряд: задержка до срыва. */
+  chargeDelay?: number;
+  /** Досылка: сокращение КД способностей Механики, сек. */
+  chamberFeedReduceSec?: number;
+  /** Пильная полоса: длительность и DPS поля. */
+  sawStripDuration?: number;
+  sawStripDps?: number;
+  /** Гнилая печать: длительность метки. */
+  rotSealDuration?: number;
+  /** Срыв порчи: урон по цели с Гнилой печатью (абсолютный). */
+  rotSealMarkedDamage?: number;
+  /** Срыв порчи: урон при any_debuff без печати. */
+  anyDebuffDamage?: number;
+  /** Чумная полоса / Ореол: доп. урон по Гнилой печати. */
+  rotSealBonus?: number;
+  /** Порча (DoT Колдовства), урон/с. */
+  blightPerSec?: number;
+  blightDuration?: number;
+  /** Перенос порчи: доп. урон новому носителю печати. */
+  blightTransferBonus?: number;
+  /** Узы двоих: длительность связи и доля зеркала входящего. */
+  twinBondDuration?: number;
+  twinBondMirrorFraction?: number;
+  /** Жертва маны: доп. расход сверх manaCost. */
+  extraManaCost?: number;
+  /** Мгновенное лечение (Жертва маны и т.п.). */
+  healAmount?: number;
 }
 
 export interface AbilityDef {
