@@ -43,6 +43,10 @@
 | halo_ring | light | Кольцо сияния | Свет | зона | клик пустой, асимметричное кольцо: 24-30 урона света + ослепление -30% точности автоатак на 3 с | черновик | `src/abilities/abilityDefs/light/halo_ring.ts` |
 | solar_requiem | light | Солнечный реквием | Свет | все враги | каст 2.5 с, кд 14 с: 15 урона света всем + ослепление -35% точности автоатак на 3 с | черновик | `src/abilities/abilityDefs/light/solar_requiem.ts` |
 | judgment_seal | light | Печать суда | Свет | цель | без урона, печать на цели 6 с: следующая способность Света по ней +30% урона | черновик | `src/abilities/abilityDefs/light/judgment_seal.ts` |
+| healing_light | light | Целительный свет | Свет | на себя | на себя: мгновенное лечение 52, без урона врагам | черновик | `src/abilities/abilityDefs/light/healing_light.ts` |
+| radiant_pillar | light | Столб сияния | Свет | зона | зона: столбец 3 клетки через клик; 26 света + ослепление -30% точности автоатак на 3 с | черновик | `src/abilities/abilityDefs/light/radiant_pillar.ts` |
+| blight_smite | light | Кара скверны | Свет | цель | цель: 28 света; +22, если аспект цели смерть или тьма | черновик | `src/abilities/abilityDefs/light/blight_smite.ts` |
+| martyr_oath | light | Клятва мученика | Свет | на себя | на себя: 5 с лечение 12/с; входящий урон повышен на 15% (один пакет) | черновик | `src/abilities/abilityDefs/light/martyr_oath.ts` |
 | titan_might | might | Мощь титана | Сила | на себя | урон атаки +35% на 5 с, без урона по врагам | одобрено | `src/abilities/abilityDefs/might/titan_might.ts` |
 | demoralizing_shout | might | Деморализующий крик | Сила | все враги | без урона, урон атаки всех врагов -30% на 5 с | одобрено | `src/abilities/abilityDefs/might/demoralizing_shout.ts` |
 | sever_artery | stealth | Вскрыть артерию | Скрытность | цель | 18 урона + кровотечение 12/с на 5 с | одобрено | `src/abilities/abilityDefs/stealth/sever_artery.ts` |
