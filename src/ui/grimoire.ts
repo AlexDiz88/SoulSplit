@@ -204,7 +204,7 @@ export function mountGrimoire(mountEl: HTMLElement): GrimoireApi {
     aspectList.replaceChildren();
     hideAspectNameTip(aspectTip);
     for (const aspect of GRIMOIRE_ASPECTS) {
-      const count = cardsInAspect(aspect.id).length;
+      const count = cardsInAspect(aspect.id).filter((card) => card.status !== "отказ").length;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "grimoire-aspect";

@@ -147,7 +147,7 @@ English color words into the prompt, not the hex digits as readable text.
 | природа, nature | olive / moss green (`#6aaa62`) |
 | земля, earth | sand / stone amber (`#c4a06a`) |
 | свет, holy, light | cream / honey-gold / sand-gold / warm white (`#f0e2b0`) |
-| молния, lightning, storm | pale storm-yellow / gold arcs (`#e6d36a`) - not cyan |
+| молния, lightning, storm | pale cream / eggshell bolt on deep navy (`#efe6c8` on navy) - **must match** `assets/art/aspects/lightning.png` (aspect chip). Skill refs `thunder_strike` / `chain_lightning` / `overload` only for medallion format if they match the chip; **not** cyan-ice, **not** brass-gold |
 | кровь, blood | crimson / dark red (`#d45454`) |
 | аркан, arcane, magic | magenta / arcane violet (`#c45ad4`) |
 | алхимия, alchemy | **multi-potion craft** - NOT mono acid-green. Mix reagent colors by ability (amber oil, crimson tincture, cobalt salt, mercury silver, pale aqua elixir, soot-black powder, soft gold catalyst). Shared language: glass vials, cork, liquid splash, powders, reactions. Jagged aura may pick the motif's main reagent hue. UI chip `#8aaa55` is only a list accent, not an icon lock |
@@ -155,7 +155,7 @@ English color words into the prompt, not the hex digits as readable text.
 | зверь, beast | warm amber / tawny orange (`#d08a45`) |
 | иллюзия, illusion | pale mist blue (`#8eb8d4`) |
 | колдовство, witchcraft | muted violet (`#a57ad4`) |
-| механика, mechanics | brass-amber / forge gold (`#d0a060`) - fantasy craft, not steampunk |
+| механика, mechanics | steel / iron / aluminum cool metal (`#a8b0bc`) - gunmetal, silver-grey plate, brushed steel; **not** brass-gold / bronze / warm amber |
 | некромантия, necromancy, некро | pale bone green / sickly olive (`#8aaa78`) |
 | разум, mind | soft rose / psychic pink (`#e0a0c4`) |
 | мощь, might | parchment / warm steel beige (`#c9b896`) |
@@ -183,13 +183,14 @@ Icons of the **same aspect** must read as one family in the grimoire list.
 4. **Never invent a brighter / more neon sibling** of a locked mono-hue aspect
    (e.g. electric cyan for air when approved icons are silver-grey-blue;
    neon gold for light when approved icons are cream / honey).
-5. **Before drafting (NON-NEGOTIABLE when одобрено exist):** **open and look at**
-   (Read) 1-3 **одобрено** icons of the same `aspectId` under
-   `assets/art/skills/`. Match **their actual hues, saturation, and frame
-   language** - do **not** invent a neon sibling from the hex table alone.
-   Prefer the oldest / most-used as palette masters. **Attach those PNG files**
-   in GenerateImage as palette + scale references together with
-   `ability_icon_round_example_01.png` (ink / medallion). For alchemy, attach
+5. **Before drafting (NON-NEGOTIABLE):** **always attach**
+   `assets/art/aspects/{aspectId}.png` (aspect chip) as the **primary palette
+   master** when it exists. Then also **open and look at** (Read) 1-3
+   **одобрено** skill icons of the same `aspectId` under `assets/art/skills/`
+   for medallion format / scale - but if a skill icon's hue fights the aspect
+   chip, **the aspect chip wins**. Do **not** invent a neon sibling from the
+   hex table alone. **Attach** aspect chip + skill refs + 
+   `ability_icon_round_example_01.png` in GenerateImage. For alchemy, attach
    approved alchemy icons for **scale / glass craft**, not to copy one green
    onto every new icon.
 6. If the aspect has **no** approved icons yet, use the table row + the round

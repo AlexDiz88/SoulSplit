@@ -61,6 +61,12 @@
 | arc_split | lightning | Дуговой раскол | Молния | зона | 40/28/28 + 1 стак шока на каждую цель; раскол вдаль, на 4-м ряду - к герою | черновик | `src/abilities/abilityDefs/lightning/arc_split.ts` |
 | storm_front | lightning | Грозовой фронт | Молния | все враги | 24 урона всем + 1 стак шока на каждого (любая Молния +15%/стак, до 3) | отказ | `src/abilities/abilityDefs/lightning/storm_front.ts` |
 | chain_lightning | lightning | Цепная молния | Молния | цель | база 36, до 4 целей, прыжок манхэттен 1, урон 100/75/50/25% | черновик | `src/abilities/abilityDefs/lightning/chain_lightning.ts` |
+| thunder_pillar | lightning | Громовой столб | Молния | зона | зона: столбец через клик 36/24/24/24 молнии + 1 стак шока на каждую цель | черновик | `src/abilities/abilityDefs/lightning/thunder_pillar.ts` |
+| spark_armor | lightning | Искровая броня | Молния | на себя | на себя 6 с: каждый мили-удар по герою - 14 молнии бьющему + 1 стак шока | черновик | `src/abilities/abilityDefs/lightning/spark_armor.ts` |
+| sky_nail | lightning | Небесный гвоздь | Молния | цель | цель: каст 1.5 с; через 1.2 с после каста 48 молнии по клетке цели на момент каста + 1 шок | черновик | `src/abilities/abilityDefs/lightning/sky_nail.ts` |
+| shock_devour | lightning | Пожиратель шока | Молния | цель | цель: 22 молнии; снимает все стаки шока и +18 урона за каждый снятый стак | черновик | `src/abilities/abilityDefs/lightning/shock_devour.ts` |
+| static_field | lightning | Статическое поле | Молния | зона | зона: клик пустой, 4 угла; поле 4 с: 7 молнии/с; при первом тике по врагу +1 шок | черновик | `src/abilities/abilityDefs/lightning/static_field.ts` |
+| deafening_peal | lightning | Глухой раскат | Молния | все враги | каст 2.5 с, кд 14 с: 10 молнии всем + прерывание каста + оглушение 1.2 с | черновик | `src/abilities/abilityDefs/lightning/deafening_peal.ts` |
 | phantom_shot | illusion | Призрачный выстрел | Иллюзии | цель | 38 эфир + следующая автоатака врага промах | черновик | `src/abilities/abilityDefs/illusion/phantom_shot.ts` |
 | image_reflect | illusion | Отражение образа | Иллюзии | на себя | 5 с, первый удар по герою без урона и без эффектов, 1 раз | черновик | `src/abilities/abilityDefs/illusion/image_reflect.ts` |
 | ether_breach | illusion | Эфирный разлом | Иллюзии | зона | клик пустой, 34 эфир на кресте вокруг | черновик | `src/abilities/abilityDefs/illusion/ether_breach.ts` |
@@ -136,4 +142,14 @@
 | hex_field | witchcraft | Поле сглаза | Колдовство | зона | зона: углы вокруг пустого клика; через 1.5 с 22 порча + точность автоатак -30% на 3 с | черновик | `src/abilities/abilityDefs/witchcraft/hex_field.ts` |
 | plague_band | witchcraft | Чумная полоса | Колдовство | зона | зона: ряд из 3 30/20/20 порчи + порча 6/с на 3 с; по Гнилой печати +10 | черновик | `src/abilities/abilityDefs/witchcraft/plague_band.ts` |
 | blight_transfer | witchcraft | Перенос порчи | Колдовство | цель | цель: 28 порча; с Гнилой печатью - снять и перенести на соседа манхэттен ≤2 с +18 | черновик | `src/abilities/abilityDefs/witchcraft/blight_transfer.ts` |
+| bolt_strike | mechanics | Болтовой удар | Механика | цель | цель: 38 механика; если на клетке цели ваше устройство - дополнительно 16 | черновик | `src/abilities/abilityDefs/mechanics/bolt_strike.ts` |
+| gear_carapace | mechanics | Шестерённый панцирь | Механика | на себя | на себя: щит 55 на 5 с + входящий физический урон снижен на 25% на 5 с | черновик | `src/abilities/abilityDefs/mechanics/gear_carapace.ts` |
+| assault_turret | mechanics | Штурмовая турель | Механика | зона | зона: клик пустой - турель 6 с; каждые 1.5 с 14 механика по ближайшему врагу манхэттен ≤2 | черновик | `src/abilities/abilityDefs/mechanics/assault_turret.ts` |
+| spring_trap | mechanics | Пружинный капкан | Механика | зона | зона: клик - мина 10 с; при входе врага 32 механика + оглушение 1.2 с, мина сгорает | черновик | `src/abilities/abilityDefs/mechanics/spring_trap.ts` |
+| clockwork_charge | mechanics | Часовой заряд | Механика | зона | зона: клик - заряд; через 2 с 42 механика только на клетке клика | черновик | `src/abilities/abilityDefs/mechanics/clockwork_charge.ts` |
+| sync_salvo | mechanics | Синхронный залп | Механика | на себя | на себя: все ваши устройства на поле один раз срабатывают | черновик | `src/abilities/abilityDefs/mechanics/sync_salvo.ts` |
+| chamber_feed | mechanics | Досылка | Механика | на себя | на себя: кулдауны всех способностей Механики сокращаются на 3 с | черновик | `src/abilities/abilityDefs/mechanics/chamber_feed.ts` |
+| saw_strip | mechanics | Пильная полоса | Механика | зона | зона: ряд из 3 через клик - поле 4 с: 7 механика/с | черновик | `src/abilities/abilityDefs/mechanics/saw_strip.ts` |
+| magnetic_clamp | mechanics | Магнитная клешня | Механика | цель | цель: 24 механика + цель не может сменить клетку на 2.5 с | черновик | `src/abilities/abilityDefs/mechanics/magnetic_clamp.ts` |
+| emp_pulse | mechanics | Импульс разряда | Механика | все враги | каст 2.5 с, кд 14 с: 12 механика всем + прерывание каста + точность -25% на 3 с | черновик | `src/abilities/abilityDefs/mechanics/emp_pulse.ts` |
 
