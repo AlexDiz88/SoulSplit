@@ -169,7 +169,7 @@ from what you **saw** in the attached images, not hex digits as readable text.
 | некромантия, necromancy, некро | **deep violet / royal purple** aura + cream bone - **must match** `assets/art/aspects/necromancy.png` and skills like `bone_servant` / `life_siphon` / `grave_dust`. UI list `#8aaa78` olive is **NOT** the icon lock - never paint sickly olive/bone-green as primary |
 | разум, mind | soft rose / psychic pink (`#e0a0c4`) |
 | мощь, might | parchment / warm steel beige (`#c9b896`) |
-| скрытность, stealth | muted violet / shadow purple (`#9b7bb8`) |
+| скрытность, stealth | **black / grey / white** + **occasional red** for blood, cuts, punctures only (`#111` / `#888` / `#f2f2f2` + `#c43c3c`). **NOT** violet / purple / lavender. Aspect chip cream-on-charcoal is silhouette cue only - skill icons stay monochrome steel + red accents |
 | охота, hunt | olive khaki (`#a3b56a`) |
 | враги, enemies, enemy | **default neutral** - see Enemy accent resolution below |
 
@@ -248,6 +248,11 @@ beige / charcoal - not neon yellow.
 Necromancy example (chip `aspects/necromancy.png` + drafts `bone_servant` /
 `life_siphon` / `grave_dust`): deep violet / royal purple energy + cream bone -
 **not** sickly olive / bone-green from UI `#8aaa78`.
+
+Stealth (**player palette lock**): black / grey / white steel and smoke; red
+**only** for blood, cuts, punctures (`sever_artery`, backstab, bleed motifs).
+**Not** muted violet / lavender (old drafts). Chip `aspects/stealth.png`
+cream hood is shape cue only - do not paint skills violet or warm cream-gold.
 
 Alchemy: mixture of materials and potions - amber oil, crimson tincture,
 mercury silver shell, cobalt salt, pale aqua elixir - not "everything is acid

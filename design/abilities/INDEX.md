@@ -59,6 +59,14 @@
 | line_break | might | Раскол строя | Сила | зона | зона: диагональ 3 клетки через клик; 32 физич. + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/might/line_break.ts` |
 | sever_artery | stealth | Вскрыть артерию | Скрытность | цель | 18 урона + кровотечение 12/с на 5 с | одобрено | `src/abilities/abilityDefs/stealth/sever_artery.ts` |
 | shadow_strike | stealth | Теневой удар | Скрытность | цель | 55 урона + неуязвимость на время удара | одобрено | `src/abilities/abilityDefs/stealth/shadow_strike.ts` |
+| shadow_mark | stealth | Метка тени | Скрытность | цель | цель: без урона, метка 6 с: усиливает Удар в спину / Тихий клинок / Веер кинжалов по цели | черновик | `src/abilities/abilityDefs/stealth/shadow_mark.ts` |
+| backstab | stealth | Удар в спину | Скрытность | цель | цель: 32 физич.; с Меткой тени 58, снятие метки и гарантированный крит удара | черновик | `src/abilities/abilityDefs/stealth/backstab.ts` |
+| vanish | stealth | Исчезновение | Скрытность | на себя | на себя: невидимость 2.5 с; следующий удар Скрытности или автоатака +40% урона | черновик | `src/abilities/abilityDefs/stealth/vanish.ts` |
+| silent_blade | stealth | Тихий клинок | Скрытность | цель | цель: 24 физич. + молчание 2.5 с; по Метке тени +10 | черновик | `src/abilities/abilityDefs/stealth/silent_blade.ts` |
+| shadow_veil | stealth | Теневая завеса | Скрытность | на себя | на себя: 5 с уклонение от физических атак повышено на 35% | черновик | `src/abilities/abilityDefs/stealth/shadow_veil.ts` |
+| dagger_fan | stealth | Веер кинжалов | Скрытность | зона | зона: клик пустой, два кинжала слева и справа; по 30 физич.; по метке +8 | черновик | `src/abilities/abilityDefs/stealth/dagger_fan.ts` |
+| smoke_screen | stealth | Дымовая завеса | Скрытность | зона | зона: клик пустой, кольцо 4 клеток; без урона, точность автоатак -35% на 4 с | черновик | `src/abilities/abilityDefs/stealth/smoke_screen.ts` |
+| blade_whisper | stealth | Шёпот клинков | Скрытность | все враги | все враги: каст 2 с, кд 12 с: 12 физич. всем + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/stealth/blade_whisper.ts` |
 | wind_gust | air | Порыв ветра | Воздух | цель | 44 урона воздуха + отброс на 1 клетку дальше от героя | одобрено | `src/abilities/abilityDefs/air/wind_gust.ts` |
 | wind_speed | air | Скорость ветра | Воздух | на себя | без урона, скорость атаки +25% на 5 с | одобрено | `src/abilities/abilityDefs/air/wind_speed.ts` |
 | squall | air | Шквал | Воздух | зона | клик пустой, 34 урона воздуха на 4 клетках крестом | одобрено | `src/abilities/abilityDefs/air/squall.ts` |
