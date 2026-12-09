@@ -68,6 +68,10 @@
 | pack_roar | beast | Рев стаи | Дух Зверя | все враги | 20 физ всем + урон атаки врагов -25% на 3 с | одобрено | `src/abilities/abilityDefs/beast/pack_roar.ts` |
 | pounce | beast | Прыжок на добычу | Дух Зверя | цель | 40 физ + оглушение 1.5 с при любом дебаффе (вкл. DoT) | одобрено | `src/abilities/abilityDefs/beast/pounce.ts` |
 | boar_spirit | beast | Дух вепря | Дух Зверя | зона | столбец 1-4: база 36 физ, -15% урона за каждую задетую цель | одобрено | `src/abilities/abilityDefs/beast/boar_spirit.ts` |
+| rending_wound | beast | Рваная рана | Дух Зверя | цель | 28 физ + кровотечение 8/с на 5 с (DoT Духа Зверя, слот школы) | черновик | `src/abilities/abilityDefs/beast/rending_wound.ts` |
+| frenzy | beast | Бешенство | Дух Зверя | на себя | на себя 5 с: скорость атаки +35%, входящий урон +15% (tradeoff) | черновик | `src/abilities/abilityDefs/beast/frenzy.ts` |
+| wolf_spirit | beast | Дух волка | Дух Зверя | на себя | призыв духа волка в свободный слот слева/справа от героя, кд 14 с | черновик | `src/abilities/abilityDefs/beast/wolf_spirit.ts` |
+| harrying | beast | Травля | Дух Зверя | зона | зона: углы вокруг пустого клика; через 1.5 с 24 физ + скорость атаки -25% на 3 с; по цели с меткой добычи +10 | черновик | `src/abilities/abilityDefs/beast/harrying.ts` |
 | arcane_missiles | arcane | Чародейские стрелы | Аркан | цель | канал 3 с: 3 снаряда аркана по 26 урона, раз в 1 с по цели | одобрено | `src/abilities/abilityDefs/arcane/arcane_missiles.ts` |
 | mana_ward | arcane | Манащит | Аркан | на себя | щит 58 на 6 с + восстановление маны 4/с на 6 с, без урона по врагам | черновик | `src/abilities/abilityDefs/arcane/mana_ward.ts` |
 | skew_breach | arcane | Косой разрыв | Аркан | зона | зона: диагональный клин от клика 40/28/28 аркана; по цели с Печатью разрыва +25% урона | черновик | `src/abilities/abilityDefs/arcane/skew_breach.ts` |
