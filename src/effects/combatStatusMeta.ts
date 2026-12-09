@@ -23,6 +23,8 @@ import riftSealIconUrl from "../../assets/art/skills/rift_seal.png";
 import manaOverheatIconUrl from "../../assets/art/skills/mana_overheat.png";
 import windCloakIconUrl from "../../assets/art/skills/wind_cloak.png";
 import frenzyIconUrl from "../../assets/art/skills/frenzy.png";
+import crumbleIconUrl from "../../assets/art/skills/crumble.png";
+import graniteShellIconUrl from "../../assets/art/skills/granite_shell.png";
 import { ABILITIES, describeAbility } from "../abilities/definitions";
 import { ABILITY_ICON_URLS } from "../art/abilityIcons";
 import type { AbilityId, StatusEffect } from "../types";
@@ -241,6 +243,20 @@ const META: Record<StatusEffect["kind"], CombatStatusMeta> = {
     description: "Входящий урон повышен.",
     fallbackIconUrl: frenzyIconUrl,
   },
+  friable: {
+    kind: "friable",
+    polarity: "debuff",
+    name: "Рыхлость",
+    description: "Способности Земли наносят этой цели больше урона.",
+    fallbackIconUrl: crumbleIconUrl,
+  },
+  granite_shell: {
+    kind: "granite_shell",
+    polarity: "buff",
+    name: "Гранитная оболочка",
+    description: "Входящий урон снижен.",
+    fallbackIconUrl: graniteShellIconUrl,
+  },
 };
 
 export const STATUS_BUFF_FRAME = 0x5a9e5a;
@@ -311,7 +327,7 @@ export function groupStatusesForDisplay(statuses: StatusEffect[]): StatusDisplay
           m.kind === "unstable",
       ) ??
       members.find((m) => m.kind === "freeze" || m.kind === "root" || m.kind === "stun" || m.kind === "blind") ??
-      members.find((m) => m.kind === "chill" || m.kind === "fragile" || m.kind === "reagent" || m.kind === "rift_seal") ??
+      members.find((m) => m.kind === "chill" || m.kind === "fragile" || m.kind === "reagent" || m.kind === "rift_seal" || m.kind === "friable") ??
       members.find((m) => statusPolarity(m.kind) === "buff") ??
       members[0]!;
     packages.push({ key, polarity, remaining, representative, members });

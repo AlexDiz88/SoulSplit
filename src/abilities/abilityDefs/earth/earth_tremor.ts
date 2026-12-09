@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "earth_tremor",
   name: "Сотрясение",
   aspectId: "earth",
-  status: "черновик",
+  status: "одобрено",
   icon: "earth_tremor.png",
   hook: "каст 2.5 с, кд 14 с: 15 урона земли всем + оглушение 1.4 с",
   description:
@@ -21,6 +21,18 @@ const def: AbilityCatalogDef = {
     "15 урона земли каждому врагу",
     "оглушение на 1.4 с",
   ],
+  zone: null,
+  combat: {
+    aspect: "earth",
+    glyph: "震",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 0,
+    effects: {
+      castTime: 2.5,
+      stunDuration: 1.4,
+    },
+  },
 };
 
 export default def;

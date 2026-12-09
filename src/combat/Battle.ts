@@ -8,8 +8,10 @@ import {
 import {
   airVeilCells,
   boarSpiritColumn,
+  chargedFissureCells,
   clawSweepCells,
   dragonBreathCells,
+  faultLineCells,
   frostBreathCells,
   GRID_SIZE,
   inBounds,
@@ -19,9 +21,12 @@ import {
   poisonBushCells,
   reactionRingCells,
   riftStarCells,
+  rockfallCells,
   saltWedgeCells,
   skewBreachCells,
   squallCells,
+  stonePillarCells,
+  stoneRampartCells,
   windPillarCells,
 } from "../abilities/shapes";
 import { ABILITY_ICON_URLS } from "../art/abilityIcons";
@@ -166,6 +171,38 @@ interface HarryingField {
   gfx: Graphics;
 }
 
+interface ChargedFissureArm {
+  pos: GridPos;
+  remaining: number;
+  delay: number;
+  dps: number;
+  duration: number;
+  slowDuration: number;
+  slowPotency: number;
+  gfx: Graphics;
+}
+
+interface FissureGroundField {
+  pos: GridPos;
+  remaining: number;
+  duration: number;
+  dps: number;
+  lastTick: number;
+  elapsed: number;
+  slowDuration: number;
+  slowPotency: number;
+  gfx: Graphics;
+}
+
+interface RockfallField {
+  pos: GridPos;
+  remaining: number;
+  delay: number;
+  damage: number;
+  friableBonus: number;
+  gfx: Graphics;
+}
+
 /** Один герой снизу, враги на сетке 4×4. Ближний ряд зачищен — остальные опускаются. */
 export class Battle {
   readonly app: Application;
@@ -219,6 +256,9 @@ export class Battle {
   private reactionRings: ReactionRingField[] = [];
   private chargedRings: ChargedRingField[] = [];
   private harryingFields: HarryingField[] = [];
+  private chargedFissureArms: ChargedFissureArm[] = [];
+  private fissureFields: FissureGroundField[] = [];
+  private rockfallFields: RockfallField[] = [];
   private allySummonSeq = 0;
   private readonly hud: BattleHudApi;
   private readonly background: Sprite;
@@ -454,6 +494,9 @@ export class Battle {
     this.clearReactionRings();
     this.clearChargedRings();
     this.clearHarryingFields();
+    this.clearChargedFissureArms();
+    this.clearFissureFields();
+    this.clearRockfallFields();
     this.app.ticker.remove(this.onTick);
     this.app.canvas.removeEventListener("pointerdown", this.onPointer);
     this.app.canvas.removeEventListener("pointermove", this.onPointerMove);
@@ -1257,8 +1300,10 @@ export class Battle {
     const hits =
       def.id === "flame_cone"
         ? dragonBreathCells(cell).map((h) => h.pos)
-        : def.id === "claw_sweep"
-          ? clawSweepCells(cell).map((h) => h.pos)
+        : def.id === "claw_sweep" || def.id === "stone_rampart"
+          ? (def.id === "stone_rampart" ? stoneRampartCells(cell) : clawSweepCells(cell)).map(
+              (h) => h.pos,
+            )
           : def.id === "boar_spirit"
             ? boarSpiritColumn(cell.col)
             : def.id === "squall"
@@ -1269,19 +1314,29 @@ export class Battle {
                   ? poisonBushCells(cell)
                   : def.id === "frost_breath"
                     ? frostBreathCells(cell)
-                    : def.id === "salt_wedge" || def.id === "skew_breach"
-                      ? (def.id === "skew_breach" ? skewBreachCells(cell) : saltWedgeCells(cell)).map(
-                          (h) => h.pos,
-                        )
+                    : def.id === "salt_wedge" || def.id === "skew_breach" || def.id === "fault_line"
+                      ? (def.id === "skew_breach"
+                          ? skewBreachCells(cell)
+                          : def.id === "fault_line"
+                            ? faultLineCells(cell)
+                            : saltWedgeCells(cell)
+                        ).map((h) => h.pos)
                       : def.id === "reaction_ring" || def.id === "charged_ring"
                         ? (def.id === "charged_ring" ? chargedRingCells(cell) : reactionRingCells(cell))
-                        : def.id === "rift_star"
-                          ? riftStarCells(cell)
-                          : def.id === "wind_pillar"
-                            ? windPillarCells(cell).map((h) => h.pos)
-                            : def.id === "harrying"
-                              ? harryingCells(cell)
-                              : [cell];
+                        : def.id === "charged_fissure"
+                          ? chargedFissureCells(cell)
+                          : def.id === "rockfall"
+                            ? rockfallCells(cell)
+                            : def.id === "rift_star"
+                              ? riftStarCells(cell)
+                              : def.id === "wind_pillar" || def.id === "stone_pillar"
+                                ? (def.id === "stone_pillar"
+                                    ? stonePillarCells(cell)
+                                    : windPillarCells(cell)
+                                  ).map((h) => h.pos)
+                                : def.id === "harrying"
+                                  ? harryingCells(cell)
+                                  : [cell];
     const centers = hits.map((pos) => {
       const c = this.cellCenter(pos);
       return { x: c.x, y: c.y, size: CELL - 6 };
@@ -1320,7 +1375,9 @@ export class Battle {
       def.id === "reaction_ring" ||
       def.id === "charged_ring" ||
       def.id === "rift_star" ||
-      def.id === "harrying"
+      def.id === "harrying" ||
+      def.id === "charged_fissure" ||
+      def.id === "rockfall"
     ) {
       const aim = this.aimCell(cell, clicked);
       if (!aim || this.unitAtCell(aim)) {
@@ -2496,6 +2553,225 @@ export class Battle {
         });
         break;
       }
+      case "granite_shell": {
+        const shieldAmt = def.effects?.shieldAmount ?? 60;
+        const shieldDur = def.effects?.shieldDuration ?? 6;
+        const hideDur = def.effects?.damageTakenReduceDuration ?? 6;
+        const hideMult = def.effects?.damageTakenReduceMult ?? 0.75;
+        caster.addStatus({
+          id: "shield",
+          kind: "shield",
+          remaining: shieldDur,
+          potency: shieldAmt,
+          sourceAbilityId: def.id,
+        });
+        caster.addStatus({
+          id: "granite_shell",
+          kind: "granite_shell",
+          remaining: hideDur,
+          potency: hideMult,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ГРАНИТ", ASPECT_COLOR.earth);
+        await this.vfx.graniteShell(caster.center.x, caster.center.y, caster.cardSize * 0.58);
+        break;
+      }
+      case "stone_spike": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const slowDur = def.effects?.slowDuration ?? 4;
+        const slowPot = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.3);
+        await this.vfx.stoneSpike(to.x, to.y, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          this.dealAbilityDamage(caster, clicked, def.damage, def);
+          clicked.addStatus({
+            id: "slow",
+            kind: "slow",
+            remaining: slowDur,
+            potency: slowPot,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "ШИП", ASPECT_COLOR.earth);
+        });
+        break;
+      }
+      case "fault_line": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = faultLineCells(aim);
+        const centers = hits.map((h) => ({
+          x: this.cellCenter(h.pos).x,
+          y: this.cellCenter(h.pos).y,
+          full: h.full,
+        }));
+        const secondaryRatio = def.effects?.zoneSecondaryRatio ?? 28 / 38;
+        const friableDur = def.effects?.friableDuration ?? 5;
+        await this.vfx.faultLine(this.cellCenter(aim), centers, CELL, () => {
+          for (const hit of hits) {
+            const u = this.unitAtCell(hit.pos);
+            if (!u) continue;
+            this.dealAbilityDamage(
+              caster,
+              u,
+              hit.full ? def.damage : def.damage * secondaryRatio,
+              def,
+            );
+            u.addStatus({
+              id: "friable",
+              kind: "friable",
+              remaining: friableDur,
+              potency: 1,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "РЫХЛОСТЬ", ASPECT_COLOR.earth);
+          }
+        });
+        break;
+      }
+      case "earth_tremor": {
+        const stunDur = def.effects?.stunDuration ?? 1.4;
+        const enemies = this.livingEnemies();
+        const centers = enemies.map((u) => ({ ...u.center }));
+        await this.vfx.earthTremor(from, centers, () => {
+          for (const u of this.livingEnemies()) {
+            this.dealAbilityDamage(caster, u, def.damage, def);
+            u.addStatus({
+              id: "stun",
+              kind: "stun",
+              remaining: stunDur,
+              potency: 1,
+              sourceAbilityId: def.id,
+            });
+            this.vfx.floatingText(u.center.x, u.center.y - 20, "СОТРЯСЕНИЕ", ASPECT_COLOR.earth);
+          }
+        });
+        break;
+      }
+      case "charged_fissure": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        this.spawnChargedFissure(aim, def);
+        const ring = chargedFissureCells(aim).map((pos) => this.cellCenter(pos));
+        await this.vfx.chargedFissureArm(this.cellCenter(aim), ring, CELL);
+        break;
+      }
+      case "crumble": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        const friableDur = def.effects?.friableDuration ?? 6;
+        await this.vfx.crumble(from, to, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          this.dealAbilityDamage(caster, clicked, def.damage, def);
+          clicked.addStatus({
+            id: "friable",
+            kind: "friable",
+            remaining: friableDur,
+            potency: 1,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "РЫХЛОСТЬ", ASPECT_COLOR.earth);
+        });
+        break;
+      }
+      case "stone_stance": {
+        const buffDur = def.effects?.atkBuffDuration ?? 6;
+        const buffPot = def.effects?.atkBuffPotency ?? 0.3;
+        const slowDur = def.effects?.slowDuration ?? 6;
+        const slowPot = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.25);
+        caster.addStatus({
+          id: "atk_buff",
+          kind: "atk_buff",
+          remaining: buffDur,
+          potency: buffPot,
+          sourceAbilityId: def.id,
+        });
+        caster.addStatus({
+          id: "slow",
+          kind: "slow",
+          remaining: slowDur,
+          potency: slowPot,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "СТОЙКА", ASPECT_COLOR.earth);
+        await this.vfx.stoneStance(caster.center.x, caster.center.y, caster.cardSize * 0.62);
+        break;
+      }
+      case "stone_rampart": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = stoneRampartCells(aim);
+        const centers = hits.map((h) => ({
+          x: this.cellCenter(h.pos).x,
+          y: this.cellCenter(h.pos).y,
+          full: h.full,
+        }));
+        const secondaryRatio = def.effects?.zoneSecondaryRatio ?? 28 / 40;
+        const stunDur = def.effects?.stunDuration ?? 1.2;
+        await this.vfx.stoneRampart(this.cellCenter(aim), centers, CELL, () => {
+          for (const hit of hits) {
+            const u = this.unitAtCell(hit.pos);
+            if (!u) continue;
+            this.dealAbilityDamage(
+              caster,
+              u,
+              hit.full ? def.damage : def.damage * secondaryRatio,
+              def,
+            );
+            if (hit.full) {
+              u.addStatus({
+                id: "stun",
+                kind: "stun",
+                remaining: stunDur,
+                potency: 1,
+                sourceAbilityId: def.id,
+              });
+              this.vfx.floatingText(u.center.x, u.center.y - 20, "ВАЛ", ASPECT_COLOR.earth);
+            }
+          }
+        });
+        break;
+      }
+      case "rockfall": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        this.spawnRockfall(aim, def);
+        const packs = rockfallCells(aim).map((pos) => this.cellCenter(pos));
+        await this.vfx.rockfallArm(this.cellCenter(aim), packs, CELL);
+        break;
+      }
+      case "stone_pillar": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = stonePillarCells(aim);
+        const centers = hits.map((h) => ({
+          x: this.cellCenter(h.pos).x,
+          y: this.cellCenter(h.pos).y,
+          full: h.full,
+        }));
+        const secondaryRatio = def.effects?.zoneSecondaryRatio ?? 24 / 36;
+        await this.vfx.stonePillar(centers, CELL);
+        for (const hit of hits) {
+          const u = this.unitAtCell(hit.pos);
+          if (!u) continue;
+          this.dealAbilityDamage(
+            caster,
+            u,
+            hit.full ? def.damage : def.damage * secondaryRatio,
+            def,
+          );
+        }
+        break;
+      }
       default:
         break;
     }
@@ -3112,6 +3388,272 @@ export class Battle {
     this.harryingFields = [];
   }
 
+  private spawnChargedFissure(pos: GridPos, def: AbilityDef): void {
+    const delay = def.effects?.fissureDelay ?? 1.5;
+    const dps = def.effects?.fissureDps ?? 7;
+    const duration = def.effects?.fissureDuration ?? 4;
+    const slowDuration = def.effects?.slowDuration ?? 4;
+    const slowPotency = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.2);
+    const existing = this.chargedFissureArms.find(
+      (f) => f.pos.col === pos.col && f.pos.row === pos.row,
+    );
+    if (existing) {
+      existing.remaining = delay;
+      existing.delay = delay;
+      existing.dps = dps;
+      existing.duration = duration;
+      existing.slowDuration = slowDuration;
+      existing.slowPotency = slowPotency;
+      return;
+    }
+    const gfx = new Graphics();
+    this.drawChargedFissureArmGfx(gfx, pos, 0);
+    this.telegraphLayer.addChild(gfx);
+    this.chargedFissureArms.push({
+      pos: { ...pos },
+      remaining: delay,
+      delay,
+      dps,
+      duration,
+      slowDuration,
+      slowPotency,
+      gfx,
+    });
+  }
+
+  private drawChargedFissureArmGfx(gfx: Graphics, origin: GridPos, progress: number): void {
+    gfx.clear();
+    const anchor = this.cellCenter(origin);
+    const cells = chargedFissureCells(origin);
+    const pulse = 0.55 + Math.sin(progress * Math.PI * 6) * 0.2;
+    gfx.circle(anchor.x, anchor.y, CELL * 0.16).stroke({
+      color: 0xc4a06a,
+      width: 2,
+      alpha: 0.45 + progress * 0.4,
+    });
+    for (const pos of cells) {
+      const c = this.cellCenter(pos);
+      gfx.ellipse(c.x, c.y + 4, CELL * 0.28, CELL * 0.16).stroke({
+        color: 0x8a6a3a,
+        width: 2,
+        alpha: (0.35 + progress * 0.5) * pulse,
+      });
+      gfx.moveTo(anchor.x, anchor.y).lineTo(c.x, c.y).stroke({
+        color: 0xc4a06a,
+        width: 1,
+        alpha: 0.2 + progress * 0.35,
+      });
+    }
+  }
+
+  private updateChargedFissureArms(dt: number): void {
+    if (!this.chargedFissureArms.length) return;
+    const keep: ChargedFissureArm[] = [];
+    for (const field of this.chargedFissureArms) {
+      field.remaining -= dt;
+      const progress = 1 - Math.max(0, field.remaining) / field.delay;
+      this.drawChargedFissureArmGfx(field.gfx, field.pos, progress);
+      if (field.remaining > 0) {
+        keep.push(field);
+        continue;
+      }
+      field.gfx.destroy();
+      const ring = chargedFissureCells(field.pos);
+      const centers = ring.map((pos) => this.cellCenter(pos));
+      const anchor = this.cellCenter(field.pos);
+      const dps = field.dps;
+      const duration = field.duration;
+      const slowDur = field.slowDuration;
+      const slowPot = field.slowPotency;
+      void this.vfx.chargedFissureDetonate(anchor, centers, CELL, () => {
+        for (const pos of ring) {
+          this.spawnFissureGround(pos, dps, duration, slowDur, slowPot);
+        }
+      });
+    }
+    this.chargedFissureArms = keep;
+  }
+
+  private clearChargedFissureArms(): void {
+    for (const field of this.chargedFissureArms) field.gfx.destroy();
+    this.chargedFissureArms = [];
+  }
+
+  private spawnFissureGround(
+    pos: GridPos,
+    dps: number,
+    duration: number,
+    slowDuration: number,
+    slowPotency: number,
+  ): void {
+    const existing = this.fissureFields.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = duration;
+      existing.duration = duration;
+      existing.dps = dps;
+      existing.elapsed = 0;
+      existing.lastTick = -1;
+      existing.slowDuration = slowDuration;
+      existing.slowPotency = slowPotency;
+      this.fissureTick(existing);
+      existing.lastTick = 0;
+      return;
+    }
+    const c = this.cellCenter(pos);
+    const gfx = new Graphics();
+    this.drawFissureGroundGfx(gfx, c.x, c.y);
+    this.telegraphLayer.addChild(gfx);
+    const field: FissureGroundField = {
+      pos: { ...pos },
+      remaining: duration,
+      duration,
+      dps,
+      lastTick: -1,
+      elapsed: 0,
+      slowDuration,
+      slowPotency,
+      gfx,
+    };
+    this.fissureFields.push(field);
+    this.fissureTick(field);
+    field.lastTick = 0;
+  }
+
+  private drawFissureGroundGfx(gfx: Graphics, x: number, y: number): void {
+    gfx.clear();
+    gfx.ellipse(x, y + 6, CELL * 0.38, CELL * 0.22).fill({ color: 0x4a3218, alpha: 0.5 });
+    gfx.ellipse(x, y + 6, CELL * 0.38, CELL * 0.22).stroke({ color: 0xc4a06a, width: 2, alpha: 0.85 });
+    gfx.ellipse(x - 6, y + 2, CELL * 0.12, CELL * 0.07).fill({ color: 0x8a6a3a, alpha: 0.4 });
+  }
+
+  private fissureTick(field: FissureGroundField): void {
+    const u = this.unitAtCell(field.pos);
+    if (!u?.alive || u.team !== "enemy") return;
+    this.dealAbilityDamage(this.hero, u, field.dps, ABILITIES.charged_fissure);
+    u.addStatus({
+      id: "slow",
+      kind: "slow",
+      remaining: field.slowDuration,
+      potency: field.slowPotency,
+      sourceAbilityId: "charged_fissure",
+    });
+  }
+
+  private updateFissureFields(dt: number): void {
+    if (!this.fissureFields.length) return;
+    const keep: FissureGroundField[] = [];
+    for (const field of this.fissureFields) {
+      field.remaining -= dt;
+      field.elapsed += dt;
+      const tickIndex = Math.floor(field.elapsed);
+      if (tickIndex > field.lastTick) {
+        const upto = Math.min(field.duration - 1, tickIndex);
+        for (let t = field.lastTick + 1; t <= upto; t++) this.fissureTick(field);
+        field.lastTick = upto;
+      }
+      const c = this.cellCenter(field.pos);
+      const pulse = 0.9 + Math.sin(field.remaining * 6) * 0.1;
+      field.gfx.alpha = Math.min(1, field.remaining / 0.4) * pulse;
+      this.drawFissureGroundGfx(field.gfx, c.x, c.y);
+      if (field.remaining > 0) keep.push(field);
+      else field.gfx.destroy();
+    }
+    this.fissureFields = keep;
+  }
+
+  private clearFissureFields(): void {
+    for (const field of this.fissureFields) field.gfx.destroy();
+    this.fissureFields = [];
+  }
+
+  private spawnRockfall(pos: GridPos, def: AbilityDef): void {
+    const delay = def.effects?.reactionDelay ?? 1.8;
+    const damage = def.damage;
+    const friableBonus = def.effects?.rockfallFriableBonus ?? 12;
+    const existing = this.rockfallFields.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = delay;
+      existing.delay = delay;
+      existing.damage = damage;
+      existing.friableBonus = friableBonus;
+      return;
+    }
+    const gfx = new Graphics();
+    this.drawRockfallGfx(gfx, pos, 0);
+    this.telegraphLayer.addChild(gfx);
+    this.rockfallFields.push({
+      pos: { ...pos },
+      remaining: delay,
+      delay,
+      damage,
+      friableBonus,
+      gfx,
+    });
+  }
+
+  private drawRockfallGfx(gfx: Graphics, origin: GridPos, progress: number): void {
+    gfx.clear();
+    const anchor = this.cellCenter(origin);
+    const cells = rockfallCells(origin);
+    const pulse = 0.55 + Math.sin(progress * Math.PI * 6) * 0.2;
+    gfx.circle(anchor.x, anchor.y, CELL * 0.14).stroke({
+      color: 0xc4a06a,
+      width: 2,
+      alpha: 0.4 + progress * 0.4,
+    });
+    for (const pos of cells) {
+      const c = this.cellCenter(pos);
+      gfx.ellipse(c.x, c.y - 10, CELL * 0.22, CELL * 0.14).stroke({
+        color: 0x8a6a3a,
+        width: 2,
+        alpha: (0.35 + progress * 0.5) * pulse,
+      });
+      gfx.moveTo(anchor.x, anchor.y).lineTo(c.x, c.y).stroke({
+        color: 0xc4a06a,
+        width: 1,
+        alpha: 0.18 + progress * 0.3,
+      });
+    }
+  }
+
+  private updateRockfallFields(dt: number): void {
+    if (!this.rockfallFields.length) return;
+    const keep: RockfallField[] = [];
+    for (const field of this.rockfallFields) {
+      field.remaining -= dt;
+      const progress = 1 - Math.max(0, field.remaining) / field.delay;
+      this.drawRockfallGfx(field.gfx, field.pos, progress);
+      if (field.remaining > 0) {
+        keep.push(field);
+        continue;
+      }
+      field.gfx.destroy();
+      const packs = rockfallCells(field.pos);
+      const centers = packs.map((pos) => this.cellCenter(pos));
+      const anchor = this.cellCenter(field.pos);
+      const damage = field.damage;
+      const bonus = field.friableBonus;
+      void this.vfx.rockfallDetonate(anchor, centers, CELL, () => {
+        for (const pos of packs) {
+          const u = this.unitAtCell(pos);
+          if (!u) continue;
+          let dmg = damage;
+          if (u.hasStatus("friable")) {
+            dmg += bonus;
+            this.vfx.floatingText(u.center.x, u.center.y - 28, "РЫХЛОСТЬ", ASPECT_COLOR.earth);
+          }
+          this.dealAbilityDamage(this.hero, u, dmg, ABILITIES.rockfall);
+        }
+      });
+    }
+    this.rockfallFields = keep;
+  }
+
+  private clearRockfallFields(): void {
+    for (const field of this.rockfallFields) field.gfx.destroy();
+    this.rockfallFields = [];
+  }
+
   private aimCell(cell: GridPos | null, clicked: Unit | null): GridPos | null {
     if (cell) return { ...cell };
     if (clicked) return { ...clicked.pos };
@@ -3363,6 +3905,13 @@ export class Battle {
     if (def?.aspect === "arcane") {
       const overheat = attacker.statuses.find((s) => s.kind === "mana_overheat");
       if (overheat) packetBase = base * (1 + overheat.potency);
+    }
+    if (def?.aspect === "earth" && target.hasStatus("friable")) {
+      const amp =
+        ABILITIES.crumble?.effects?.friableDamageAmp ??
+        ABILITIES.fault_line?.effects?.friableDamageAmp ??
+        0.25;
+      packetBase *= 1 + amp;
     }
     const { dmg, crit } = this.scaleAbilityPacket(attacker, aspect, packetBase);
     const packet = this.abilityAttackPacket(def);
@@ -3703,6 +4252,9 @@ export class Battle {
     this.updateReactionRings(combatDt);
     this.updateChargedRings(combatDt);
     this.updateHarryingFields(combatDt);
+    this.updateChargedFissureArms(combatDt);
+    this.updateFissureFields(combatDt);
+    this.updateRockfallFields(combatDt);
     this.gcdRemaining = Math.max(0, this.gcdRemaining - combatDt);
     const potionCdBefore = this.potionCdRemaining;
     this.potionCdRemaining = Math.max(0, this.potionCdRemaining - combatDt);

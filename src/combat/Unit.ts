@@ -1076,6 +1076,8 @@ export class Unit {
     if (prey) m *= 1 + prey.potency;
     const exposed = this.statuses.find((s) => s.kind === "exposed");
     if (exposed) m *= 1 + exposed.potency;
+    const granite = this.statuses.find((s) => s.kind === "granite_shell");
+    if (granite) m *= granite.potency;
     if (!opts?.ignoreBeastHide) {
       const hide = this.statuses.find((s) => s.kind === "beast_hide");
       if (hide) m *= hide.potency;
@@ -1110,6 +1112,7 @@ export class Unit {
         s.kind === "prey_mark" ||
         s.kind === "reagent" ||
         s.kind === "rift_seal" ||
+        s.kind === "friable" ||
         isDot
       ) {
         return true;

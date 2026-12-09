@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "rockfall",
   name: "Обвал",
   aspectId: "earth",
-  status: "черновик",
+  status: "одобрено",
   icon: "rockfall.png",
   hook:
     "зона: две пачки по 2 клетки с пропуском через пустой клик; через 1.8 с по 30 земли; по рыхлости +12",
@@ -37,6 +37,17 @@ const def: AbilityCatalogDef = {
       "A - через 1.8 с: 30 земли (+12 при рыхлости), (dcol -1, drow -1) и (dcol 0, drow -1)",
       "B - через 1.8 с: 30 земли (+12 при рыхлости), (dcol -1, drow +1) и (dcol 0, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "earth",
+    glyph: "▾",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      reactionDelay: 1.8,
+      rockfallFriableBonus: 12,
+    },
   },
 };
 

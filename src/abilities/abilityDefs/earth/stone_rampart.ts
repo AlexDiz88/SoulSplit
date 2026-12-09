@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "stone_rampart",
   name: "Каменный вал",
   aspectId: "earth",
-  status: "черновик",
+  status: "одобрено",
   icon: "stone_rampart.png",
   hook: "зона: ряд из 3 клеток, 40 в клике + оглушение 1.2 с, по 28 на соседях",
   description:
@@ -33,6 +33,17 @@ const def: AbilityCatalogDef = {
       "`X` - точка клика, 40 урона + оглушение 1.2 с, (dcol 0, drow 0)",
       "A - 28 урона, (dcol -1, drow 0) и (dcol +1, drow 0)",
     ],
+  },
+  combat: {
+    aspect: "earth",
+    glyph: "▓",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      zoneSecondaryRatio: 28 / 40,
+      stunDuration: 1.2,
+    },
   },
 };
 

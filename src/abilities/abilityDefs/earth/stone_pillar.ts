@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "stone_pillar",
   name: "Каменный столб",
   aspectId: "earth",
-  status: "черновик",
+  status: "одобрено",
   icon: "stone_pillar.png",
   hook: "зона: столбец через клик, каст 1.5 с: 36 в клике, по 24 на трёх клетках столбца",
   description:
@@ -35,6 +35,17 @@ const def: AbilityCatalogDef = {
       "`X` - точка клика, 36 урона, (dcol 0, drow 0)",
       "A - 24 урона на остальных клетках того же столбца",
     ],
+  },
+  combat: {
+    aspect: "earth",
+    glyph: "┃",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      castTime: 1.5,
+      zoneSecondaryRatio: 24 / 36,
+    },
   },
 };
 

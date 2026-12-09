@@ -58,6 +58,16 @@ import rendingWoundIconUrl from "../../assets/art/skills/rending_wound.png";
 import frenzyIconUrl from "../../assets/art/skills/frenzy.png";
 import wolfSpiritIconUrl from "../../assets/art/skills/wolf_spirit.png";
 import harryingIconUrl from "../../assets/art/skills/harrying.png";
+import graniteShellIconUrl from "../../assets/art/skills/granite_shell.png";
+import stoneSpikeIconUrl from "../../assets/art/skills/stone_spike.png";
+import faultLineIconUrl from "../../assets/art/skills/fault_line.png";
+import earthTremorIconUrl from "../../assets/art/skills/earth_tremor.png";
+import chargedFissureIconUrl from "../../assets/art/skills/charged_fissure.png";
+import crumbleIconUrl from "../../assets/art/skills/crumble.png";
+import stoneStanceIconUrl from "../../assets/art/skills/stone_stance.png";
+import stoneRampartIconUrl from "../../assets/art/skills/stone_rampart.png";
+import rockfallIconUrl from "../../assets/art/skills/rockfall.png";
+import stonePillarIconUrl from "../../assets/art/skills/stone_pillar.png";
 import type { AbilityId } from "../types";
 
 /** Круглый плейсхолдер пустого слота панели способностей. */
@@ -124,4 +134,14 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   frenzy: frenzyIconUrl,
   wolf_spirit: wolfSpiritIconUrl,
   harrying: harryingIconUrl,
+  granite_shell: graniteShellIconUrl,
+  stone_spike: stoneSpikeIconUrl,
+  fault_line: faultLineIconUrl,
+  earth_tremor: earthTremorIconUrl,
+  charged_fissure: chargedFissureIconUrl,
+  crumble: crumbleIconUrl,
+  stone_stance: stoneStanceIconUrl,
+  stone_rampart: stoneRampartIconUrl,
+  rockfall: rockfallIconUrl,
+  stone_pillar: stonePillarIconUrl,
 };

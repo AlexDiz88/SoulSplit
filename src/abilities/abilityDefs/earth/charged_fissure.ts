@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "charged_fissure",
   name: "Заряженный разлом",
   aspectId: "earth",
-  status: "черновик",
+  status: "одобрено",
   icon: "charged_fissure.png",
   hook: "клик пустой, ореол из 6 клеток: через 1.5 с 7/с земли 4 с на каждой",
   description:
@@ -36,6 +37,20 @@ const def: AbilityCatalogDef = {
       "все A - поле после задержки 1.5 с: 7/с земли 4 с + замедление, см. numbers",
       "A: (dcol -1, drow -2), (+1, -2), (-2, -1), (+2, -1), (-2, +1), (+2, +1)",
     ],
+  },
+  combat: {
+    aspect: "earth",
+    glyph: "⬡",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      fissureDelay: 1.5,
+      fissureDps: 7,
+      fissureDuration: 4,
+      slowDuration: 4,
+      slowPotency: attackSpeedReduceToSlowPotency(0.2),
+    },
   },
 };
 

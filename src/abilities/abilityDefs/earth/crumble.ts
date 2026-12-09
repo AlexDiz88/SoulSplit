@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "crumble",
   name: "Осыпание",
   aspectId: "earth",
-  status: "черновик",
+  status: "одобрено",
   icon: "crumble.png",
   hook: "22 урона земли + рыхлость 6 с: способности Земли по цели +25% урона",
   description:
@@ -21,6 +21,18 @@ const def: AbilityCatalogDef = {
     "рыхлость на 6 с: способности Земли по этой цели наносят на 25% больше урона",
   ],
   extra: "Рыхлость обновляется повторным Осыпанием или Линией разлома.",
+  zone: null,
+  combat: {
+    aspect: "earth",
+    glyph: "∴",
+    targetMode: "enemy",
+    range: "any",
+    reach: 4,
+    effects: {
+      friableDuration: 6,
+      friableDamageAmp: 0.25,
+    },
+  },
 };
 
 export default def;

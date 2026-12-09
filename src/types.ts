@@ -82,7 +82,17 @@ export type AbilityId =
   | "rending_wound"
   | "frenzy"
   | "wolf_spirit"
-  | "harrying";
+  | "harrying"
+  | "granite_shell"
+  | "stone_spike"
+  | "fault_line"
+  | "earth_tremor"
+  | "charged_fissure"
+  | "crumble"
+  | "stone_stance"
+  | "stone_rampart"
+  | "rockfall"
+  | "stone_pillar";
 
 /** enemy - нужна живая цель-враг; cell - одна клетка (можно пустая); zone - форма из клеток; all_enemies - мгновенно по всем; passive - не кастуется. */
 export type TargetMode =
@@ -131,7 +141,9 @@ export interface StatusEffect {
     | "rift_seal"
     | "mana_overheat"
     | "wind_cloak"
-    | "exposed";
+    | "exposed"
+    | "friable"
+    | "granite_shell";
   remaining: number;
   potency: number;
   /** Способность-источник (для DoT / регена на экране статистики). */
@@ -224,6 +236,16 @@ export interface AbilityEffects {
   summonReach?: number;
   /** Травля: доп. урон по цели с меткой добычи. */
   harryingPreyBonus?: number;
+  /** Рыхлость: длительность метки Земли. */
+  friableDuration?: number;
+  /** Рыхлость: прибавка к урону способностей Земли (0.25 → +25%). */
+  friableDamageAmp?: number;
+  /** Обвал: доп. урон по цели с рыхлостью. */
+  rockfallFriableBonus?: number;
+  /** Заряженный разлом: задержка до срыва / DPS поля / длительность поля. */
+  fissureDelay?: number;
+  fissureDps?: number;
+  fissureDuration?: number;
   poisonPerSec?: number;
   poisonDuration?: number;
   /** Кислота (DoT алхимии), урон/с. */

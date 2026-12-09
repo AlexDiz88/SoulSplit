@@ -146,6 +146,70 @@ export function harryingCells(origin: GridPos): GridPos[] {
   return poisonBushCells(origin);
 }
 
+/** Линия разлома: клик + две клетки (другой клин, чем соляной). */
+export function faultLineCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  const deltas = [
+    { col: 0, row: 0, full: true },
+    { col: 1, row: -2, full: false },
+    { col: -1, row: -1, full: false },
+  ];
+  const out: { pos: GridPos; full: boolean }[] = [];
+  for (const d of deltas) {
+    const pos = { col: origin.col + d.col, row: origin.row + d.row };
+    if (inBounds(pos)) out.push({ pos, full: d.full });
+  }
+  return out;
+}
+
+/**
+ * Заряженный разлом: клик без урона, ореол из 6 клеток.
+ * (-1,-2), (+1,-2), (-2,-1), (+2,-1), (-2,+1), (+2,+1).
+ */
+export function chargedFissureCells(origin: GridPos): GridPos[] {
+  const deltas = [
+    { col: -1, row: -2 },
+    { col: 1, row: -2 },
+    { col: -2, row: -1 },
+    { col: 2, row: -1 },
+    { col: -2, row: 1 },
+    { col: 2, row: 1 },
+  ];
+  const out: GridPos[] = [];
+  for (const d of deltas) {
+    const p = { col: origin.col + d.col, row: origin.row + d.row };
+    if (inBounds(p)) out.push(p);
+  }
+  return out;
+}
+
+/** Каменный вал: клик + соседи слева/справа (как взмах когтей). */
+export function stoneRampartCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  return clawSweepCells(origin);
+}
+
+/**
+ * Обвал: клик без эффекта; A (-1,-1)/(0,-1); B (-1,+1)/(0,+1).
+ */
+export function rockfallCells(origin: GridPos): GridPos[] {
+  const deltas = [
+    { col: -1, row: -1 },
+    { col: 0, row: -1 },
+    { col: -1, row: 1 },
+    { col: 0, row: 1 },
+  ];
+  const out: GridPos[] = [];
+  for (const d of deltas) {
+    const p = { col: origin.col + d.col, row: origin.row + d.row };
+    if (inBounds(p)) out.push(p);
+  }
+  return out;
+}
+
+/** Каменный столб: весь столбец клика. */
+export function stonePillarCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  return windPillarCells(origin);
+}
+
 /** Ветряной столб: весь столбец клика; якорь - полный урон. */
 export function windPillarCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
   const out: { pos: GridPos; full: boolean }[] = [];

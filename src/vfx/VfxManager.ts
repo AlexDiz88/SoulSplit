@@ -49,6 +49,19 @@ import { playRendingWoundVfx } from "./premium/RendingWoundVfx";
 import { playFrenzyVfx } from "./premium/FrenzyVfx";
 import { playWolfSpiritVfx } from "./premium/WolfSpiritVfx";
 import { playHarryingArmVfx, playHarryingDetonateVfx } from "./premium/HarryingVfx";
+import { playGraniteShellVfx } from "./premium/GraniteShellVfx";
+import { playStoneSpikeVfx } from "./premium/StoneSpikeVfx";
+import { playFaultLineVfx } from "./premium/FaultLineVfx";
+import { playEarthTremorVfx } from "./premium/EarthTremorVfx";
+import {
+  playChargedFissureArmVfx,
+  playChargedFissureDetonateVfx,
+} from "./premium/ChargedFissureVfx";
+import { playCrumbleVfx } from "./premium/CrumbleVfx";
+import { playStoneStanceVfx } from "./premium/StoneStanceVfx";
+import { playStoneRampartVfx } from "./premium/StoneRampartVfx";
+import { playRockfallArmVfx, playRockfallDetonateVfx } from "./premium/RockfallVfx";
+import { playStonePillarVfx } from "./premium/StonePillarVfx";
 
 export class VfxManager {
   readonly layer = new Container();
@@ -696,6 +709,146 @@ export class VfxManager {
       cellSize,
       onDetonate,
       (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async graniteShell(x: number, y: number, radius?: number): Promise<void> {
+    await playGraniteShellVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async stoneSpike(x: number, y: number, onImpact?: () => void): Promise<void> {
+    await playStoneSpikeVfx(this.layer, this.tweens, x, y, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async faultLine(
+    origin: { x: number; y: number },
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playFaultLineVfx(
+      this.layer,
+      this.tweens,
+      origin,
+      cells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async earthTremor(
+    from: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playEarthTremorVfx(this.layer, this.tweens, from, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async chargedFissureArm(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playChargedFissureArmVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      ringCells,
+      cellSize,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async chargedFissureDetonate(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+    onDetonate?: () => void,
+  ): Promise<void> {
+    await playChargedFissureDetonateVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      ringCells,
+      cellSize,
+      onDetonate,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async crumble(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playCrumbleVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async stoneStance(x: number, y: number, radius?: number): Promise<void> {
+    await playStoneStanceVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async stoneRampart(
+    origin: { x: number; y: number },
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playStoneRampartVfx(
+      this.layer,
+      this.tweens,
+      origin,
+      cells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async rockfallArm(
+    anchor: { x: number; y: number },
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playRockfallArmVfx(this.layer, this.tweens, anchor, cells, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async rockfallDetonate(
+    anchor: { x: number; y: number },
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onDetonate?: () => void,
+  ): Promise<void> {
+    await playRockfallDetonateVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      cells,
+      cellSize,
+      onDetonate,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async stonePillar(
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playStonePillarVfx(this.layer, this.tweens, cells, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
     );
   }
 

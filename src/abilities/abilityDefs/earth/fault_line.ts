@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "fault_line",
   name: "Линия разлома",
   aspectId: "earth",
-  status: "черновик",
+  status: "одобрено",
   icon: "fault_line.png",
   hook: "клик + диагональный клин: 38 в клике, 28 на двух клетках клина + рыхлость 5 с",
   description:
@@ -34,6 +34,18 @@ const def: AbilityCatalogDef = {
       "A - 28 урона + рыхлость, (dcol +1, drow -2)",
       "B - 28 урона + рыхлость, (dcol -1, drow -1)",
     ],
+  },
+  combat: {
+    aspect: "earth",
+    glyph: "╱",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      zoneSecondaryRatio: 28 / 38,
+      friableDuration: 5,
+      friableDamageAmp: 0.25,
+    },
   },
 };
 

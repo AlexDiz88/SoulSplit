@@ -152,16 +152,16 @@
 | brittle_vial | alchemy | Хрупкая колба | Алхимия | цель | цель: 26 кислоты + метка Реагент 6 с (для Взрыва реагента / Кольца реакции) | одобрено | `src/abilities/abilityDefs/alchemy/brittle_vial.ts` |
 | reagent_burst | alchemy | Взрыв реагента | Алхимия | цель | цель: 24 кислоты; с Реагентом 48 и снятие метки; иначе при any_dot 40 | одобрено | `src/abilities/abilityDefs/alchemy/reagent_burst.ts` |
 | reaction_ring | alchemy | Кольцо реакции | Алхимия | зона | зона: клик пустой, кольцо 6 клеток; через 1.6 с 20 кислоты; по цели с Реагентом +14 и снятие метки | одобрено | `src/abilities/abilityDefs/alchemy/reaction_ring.ts` |
-| granite_shell | earth | Гранитная оболочка | Земля | на себя | щит 60 на 6 с + входящий урон героя -25% на 6 с, без урона | черновик | `src/abilities/abilityDefs/earth/granite_shell.ts` |
-| stone_spike | earth | Каменный шип | Земля | цель | 42 урона земли + скорость атаки цели -30% на 4 с | черновик | `src/abilities/abilityDefs/earth/stone_spike.ts` |
-| fault_line | earth | Линия разлома | Земля | зона | клик + диагональный клин 38/28/28 + рыхлость 5 с: Земля +25% по цели на клетке | черновик | `src/abilities/abilityDefs/earth/fault_line.ts` |
-| earth_tremor | earth | Сотрясение | Земля | все враги | каст 2.5 с, кд 14 с: 15 урона земли всем + оглушение 1.4 с | черновик | `src/abilities/abilityDefs/earth/earth_tremor.ts` |
-| charged_fissure | earth | Заряженный разлом | Земля | зона | клик пустой, ореол 6 клеток: задержка 1.5 с, 7/с земли 4 с + скорость атаки -20% | черновик | `src/abilities/abilityDefs/earth/charged_fissure.ts` |
-| crumble | earth | Осыпание | Земля | цель | 22 урона земли + рыхлость 6 с: способности Земли по цели +25% урона | черновик | `src/abilities/abilityDefs/earth/crumble.ts` |
-| stone_stance | earth | Каменная стойка | Земля | на себя | на себя 6 с: урон атаки +30%, скорость атаки -25% (tradeoff) | черновик | `src/abilities/abilityDefs/earth/stone_stance.ts` |
-| stone_rampart | earth | Каменный вал | Земля | зона | зона: ряд из 3 клеток, 40 в клике + оглушение 1.2 с, по 28 на соседях | черновик | `src/abilities/abilityDefs/earth/stone_rampart.ts` |
-| rockfall | earth | Обвал | Земля | зона | зона: две пачки по 2 клетки с пропуском через пустой клик; через 1.8 с по 30 земли; по рыхлости +12 | черновик | `src/abilities/abilityDefs/earth/rockfall.ts` |
-| stone_pillar | earth | Каменный столб | Земля | зона | зона: столбец через клик, каст 1.5 с: 36 в клике, по 24 на трёх клетках столбца | черновик | `src/abilities/abilityDefs/earth/stone_pillar.ts` |
+| granite_shell | earth | Гранитная оболочка | Земля | на себя | щит 60 на 6 с + входящий урон героя -25% на 6 с, без урона | одобрено | `src/abilities/abilityDefs/earth/granite_shell.ts` |
+| stone_spike | earth | Каменный шип | Земля | цель | 42 урона земли + скорость атаки цели -30% на 4 с | одобрено | `src/abilities/abilityDefs/earth/stone_spike.ts` |
+| fault_line | earth | Линия разлома | Земля | зона | клик + диагональный клин 38/28/28 + рыхлость 5 с: Земля +25% по цели на клетке | одобрено | `src/abilities/abilityDefs/earth/fault_line.ts` |
+| earth_tremor | earth | Сотрясение | Земля | все враги | каст 2.5 с, кд 14 с: 15 урона земли всем + оглушение 1.4 с | одобрено | `src/abilities/abilityDefs/earth/earth_tremor.ts` |
+| charged_fissure | earth | Заряженный разлом | Земля | зона | клик пустой, ореол 6 клеток: задержка 1.5 с, 7/с земли 4 с + скорость атаки -20% | одобрено | `src/abilities/abilityDefs/earth/charged_fissure.ts` |
+| crumble | earth | Осыпание | Земля | цель | 22 урона земли + рыхлость 6 с: способности Земли по цели +25% урона | одобрено | `src/abilities/abilityDefs/earth/crumble.ts` |
+| stone_stance | earth | Каменная стойка | Земля | на себя | на себя 6 с: урон атаки +30%, скорость атаки -25% (tradeoff) | одобрено | `src/abilities/abilityDefs/earth/stone_stance.ts` |
+| stone_rampart | earth | Каменный вал | Земля | зона | зона: ряд из 3 клеток, 40 в клике + оглушение 1.2 с, по 28 на соседях | одобрено | `src/abilities/abilityDefs/earth/stone_rampart.ts` |
+| rockfall | earth | Обвал | Земля | зона | зона: две пачки по 2 клетки с пропуском через пустой клик; через 1.8 с по 30 земли; по рыхлости +12 | одобрено | `src/abilities/abilityDefs/earth/rockfall.ts` |
+| stone_pillar | earth | Каменный столб | Земля | зона | зона: столбец через клик, каст 1.5 с: 36 в клике, по 24 на трёх клетках столбца | одобрено | `src/abilities/abilityDefs/earth/stone_pillar.ts` |
 | bone_servant | necromancy | Костяной слуга | Некромантия | на себя | призыв костяного прислужника в слот слева/справа от героя, кд 14 с, до 2 слотов | черновик | `src/abilities/abilityDefs/necromancy/bone_servant.ts` |
 | life_siphon | necromancy | Вытягивание жизни | Некромантия | цель | канал 2.5 с: 5×8 смерти каждые 0.5 с + лечение героя 50% за тик | черновик | `src/abilities/abilityDefs/necromancy/life_siphon.ts` |
 | grave_dust | necromancy | Погребальная пыль | Некромантия | зона | клик пустой, шахматный узор: разложение 8/с на 4 с на четырёх клетках вокруг | черновик | `src/abilities/abilityDefs/necromancy/grave_dust.ts` |

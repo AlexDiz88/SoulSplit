@@ -160,4 +160,19 @@ export const TEX = {
       { t: 0.75, color: "rgba(150, 200, 220, 0.35)" },
       { t: 1, color: "rgba(80, 130, 160, 0)" },
     ]),
+  earthGlow: () =>
+    glowTexture("earthGlow", 128, [
+      { t: 0, color: "rgba(255, 230, 180, 1)" },
+      { t: 0.22, color: "rgba(200, 150, 80, 0.9)" },
+      { t: 0.55, color: "rgba(140, 100, 50, 0.45)" },
+      { t: 0.85, color: "rgba(70, 45, 20, 0.18)" },
+      { t: 1, color: "rgba(20, 10, 0, 0)" },
+    ]),
+  earthCore: () =>
+    glowTexture("earthCore", 64, [
+      { t: 0, color: "rgba(255, 245, 210, 1)" },
+      { t: 0.35, color: "rgba(220, 180, 110, 0.95)" },
+      { t: 0.75, color: "rgba(150, 110, 55, 0.4)" },
+      { t: 1, color: "rgba(80, 50, 20, 0)" },
+    ]),
 };
