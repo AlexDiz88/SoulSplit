@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "umbral_harvest",
   name: "Теневая жатва",
   aspectId: "dark",
-  status: "черновик",
+  status: "одобрено",
   icon: "umbral_harvest.png",
   hook: "цель: 30 тьмы + лечение героя 15",
   description:
@@ -21,6 +21,16 @@ const def: AbilityCatalogDef = {
     "герой восстанавливает 15 здоровья",
   ],
   zone: null,
+  combat: {
+    aspect: "dark",
+    glyph: "☾",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    damageChannel: "magical",
+    attackRange: "ranged",
+    effects: { healAmount: 15 },
+  },
 };
 
 export default def;

@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "will_strike",
   name: "Удар воли",
   aspectId: "mind",
-  status: "черновик",
+  status: "одобрено",
   icon: "will_strike.png",
   hook: "цель: 30 разума + оглушение воли 1.5 с (блок действий); по Печати воли +10 и оглушение 2.2 с",
   description:
@@ -22,6 +22,18 @@ const def: AbilityCatalogDef = {
     "если на цели Печать воли: дополнительно 10 урона разума и оглушение 2.2 с (метка не снимается)",
   ],
   zone: null,
+  combat: {
+    aspect: "mind",
+    glyph: "✦",
+    targetMode: "cell",
+    range: "ranged",
+    reach: 4,
+    effects: {
+      stunDuration: 1.5,
+      willSealBonusDamage: 10,
+      willSealStunDuration: 2.2,
+    },
+  },
 };
 
 export default def;

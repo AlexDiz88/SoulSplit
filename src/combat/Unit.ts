@@ -1080,6 +1080,10 @@ export class Unit {
     if (granite) m *= granite.potency;
     const carapace = this.statuses.find((s) => s.kind === "flame_carapace");
     if (carapace) m *= carapace.potency;
+    const bastion = this.statuses.find((s) => s.kind === "iron_bastion");
+    if (bastion) m *= bastion.potency;
+    const incorporeal = this.statuses.find((s) => s.kind === "incorporeal");
+    if (incorporeal) m *= incorporeal.potency;
     if (!opts?.ignoreBeastHide) {
       const hide = this.statuses.find((s) => s.kind === "beast_hide");
       if (hide) m *= hide.potency;
@@ -1119,11 +1123,69 @@ export class Unit {
         s.kind === "friable" ||
         s.kind === "taint_brand" ||
         s.kind === "mirage_seal" ||
+        s.kind === "shadow_mark" ||
+        s.kind === "gloom_seal" ||
         s.kind === "blood_brand" ||
         s.kind === "rot_seal" ||
         s.kind === "twin_bonds" ||
+        s.kind === "judgment_seal" ||
+        s.kind === "exposed" ||
+        s.kind === "will_seal" ||
+        s.kind === "silence" ||
+        s.kind === "fear" ||
+        s.kind === "charm" ||
         isDot
       ) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** Снимает один дебафф (первый по списку статусов). */
+  clearFirstDebuff(opts?: { includeDot?: boolean }): boolean {
+    const includeDot = opts?.includeDot ?? true;
+    for (const s of this.statuses) {
+      const isDot =
+        s.kind === "bleed" ||
+        s.kind === "burn" ||
+        s.kind === "poison" ||
+        s.kind === "acid" ||
+        s.kind === "unstable" ||
+        s.kind === "decay" ||
+        s.kind === "blight" ||
+        (s.kind === "freeze" && s.potency > 0);
+      if (isDot && !includeDot) continue;
+      if (
+        s.kind === "stun" ||
+        s.kind === "root" ||
+        s.kind === "freeze" ||
+        s.kind === "chill" ||
+        s.kind === "fragile" ||
+        s.kind === "atk_debuff" ||
+        s.kind === "slow" ||
+        s.kind === "blind" ||
+        s.kind === "prey_mark" ||
+        s.kind === "reagent" ||
+        s.kind === "rift_seal" ||
+        s.kind === "friable" ||
+        s.kind === "taint_brand" ||
+        s.kind === "mirage_seal" ||
+        s.kind === "shadow_mark" ||
+        s.kind === "gloom_seal" ||
+        s.kind === "blood_brand" ||
+        s.kind === "rot_seal" ||
+        s.kind === "twin_bonds" ||
+        s.kind === "judgment_seal" ||
+        s.kind === "exposed" ||
+        s.kind === "will_seal" ||
+        s.kind === "silence" ||
+        s.kind === "fear" ||
+        s.kind === "charm" ||
+        s.kind === "next_auto_miss" ||
+        isDot
+      ) {
+        this.clearStatus(s.kind);
         return true;
       }
     }
@@ -1194,11 +1256,23 @@ export class Unit {
       isRiposte: opts?.isRiposte,
     };
 
+    let blockChanceBonus = 0;
+    if (this.hasStatus("iron_bastion")) {
+      blockChanceBonus = ABILITIES.iron_bastion?.effects?.blockChanceBonus ?? 25;
+    }
+    let evasionBonus = 0;
+    if (this.hasStatus("shadow_veil") && packet.channel === "physical" && !packet.isDot) {
+      const veil = this.statuses.find((s) => s.kind === "shadow_veil");
+      evasionBonus = (veil?.potency ?? ABILITIES.shadow_veil?.effects?.shadowVeilEvasionBonus ?? 0.35) * 100;
+    }
+
     const outcome = resolveAvoidance({
       sheet: this.sheet,
       blockActive: this.blockActive,
       parryActive: this.parryActive,
       packet,
+      blockChanceBonus,
+      evasionBonus,
     });
 
     if (outcome === "parried" || outcome === "evaded") {
@@ -1280,22 +1354,39 @@ export class Unit {
   /** Фактически восстановленное HP (с учётом потолка). */
   heal(amount: number): number {
     if (!this.alive || amount <= 0) return 0;
+    const suppress = this.statuses.find((s) => s.kind === "wound_suppress");
+    let incoming = amount;
+    if (suppress) incoming = amount * (1 - suppress.potency);
+    if (incoming <= 0) return 0;
     const before = this.hp;
-    this.hp = Math.min(this.stats.maxHp, this.hp + amount);
+    this.hp = Math.min(this.stats.maxHp, this.hp + incoming);
     this.redraw();
     return this.hp - before;
   }
 
   addStatus(status: StatusEffect): void {
-    const existing = this.statuses.find((s) => s.kind === status.kind);
+    let next = { ...status };
+    const isControl =
+      next.kind === "stun" ||
+      next.kind === "freeze" ||
+      next.kind === "root" ||
+      next.kind === "fear" ||
+      next.kind === "silence" ||
+      next.kind === "charm";
+    if (isControl && this.hasStatus("mind_ward")) {
+      next.remaining *= 0.5;
+      this.clearStatus("mind_ward");
+    }
+    const existing = this.statuses.find((s) => s.kind === next.kind);
     if (existing) {
-      if (status.potency >= existing.potency) {
-        existing.sourceAbilityId = status.sourceAbilityId ?? existing.sourceAbilityId;
+      if (next.potency >= existing.potency) {
+        existing.sourceAbilityId = next.sourceAbilityId ?? existing.sourceAbilityId;
       }
-      existing.remaining = Math.max(existing.remaining, status.remaining);
-      existing.potency = Math.max(existing.potency, status.potency);
+      existing.remaining = Math.max(existing.remaining, next.remaining);
+      existing.potency = Math.max(existing.potency, next.potency);
+      if (next.linkPartnerId) existing.linkPartnerId = next.linkPartnerId;
     } else {
-      this.statuses.push({ ...status });
+      this.statuses.push(next);
     }
     this.redraw();
   }
@@ -1309,6 +1400,52 @@ export class Unit {
     if (next.length === this.statuses.length) return;
     this.statuses = next;
     this.redraw();
+  }
+
+  /** Снимает один дебафф (включая DoT по умолчанию). */
+  clearOneDebuff(opts?: { includeDot?: boolean }): boolean {
+    const includeDot = opts?.includeDot ?? true;
+    for (let i = 0; i < this.statuses.length; i++) {
+      const s = this.statuses[i]!;
+      const isDot =
+        s.kind === "bleed" ||
+        s.kind === "burn" ||
+        s.kind === "poison" ||
+        s.kind === "acid" ||
+        s.kind === "unstable" ||
+        s.kind === "decay" ||
+        s.kind === "blight" ||
+        (s.kind === "freeze" && s.potency > 0);
+      if (isDot && !includeDot) continue;
+      if (
+        s.kind === "stun" ||
+        s.kind === "root" ||
+        s.kind === "freeze" ||
+        s.kind === "chill" ||
+        s.kind === "fragile" ||
+        s.kind === "atk_debuff" ||
+        s.kind === "slow" ||
+        s.kind === "blind" ||
+        s.kind === "prey_mark" ||
+        s.kind === "reagent" ||
+        s.kind === "rift_seal" ||
+        s.kind === "friable" ||
+        s.kind === "taint_brand" ||
+        s.kind === "mirage_seal" ||
+        s.kind === "gloom_seal" ||
+        s.kind === "blood_brand" ||
+        s.kind === "rot_seal" ||
+        s.kind === "twin_bonds" ||
+        s.kind === "frost_brand" ||
+        s.kind === "heat_brand" ||
+        isDot
+      ) {
+        this.statuses.splice(i, 1);
+        this.redraw();
+        return true;
+      }
+    }
+    return false;
   }
 
   atkMultiplier(): number {

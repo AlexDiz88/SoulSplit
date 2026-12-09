@@ -117,6 +117,10 @@ export interface AvoidanceContext {
   parryActive: boolean;
   packet: AttackPacket;
   rng?: () => number;
+  /** Временный бонус к шансу блока (бастион и т.п.). */
+  blockChanceBonus?: number;
+  /** Временный бонус к уклонению (теневая завеса и т.п.), процентные пункты. */
+  evasionBonus?: number;
 }
 
 /**
@@ -131,8 +135,12 @@ export function resolveAvoidance(ctx: AvoidanceContext): AvoidanceOutcome {
   if (!packet.isRiposte && ctx.parryActive && packet.range === "melee") {
     if (rollChanceStat(sheet, "parryChance", rng)) return "parried";
   }
-  if (rollChanceStat(sheet, "evasion", rng)) return "evaded";
-  if (ctx.blockActive && rollChanceStat(sheet, "blockChance", rng)) return "blocked";
+  const evadePct = clampChance(getStat(sheet, "evasion") + (ctx.evasionBonus ?? 0));
+  if (rng() * 100 < evadePct) return "evaded";
+  if (ctx.blockActive) {
+    const blockPct = clampChance(getStat(sheet, "blockChance") + (ctx.blockChanceBonus ?? 0));
+    if (rng() * 100 < blockPct) return "blocked";
+  }
   return "none";
 }
 

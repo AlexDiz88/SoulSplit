@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "mind_ward",
   name: "Щит рассудка",
   aspectId: "mind",
-  status: "черновик",
+  status: "одобрено",
   icon: "mind_ward.png",
   hook: "на себя: щит 55 на 6 с; первый контроль по герою короче на 50%",
   description:
@@ -22,6 +22,18 @@ const def: AbilityCatalogDef = {
     "без урона по врагам",
   ],
   zone: null,
+  combat: {
+    aspect: "mind",
+    glyph: "⛨",
+    targetMode: "ally",
+    range: "any",
+    reach: 0,
+    effects: {
+      shieldAmount: 55,
+      shieldDuration: 6,
+      mindWardDuration: 6,
+    },
+  },
 };
 
 export default def;

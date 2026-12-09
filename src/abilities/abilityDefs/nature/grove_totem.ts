@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "grove_totem",
   name: "Тотем рощи",
   aspectId: "nature",
-  status: "черновик",
+  status: "одобрено",
   icon: "grove_totem.png",
   hook: "зона: тотем на клетке клика 6 с; каждые 1.5 с 12 природы на клике и 4 ортогоналях",
   description:
@@ -35,6 +35,17 @@ const def: AbilityCatalogDef = {
       "X - клик, тотем и импульс 12 урона природы, (dcol 0, drow 0)",
       "A - импульс 12: (0, -1), (-1, 0), (+1, 0), (0, +1)",
     ],
+  },
+  combat: {
+    aspect: "nature",
+    glyph: "🪵",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      totemDuration: 6,
+      totemInterval: 1.5,
+    },
   },
 };
 

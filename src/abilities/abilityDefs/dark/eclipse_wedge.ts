@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "eclipse_wedge",
   name: "Клин затмения",
   aspectId: "dark",
-  status: "черновик",
+  status: "одобрено",
   icon: "eclipse_wedge.png",
   hook: "зона: клин 3 клетки от клика вдаль; 28/18/18 тьмы; по Печати мрака +8",
   description:
@@ -35,6 +35,19 @@ const def: AbilityCatalogDef = {
       "B - 18 урона, (dcol -1, drow -1)",
       "C - 18 урона, (dcol +1, drow -1)",
     ],
+  },
+  combat: {
+    aspect: "dark",
+    glyph: "⟋",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    damageChannel: "magical",
+    attackRange: "ranged",
+    effects: {
+      zoneSecondaryRatio: 18 / 28,
+      eclipseWedgeSealBonus: 8,
+    },
   },
 };
 

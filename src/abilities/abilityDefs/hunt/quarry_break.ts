@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "quarry_break",
   name: "Срыв добычи",
   aspectId: "hunt",
-  status: "черновик",
+  status: "одобрено",
   icon: "quarry_break.png",
   hook: "цель: 26 физ; с Меткой охотника 52 и снятие метки",
   description:
@@ -21,6 +21,16 @@ const def: AbilityCatalogDef = {
     "если на цели Метка охотника: 52 физического урона и метка снимается",
   ],
   zone: null,
+  combat: {
+    aspect: "hunt",
+    glyph: "✧",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    damageChannel: "physical",
+    attackRange: "ranged",
+    effects: { hunterMarkMarkedDamage: 52 },
+  },
 };
 
 export default def;

@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "skew_hail",
   name: "Косой град",
   aspectId: "hunt",
-  status: "черновик",
+  status: "одобрено",
   icon: "skew_hail.png",
   hook: "зона: диагональ 3 клетки через клик; 22 физ; по Метке охотника +8",
   description:
@@ -34,6 +34,16 @@ const def: AbilityCatalogDef = {
       "A - эффект, (dcol -1, drow -1)",
       "B - эффект, (dcol +1, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "hunt",
+    glyph: "〰",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    damageChannel: "physical",
+    attackRange: "ranged",
+    effects: { hunterMarkBonus: 8 },
   },
 };
 

@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "steel_snare",
   name: "Стальной капкан",
   aspectId: "hunt",
-  status: "черновик",
+  status: "одобрено",
   icon: "steel_snare.png",
   hook: "зона: клик - капкан 10 с; при входе врага 28 физ + обездвиживание 1.5 с, капкан сгорает",
   description:
@@ -32,6 +32,19 @@ const def: AbilityCatalogDef = {
       [".", ".", ".", "."],
     ],
     notes: ["X - точка клика: установка капкана, (dcol 0, drow 0)"],
+  },
+  combat: {
+    aspect: "hunt",
+    glyph: "⬡",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    damageChannel: "physical",
+    attackRange: "ranged",
+    effects: {
+      trapDuration: 10,
+      rootDuration: 1.5,
+    },
   },
 };
 

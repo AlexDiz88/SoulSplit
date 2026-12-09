@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "oblivion_field",
   name: "Поле забытья",
   aspectId: "mind",
-  status: "черновик",
+  status: "одобрено",
   icon: "oblivion_field.png",
   hook: "зона: клик пустой, шахматный узор 4 клеток; поле 5 с: молчание, пока враг на клетке",
   description:
@@ -36,6 +36,14 @@ const def: AbilityCatalogDef = {
       "`+` - точка клика, без эффекта, (dcol 0, drow 0)",
       "A - поле молчания: (dcol -1, drow -1), (+1, -1), (+2, 0), (-1, +1)",
     ],
+  },
+  combat: {
+    aspect: "mind",
+    glyph: "▦",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: { oblivionFieldDuration: 5 },
   },
 };
 

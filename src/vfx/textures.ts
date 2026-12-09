@@ -250,4 +250,79 @@ export const TEX = {
       { t: 0.75, color: "rgba(165, 100, 220, 0.4)" },
       { t: 1, color: "rgba(100, 50, 160, 0)" },
     ]),
+  natureGlow: () =>
+    glowTexture("natureGlow", 128, [
+      { t: 0, color: "rgba(220, 255, 200, 1)" },
+      { t: 0.22, color: "rgba(106, 170, 98, 0.92)" },
+      { t: 0.55, color: "rgba(70, 130, 65, 0.45)" },
+      { t: 0.85, color: "rgba(35, 70, 30, 0.18)" },
+      { t: 1, color: "rgba(10, 25, 8, 0)" },
+    ]),
+  natureCore: () =>
+    glowTexture("natureCore", 64, [
+      { t: 0, color: "rgba(255, 255, 240, 1)" },
+      { t: 0.35, color: "rgba(180, 230, 160, 0.95)" },
+      { t: 0.75, color: "rgba(100, 170, 90, 0.4)" },
+      { t: 1, color: "rgba(40, 80, 35, 0)" },
+    ]),
+  lightGlow: () =>
+    glowTexture("lightGlow", 128, [
+      { t: 0, color: "rgba(255, 252, 235, 1)" },
+      { t: 0.2, color: "rgba(240, 226, 176, 0.95)" },
+      { t: 0.5, color: "rgba(220, 200, 140, 0.45)" },
+      { t: 0.85, color: "rgba(160, 140, 80, 0.16)" },
+      { t: 1, color: "rgba(60, 50, 20, 0)" },
+    ]),
+  lightCore: () =>
+    glowTexture("lightCore", 64, [
+      { t: 0, color: "rgba(255, 255, 255, 1)" },
+      { t: 0.3, color: "rgba(250, 240, 210, 0.95)" },
+      { t: 0.7, color: "rgba(230, 210, 150, 0.4)" },
+      { t: 1, color: "rgba(120, 100, 50, 0)" },
+    ]),
+  darkGlow: () =>
+    glowTexture("darkGlow", 128, [
+      { t: 0, color: "rgba(236, 226, 255, 1)" },
+      { t: 0.22, color: "rgba(138, 116, 176, 0.92)" },
+      { t: 0.55, color: "rgba(90, 70, 130, 0.45)" },
+      { t: 0.85, color: "rgba(45, 30, 70, 0.18)" },
+      { t: 1, color: "rgba(12, 8, 24, 0)" },
+    ]),
+  darkCore: () =>
+    glowTexture("darkCore", 64, [
+      { t: 0, color: "rgba(255, 255, 255, 1)" },
+      { t: 0.35, color: "rgba(200, 180, 230, 0.95)" },
+      { t: 0.75, color: "rgba(138, 116, 176, 0.4)" },
+      { t: 1, color: "rgba(70, 50, 110, 0)" },
+    ]),
+  huntGlow: () =>
+    glowTexture("huntGlow", 128, [
+      { t: 0, color: "rgba(240, 250, 210, 1)" },
+      { t: 0.22, color: "rgba(180, 210, 120, 0.92)" },
+      { t: 0.55, color: "rgba(130, 165, 80, 0.45)" },
+      { t: 0.85, color: "rgba(70, 95, 40, 0.18)" },
+      { t: 1, color: "rgba(20, 30, 10, 0)" },
+    ]),
+  huntCore: () =>
+    glowTexture("huntCore", 64, [
+      { t: 0, color: "rgba(255, 255, 240, 1)" },
+      { t: 0.35, color: "rgba(210, 235, 160, 0.95)" },
+      { t: 0.75, color: "rgba(150, 185, 90, 0.4)" },
+      { t: 1, color: "rgba(80, 110, 45, 0)" },
+    ]),
+  mindGlow: () =>
+    glowTexture("mindGlow", 128, [
+      { t: 0, color: "rgba(255, 240, 250, 1)" },
+      { t: 0.22, color: "rgba(224, 160, 196, 0.92)" },
+      { t: 0.55, color: "rgba(190, 110, 160, 0.45)" },
+      { t: 0.85, color: "rgba(120, 60, 100, 0.18)" },
+      { t: 1, color: "rgba(40, 10, 30, 0)" },
+    ]),
+  mindCore: () =>
+    glowTexture("mindCore", 64, [
+      { t: 0, color: "rgba(255, 255, 255, 1)" },
+      { t: 0.35, color: "rgba(245, 200, 230, 0.95)" },
+      { t: 0.75, color: "rgba(200, 120, 170, 0.4)" },
+      { t: 1, color: "rgba(120, 50, 100, 0)" },
+    ]),
 };

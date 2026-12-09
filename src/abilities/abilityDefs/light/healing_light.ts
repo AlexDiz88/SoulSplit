@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "healing_light",
   name: "Целительный свет",
   aspectId: "light",
-  status: "черновик",
+  status: "одобрено",
   icon: "healing_light.png",
   hook: "на себя: мгновенное лечение 52, без урона врагам",
   description:
@@ -21,6 +21,14 @@ const def: AbilityCatalogDef = {
     "без урона по врагам",
   ],
   zone: null,
+  combat: {
+    aspect: "light",
+    glyph: "+",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: { healAmount: 52 },
+  },
 };
 
 export default def;

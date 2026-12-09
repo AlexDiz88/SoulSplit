@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "martyr_oath",
   name: "Клятва мученика",
   aspectId: "light",
-  status: "черновик",
+  status: "одобрено",
   icon: "martyr_oath.png",
   hook: "на себя: 5 с лечение 12/с; входящий урон повышен на 15% (один пакет)",
   description:
@@ -23,6 +23,19 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Усиление и ослабление в одном пакете Клятвы мученика (одна иконка).",
   zone: null,
+  combat: {
+    aspect: "light",
+    glyph: "♥",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: {
+      regenPerSec: 12,
+      regenDuration: 5,
+      damageTakenAmpDuration: 5,
+      damageTakenAmpPotency: 0.15,
+    },
+  },
 };
 
 export default def;

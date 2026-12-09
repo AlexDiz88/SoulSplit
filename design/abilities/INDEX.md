@@ -38,35 +38,35 @@
 | twin_hearth | fire | Двойной очаг | Огонь | зона | зона: клик пустой, два очага через клетку слева и справа; по 34 огня сразу | одобрено | `src/abilities/abilityDefs/fire/twin_hearth.ts` |
 | heat_fall | fire | Падение жара | Огонь | зона | зона: одна клетка клика; каст 2 с, через 1 с после каста 62 огня; по клейму +12 | одобрено | `src/abilities/abilityDefs/fire/heat_fall.ts` |
 | hammer_throw | light | Бросок молота | Свет | цель | 45 урона + стан 2.2 с, только ближний ряд | одобрено | `src/abilities/abilityDefs/light/hammer_throw.ts` |
-| dawn_barrier | light | Барьер рассвета | Свет | на себя | щит 62 на 6 с + снимает один дебафф с героя, без урона по врагам | черновик | `src/abilities/abilityDefs/light/dawn_barrier.ts` |
-| sanctifying_ray | light | Освящающий луч | Свет | цель | 38 урона света по цели; +20, если на цели любой дебафф (any_debuff) | черновик | `src/abilities/abilityDefs/light/sanctifying_ray.ts` |
-| halo_ring | light | Кольцо сияния | Свет | зона | клик пустой, асимметричное кольцо: 24-30 урона света + ослепление -30% точности автоатак на 3 с | черновик | `src/abilities/abilityDefs/light/halo_ring.ts` |
-| solar_requiem | light | Солнечный реквием | Свет | все враги | каст 2.5 с, кд 14 с: 15 урона света всем + ослепление -35% точности автоатак на 3 с | черновик | `src/abilities/abilityDefs/light/solar_requiem.ts` |
-| judgment_seal | light | Печать суда | Свет | цель | без урона, печать на цели 6 с: следующая способность Света по ней +30% урона | черновик | `src/abilities/abilityDefs/light/judgment_seal.ts` |
-| healing_light | light | Целительный свет | Свет | на себя | на себя: мгновенное лечение 52, без урона врагам | черновик | `src/abilities/abilityDefs/light/healing_light.ts` |
-| radiant_pillar | light | Столб сияния | Свет | зона | зона: столбец 3 клетки через клик; 26 света + ослепление -30% точности автоатак на 3 с | черновик | `src/abilities/abilityDefs/light/radiant_pillar.ts` |
-| blight_smite | light | Кара скверны | Свет | цель | цель: 28 света; +22, если аспект цели смерть или тьма | черновик | `src/abilities/abilityDefs/light/blight_smite.ts` |
-| martyr_oath | light | Клятва мученика | Свет | на себя | на себя: 5 с лечение 12/с; входящий урон повышен на 15% (один пакет) | черновик | `src/abilities/abilityDefs/light/martyr_oath.ts` |
+| dawn_barrier | light | Барьер рассвета | Свет | на себя | щит 62 на 6 с + снимает один дебафф с героя, без урона по врагам | одобрено | `src/abilities/abilityDefs/light/dawn_barrier.ts` |
+| sanctifying_ray | light | Освящающий луч | Свет | цель | 38 урона света по цели; +20, если на цели любой дебафф (any_debuff) | одобрено | `src/abilities/abilityDefs/light/sanctifying_ray.ts` |
+| halo_ring | light | Кольцо сияния | Свет | зона | клик пустой, асимметричное кольцо: 24-30 урона света + ослепление -30% точности автоатак на 3 с | одобрено | `src/abilities/abilityDefs/light/halo_ring.ts` |
+| solar_requiem | light | Солнечный реквием | Свет | все враги | каст 2.5 с, кд 14 с: 15 урона света всем + ослепление -35% точности автоатак на 3 с | одобрено | `src/abilities/abilityDefs/light/solar_requiem.ts` |
+| judgment_seal | light | Печать суда | Свет | цель | без урона, печать на цели 6 с: следующая способность Света по ней +30% урона | одобрено | `src/abilities/abilityDefs/light/judgment_seal.ts` |
+| healing_light | light | Целительный свет | Свет | на себя | на себя: мгновенное лечение 52, без урона врагам | одобрено | `src/abilities/abilityDefs/light/healing_light.ts` |
+| radiant_pillar | light | Столб сияния | Свет | зона | зона: столбец 3 клетки через клик; 26 света + ослепление -30% точности автоатак на 3 с | одобрено | `src/abilities/abilityDefs/light/radiant_pillar.ts` |
+| blight_smite | light | Кара скверны | Свет | цель | цель: 28 света; +22, если аспект цели смерть или тьма | одобрено | `src/abilities/abilityDefs/light/blight_smite.ts` |
+| martyr_oath | light | Клятва мученика | Свет | на себя | на себя: 5 с лечение 12/с; входящий урон повышен на 15% (один пакет) | одобрено | `src/abilities/abilityDefs/light/martyr_oath.ts` |
 | titan_might | might | Мощь титана | Сила | на себя | урон атаки +35% на 5 с, без урона по врагам | одобрено | `src/abilities/abilityDefs/might/titan_might.ts` |
 | demoralizing_shout | might | Деморализующий крик | Сила | все враги | без урона, урон атаки всех врагов -30% на 5 с | одобрено | `src/abilities/abilityDefs/might/demoralizing_shout.ts` |
-| crushing_blow | might | Сокрушающий удар | Сила | цель | цель: 44 физич. + оглушение 1.8 с; только ближний ряд | черновик | `src/abilities/abilityDefs/might/crushing_blow.ts` |
-| shoulder_charge | might | Рывок плечом | Сила | цель | цель: 30 физич. + сдвиг цели на 1 шаг ближе к герою | черновик | `src/abilities/abilityDefs/might/shoulder_charge.ts` |
-| titan_stomp | might | Топот титана | Сила | зона | зона: ряд из 3 через клик; 24 физич. + оглушение 1.2 с в клике, по 18 на соседях | черновик | `src/abilities/abilityDefs/might/titan_stomp.ts` |
-| wound_suppress | might | Подавление ран | Сила | цель | цель: 20 физич. + получаемое лечение цели снижено на 50% на 6 с | черновик | `src/abilities/abilityDefs/might/wound_suppress.ts` |
-| iron_bastion | might | Глухой бастион | Сила | на себя | на себя: 6 с входящий урон -25%, шанс блока повышен на 25% | черновик | `src/abilities/abilityDefs/might/iron_bastion.ts` |
-| steel_mirror | might | Зеркало стали | Сила | на себя | на себя: 6 с; первая способность врага по герою: урон -40% и ответ 22 физич. | черновик | `src/abilities/abilityDefs/might/steel_mirror.ts` |
-| stunning_roar | might | Оглушающий рёв | Сила | все враги | все враги: каст 2.5 с, кд 14 с: 14 физич. всем + оглушение 1.2 с | черновик | `src/abilities/abilityDefs/might/stunning_roar.ts` |
-| line_break | might | Раскол строя | Сила | зона | зона: диагональ 3 клетки через клик; 32 физич. + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/might/line_break.ts` |
+| crushing_blow | might | Сокрушающий удар | Сила | цель | цель: 44 физич. + оглушение 1.8 с; только ближний ряд | одобрено | `src/abilities/abilityDefs/might/crushing_blow.ts` |
+| shoulder_charge | might | Рывок плечом | Сила | цель | цель: 30 физич. + сдвиг цели на 1 шаг ближе к герою | одобрено | `src/abilities/abilityDefs/might/shoulder_charge.ts` |
+| titan_stomp | might | Топот титана | Сила | зона | зона: ряд из 3 через клик; 24 физич. + оглушение 1.2 с в клике, по 18 на соседях | одобрено | `src/abilities/abilityDefs/might/titan_stomp.ts` |
+| wound_suppress | might | Подавление ран | Сила | цель | цель: 20 физич. + получаемое лечение цели снижено на 50% на 6 с | одобрено | `src/abilities/abilityDefs/might/wound_suppress.ts` |
+| iron_bastion | might | Глухой бастион | Сила | на себя | на себя: 6 с входящий урон -25%, шанс блока повышен на 25% | одобрено | `src/abilities/abilityDefs/might/iron_bastion.ts` |
+| steel_mirror | might | Зеркало стали | Сила | на себя | на себя: 6 с; первая способность врага по герою: урон -40% и ответ 22 физич. | одобрено | `src/abilities/abilityDefs/might/steel_mirror.ts` |
+| stunning_roar | might | Оглушающий рёв | Сила | все враги | все враги: каст 2.5 с, кд 14 с: 14 физич. всем + оглушение 1.2 с | одобрено | `src/abilities/abilityDefs/might/stunning_roar.ts` |
+| line_break | might | Раскол строя | Сила | зона | зона: диагональ 3 клетки через клик; 32 физич. + скорость атаки -25% на 3 с | одобрено | `src/abilities/abilityDefs/might/line_break.ts` |
 | sever_artery | stealth | Вскрыть артерию | Скрытность | цель | 18 урона + кровотечение 12/с на 5 с | одобрено | `src/abilities/abilityDefs/stealth/sever_artery.ts` |
 | shadow_strike | stealth | Теневой удар | Скрытность | цель | 55 урона + неуязвимость на время удара | одобрено | `src/abilities/abilityDefs/stealth/shadow_strike.ts` |
-| shadow_mark | stealth | Метка тени | Скрытность | цель | цель: без урона, метка 6 с: усиливает Удар в спину / Тихий клинок / Веер кинжалов по цели | черновик | `src/abilities/abilityDefs/stealth/shadow_mark.ts` |
-| backstab | stealth | Удар в спину | Скрытность | цель | цель: 32 физич.; с Меткой тени 58, снятие метки и гарантированный крит удара | черновик | `src/abilities/abilityDefs/stealth/backstab.ts` |
-| vanish | stealth | Исчезновение | Скрытность | на себя | на себя: невидимость 2.5 с; следующий удар Скрытности или автоатака +40% урона | черновик | `src/abilities/abilityDefs/stealth/vanish.ts` |
-| silent_blade | stealth | Тихий клинок | Скрытность | цель | цель: 24 физич. + молчание 2.5 с; по Метке тени +10 | черновик | `src/abilities/abilityDefs/stealth/silent_blade.ts` |
-| shadow_veil | stealth | Теневая завеса | Скрытность | на себя | на себя: 5 с уклонение от физических атак повышено на 35% | черновик | `src/abilities/abilityDefs/stealth/shadow_veil.ts` |
-| dagger_fan | stealth | Веер кинжалов | Скрытность | зона | зона: клик пустой, два кинжала слева и справа; по 30 физич.; по метке +8 | черновик | `src/abilities/abilityDefs/stealth/dagger_fan.ts` |
-| smoke_screen | stealth | Дымовая завеса | Скрытность | зона | зона: клик пустой, кольцо 4 клеток; без урона, точность автоатак -35% на 4 с | черновик | `src/abilities/abilityDefs/stealth/smoke_screen.ts` |
-| blade_whisper | stealth | Шёпот клинков | Скрытность | все враги | все враги: каст 2 с, кд 12 с: 12 физич. всем + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/stealth/blade_whisper.ts` |
+| shadow_mark | stealth | Метка тени | Скрытность | цель | цель: без урона, метка 6 с: усиливает Удар в спину / Тихий клинок / Веер кинжалов по цели | одобрено | `src/abilities/abilityDefs/stealth/shadow_mark.ts` |
+| backstab | stealth | Удар в спину | Скрытность | цель | цель: 32 физич.; с Меткой тени 58, снятие метки и гарантированный крит удара | одобрено | `src/abilities/abilityDefs/stealth/backstab.ts` |
+| vanish | stealth | Исчезновение | Скрытность | на себя | на себя: невидимость 2.5 с; следующий удар Скрытности или автоатака +40% урона | одобрено | `src/abilities/abilityDefs/stealth/vanish.ts` |
+| silent_blade | stealth | Тихий клинок | Скрытность | цель | цель: 24 физич. + молчание 2.5 с; по Метке тени +10 | одобрено | `src/abilities/abilityDefs/stealth/silent_blade.ts` |
+| shadow_veil | stealth | Теневая завеса | Скрытность | на себя | на себя: 5 с уклонение от физических атак повышено на 35% | одобрено | `src/abilities/abilityDefs/stealth/shadow_veil.ts` |
+| dagger_fan | stealth | Веер кинжалов | Скрытность | зона | зона: клик пустой, два кинжала слева и справа; по 30 физич.; по метке +8 | одобрено | `src/abilities/abilityDefs/stealth/dagger_fan.ts` |
+| smoke_screen | stealth | Дымовая завеса | Скрытность | зона | зона: клик пустой, кольцо 4 клеток; без урона, точность автоатак -35% на 4 с | одобрено | `src/abilities/abilityDefs/stealth/smoke_screen.ts` |
+| blade_whisper | stealth | Шёпот клинков | Скрытность | все враги | все враги: каст 2 с, кд 12 с: 12 физич. всем + скорость атаки -25% на 3 с | одобрено | `src/abilities/abilityDefs/stealth/blade_whisper.ts` |
 | wind_gust | air | Порыв ветра | Воздух | цель | 44 урона воздуха + отброс на 1 клетку дальше от героя | одобрено | `src/abilities/abilityDefs/air/wind_gust.ts` |
 | wind_speed | air | Скорость ветра | Воздух | на себя | без урона, скорость атаки +25% на 5 с | одобрено | `src/abilities/abilityDefs/air/wind_speed.ts` |
 | squall | air | Шквал | Воздух | зона | клик пустой, 34 урона воздуха на 4 клетках крестом | одобрено | `src/abilities/abilityDefs/air/squall.ts` |
@@ -84,23 +84,23 @@
 | rejuvenation | nature | Омоложение | Природа | на себя | без урона, регенерация 10/с на 5 с | одобрено | `src/abilities/abilityDefs/nature/rejuvenation.ts` |
 | root_grasp | nature | Хватка корней | Природа | цель | без мгновенного урона, удержание 5 с (блок перемещения, каст ок), 8/с природы на 5 с, скорость атаки -50% на 5 с | одобрено | `src/abilities/abilityDefs/nature/root_grasp.ts` |
 | poison_bush | nature | Ядовитый куст | Природа | зона | клик пустой, яд 8/с на 4 с на 4 диагоналях | одобрено | `src/abilities/abilityDefs/nature/poison_bush.ts` |
-| briar_sting | nature | Укол терновника | Природа | цель | цель: 36 природы + яд 7/с на 4 с | черновик | `src/abilities/abilityDefs/nature/briar_sting.ts` |
-| grove_totem | nature | Тотем рощи | Природа | зона | зона: тотем на клетке клика 6 с; каждые 1.5 с 12 природы на клике и 4 ортогоналях | черновик | `src/abilities/abilityDefs/nature/grove_totem.ts` |
-| living_palisade | nature | Живой частокол | Природа | зона | зона: столбец 3 клетки через клик; без урона, удержание на клетке 2.2 с | черновик | `src/abilities/abilityDefs/nature/living_palisade.ts` |
-| thorn_swarm | nature | Рой шипов | Природа | все враги | все враги: каст 2.5 с, кд 14 с: 13 природы всем; с ядом +8 и удержание 1.5 с | черновик | `src/abilities/abilityDefs/nature/thorn_swarm.ts` |
-| briar_growth | nature | Колючая поросль | Природа | зона | зона: клик пустой, шахматный узор 4 клеток; поле 6 природы/с на 4 с + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/nature/briar_growth.ts` |
-| grove_gift | nature | Дар рощи | Природа | на себя | на себя: мгновенное лечение 48 + снимает один дебафф, без урона врагам | черновик | `src/abilities/abilityDefs/nature/grove_gift.ts` |
-| grove_warden | nature | Страж поросли | Природа | на себя | на себя: призыв стража поросли в свободный слот слева/справа от героя, кд 14 с | черновик | `src/abilities/abilityDefs/nature/grove_warden.ts` |
-| will_strike | mind | Удар воли | Разум | цель | цель: 30 разума + оглушение воли 1.5 с; по Печати воли +10 и оглушение 2.2 с | черновик | `src/abilities/abilityDefs/mind/will_strike.ts` |
-| dominate | mind | Подчинение | Разум | цель | цель: без урона, очарование 4 с: цель бьёт ближайшего союзника; по Печати воли 5.5 с | черновик | `src/abilities/abilityDefs/mind/dominate.ts` |
-| thought_silence | mind | Молчание мысли | Разум | цель | цель: без урона, молчание 3 с (блок способностей цели) | черновик | `src/abilities/abilityDefs/mind/thought_silence.ts` |
-| will_seal | mind | Печать воли | Разум | цель | цель: без урона, печать 6 с: усиливает Удар воли / Подчинение / Хор ужаса по цели | черновик | `src/abilities/abilityDefs/mind/will_seal.ts` |
-| mind_exchange | mind | Обмен сознаний | Разум | цель | цель: без урона, обмен клетками с самым дальним другим врагом; оба: скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/mind/mind_exchange.ts` |
-| panic_ring | mind | Кольцо паники | Разум | зона | зона: клик пустой, кольцо 4 клеток; без урона, страх 2.5 с + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/mind/panic_ring.ts` |
-| attention_rift | mind | Раскол внимания | Разум | зона | зона: диагональ 3 клетки через клик; 18 разума + точность автоатак -35% на 4 с | черновик | `src/abilities/abilityDefs/mind/attention_rift.ts` |
-| oblivion_field | mind | Поле забытья | Разум | зона | зона: клик пустой, шахматный узор 4 клеток; поле 5 с: молчание, пока враг на клетке | черновик | `src/abilities/abilityDefs/mind/oblivion_field.ts` |
-| mind_ward | mind | Щит рассудка | Разум | на себя | на себя: щит 55 на 6 с; первый контроль по герою короче на 50% | черновик | `src/abilities/abilityDefs/mind/mind_ward.ts` |
-| terror_chorus | mind | Хор ужаса | Разум | все враги | все враги: каст 2.5 с, кд 14 с: 12 разума всем + страх 2 с; по Печати воли +8 и страх 3 с | черновик | `src/abilities/abilityDefs/mind/terror_chorus.ts` |
+| briar_sting | nature | Укол терновника | Природа | цель | цель: 36 природы + яд 7/с на 4 с | одобрено | `src/abilities/abilityDefs/nature/briar_sting.ts` |
+| grove_totem | nature | Тотем рощи | Природа | зона | зона: тотем на клетке клика 6 с; каждые 1.5 с 12 природы на клике и 4 ортогоналях | одобрено | `src/abilities/abilityDefs/nature/grove_totem.ts` |
+| living_palisade | nature | Живой частокол | Природа | зона | зона: столбец 3 клетки через клик; без урона, удержание на клетке 2.2 с | одобрено | `src/abilities/abilityDefs/nature/living_palisade.ts` |
+| thorn_swarm | nature | Рой шипов | Природа | все враги | все враги: каст 2.5 с, кд 14 с: 13 природы всем; с ядом +8 и удержание 1.5 с | одобрено | `src/abilities/abilityDefs/nature/thorn_swarm.ts` |
+| briar_growth | nature | Колючая поросль | Природа | зона | зона: клик пустой, шахматный узор 4 клеток; поле 6 природы/с на 4 с + скорость атаки -25% на 3 с | одобрено | `src/abilities/abilityDefs/nature/briar_growth.ts` |
+| grove_gift | nature | Дар рощи | Природа | на себя | на себя: мгновенное лечение 48 + снимает один дебафф, без урона врагам | одобрено | `src/abilities/abilityDefs/nature/grove_gift.ts` |
+| grove_warden | nature | Страж поросли | Природа | на себя | на себя: призыв стража поросли в свободный слот слева/справа от героя, кд 14 с | одобрено | `src/abilities/abilityDefs/nature/grove_warden.ts` |
+| will_strike | mind | Удар воли | Разум | цель | цель: 30 разума + оглушение воли 1.5 с; по Печати воли +10 и оглушение 2.2 с | одобрено | `src/abilities/abilityDefs/mind/will_strike.ts` |
+| dominate | mind | Подчинение | Разум | цель | цель: без урона, очарование 4 с: цель бьёт ближайшего союзника; по Печати воли 5.5 с | одобрено | `src/abilities/abilityDefs/mind/dominate.ts` |
+| thought_silence | mind | Молчание мысли | Разум | цель | цель: без урона, молчание 3 с (блок способностей цели) | одобрено | `src/abilities/abilityDefs/mind/thought_silence.ts` |
+| will_seal | mind | Печать воли | Разум | цель | цель: без урона, печать 6 с: усиливает Удар воли / Подчинение / Хор ужаса по цели | одобрено | `src/abilities/abilityDefs/mind/will_seal.ts` |
+| mind_exchange | mind | Обмен сознаний | Разум | цель | цель: без урона, обмен клетками с самым дальним другим врагом; оба: скорость атаки -25% на 3 с | одобрено | `src/abilities/abilityDefs/mind/mind_exchange.ts` |
+| panic_ring | mind | Кольцо паники | Разум | зона | зона: клик пустой, кольцо 4 клеток; без урона, страх 2.5 с + скорость атаки -25% на 3 с | одобрено | `src/abilities/abilityDefs/mind/panic_ring.ts` |
+| attention_rift | mind | Раскол внимания | Разум | зона | зона: диагональ 3 клетки через клик; 18 разума + точность автоатак -35% на 4 с | одобрено | `src/abilities/abilityDefs/mind/attention_rift.ts` |
+| oblivion_field | mind | Поле забытья | Разум | зона | зона: клик пустой, шахматный узор 4 клеток; поле 5 с: молчание, пока враг на клетке | одобрено | `src/abilities/abilityDefs/mind/oblivion_field.ts` |
+| mind_ward | mind | Щит рассудка | Разум | на себя | на себя: щит 55 на 6 с; первый контроль по герою короче на 50% | одобрено | `src/abilities/abilityDefs/mind/mind_ward.ts` |
+| terror_chorus | mind | Хор ужаса | Разум | все враги | все враги: каст 2.5 с, кд 14 с: 12 разума всем + страх 2 с; по Печати воли +8 и страх 3 с | одобрено | `src/abilities/abilityDefs/mind/terror_chorus.ts` |
 | thunder_strike | lightning | Громовой удар | Молния | цель | 40 урона молнии + 1 стак шока (любая Молния +15%/стак, до 3), 5 с | одобрено | `src/abilities/abilityDefs/lightning/thunder_strike.ts` |
 | overload | lightning | Перегрузка | Молния | на себя | без урона, следующая молния с уроном +50%, 6 с, один каст | одобрено | `src/abilities/abilityDefs/lightning/overload.ts` |
 | arc_split | lightning | Дуговой раскол | Молния | зона | 40/28/28 + 1 стак шока на каждую цель; раскол вдаль, на 4-м ряду - к герою | одобрено | `src/abilities/abilityDefs/lightning/arc_split.ts` |
@@ -202,24 +202,24 @@
 | saw_strip | mechanics | Пильная полоса | Механика | зона | зона: ряд из 3 через клик - поле 4 с: 7 механика/с | одобрено | `src/abilities/abilityDefs/mechanics/saw_strip.ts` |
 | magnetic_clamp | mechanics | Магнитная клешня | Механика | цель | цель: 24 механика + цель не может сменить клетку на 2.5 с | одобрено | `src/abilities/abilityDefs/mechanics/magnetic_clamp.ts` |
 | emp_pulse | mechanics | Импульс разряда | Механика | все враги | каст 2.5 с, кд 14 с: 12 механика всем + прерывание каста + точность -25% на 3 с | одобрено | `src/abilities/abilityDefs/mechanics/emp_pulse.ts` |
-| true_shot | hunt | Верный выстрел | Охота | цель | цель: 42 физ | черновик | `src/abilities/abilityDefs/hunt/true_shot.ts` |
-| hunter_mark | hunt | Метка охотника | Охота | цель | цель: без урона, метка 6 с: усиливает Срыв добычи / Косой град / Тихую петлю по цели | черновик | `src/abilities/abilityDefs/hunt/hunter_mark.ts` |
-| quarry_break | hunt | Срыв добычи | Охота | цель | цель: 26 физ; с Меткой охотника 52 и снятие метки | черновик | `src/abilities/abilityDefs/hunt/quarry_break.ts` |
-| steel_snare | hunt | Стальной капкан | Охота | зона | зона: клик - капкан 10 с; при входе врага 28 физ + обездвиживание 1.5 с, капкан сгорает | черновик | `src/abilities/abilityDefs/hunt/steel_snare.ts` |
-| hunting_hound | hunt | Гончая | Охота | на себя | на себя: призыв гончей в свободный слот (приоритет слева); автоатака 14 физ каждые 1.6 с | черновик | `src/abilities/abilityDefs/hunt/hunting_hound.ts` |
-| skew_hail | hunt | Косой град | Охота | зона | зона: диагональ 3 клетки через клик; 22 физ; по Метке охотника +8 | черновик | `src/abilities/abilityDefs/hunt/skew_hail.ts` |
-| drive_call | hunt | Загон | Охота | все враги | все враги: каст 2.5 с, кд 14 с: 14 физ всем + скорость атаки всех врагов -25% на 3 с | черновик | `src/abilities/abilityDefs/hunt/drive_call.ts` |
-| hunter_fervor | hunt | Охотничий жар | Охота | на себя | на себя: урон атаки повышен на 30% на 5 с, без урона по врагам | черновик | `src/abilities/abilityDefs/hunt/hunter_fervor.ts` |
-| silent_noose | hunt | Тихая петля | Охота | зона | зона: клик пустой, 4 угла вокруг; через 2 с 24 физ + скорость атаки -25% на 3 с; по метке +8 | черновик | `src/abilities/abilityDefs/hunt/silent_noose.ts` |
-| counter_shot | hunt | Ответный выстрел | Охота | на себя | на себя: 6 с; первый удар по герою - ответ 28 физ по бьющему, затем эффект спадает | черновик | `src/abilities/abilityDefs/hunt/counter_shot.ts` |
-| dark_spike | dark | Шип тьмы | Тьма | цель | цель: 40 тьмы | черновик | `src/abilities/abilityDefs/dark/dark_spike.ts` |
-| gloom_seal | dark | Печать мрака | Тьма | цель | цель: без урона, печать 6 с: усиливает Срыв мрака / Клин затмения / Трясину пустоты по цели | черновик | `src/abilities/abilityDefs/dark/gloom_seal.ts` |
-| gloom_rupture | dark | Срыв мрака | Тьма | цель | цель: 26 тьмы; с Печатью мрака 52 и снятие печати | черновик | `src/abilities/abilityDefs/dark/gloom_rupture.ts` |
-| incorporeal | dark | Бестелесность | Тьма | на себя | на себя: входящий урон снижен на 35% на 5 с, без урона по врагам | черновик | `src/abilities/abilityDefs/dark/incorporeal.ts` |
-| black_terror | dark | Чёрный ужас | Тьма | все враги | все враги: каст 2.5 с, кд 14 с: 14 тьмы всем + урон атаки всех врагов -30% на 4 с | черновик | `src/abilities/abilityDefs/dark/black_terror.ts` |
-| gloom_veil | dark | Пелена мрака | Тьма | зона | зона: клик пустой, кольцо 4 клеток; без урона, скорость атаки -35% на 4 с | черновик | `src/abilities/abilityDefs/dark/gloom_veil.ts` |
-| eclipse_wedge | dark | Клин затмения | Тьма | зона | зона: клин 3 клетки от клика вдаль; 28/18/18 тьмы; по Печати мрака +8 | черновик | `src/abilities/abilityDefs/dark/eclipse_wedge.ts` |
-| umbral_harvest | dark | Теневая жатва | Тьма | цель | цель: 30 тьмы + лечение героя 15 | черновик | `src/abilities/abilityDefs/dark/umbral_harvest.ts` |
-| void_mire | dark | Трясина пустоты | Тьма | зона | зона: столбец 3 клетки через клик; через 1.5 с 22 тьмы + обездвиживание 1.2 с; по печати +8 | черновик | `src/abilities/abilityDefs/dark/void_mire.ts` |
-| dark_echo | dark | Отзвук тьмы | Тьма | на себя | на себя: 6 с; первый удар по герою - ответ 26 тьмы бьющему + скорость атаки -25% на 3 с, затем эффект спадает | черновик | `src/abilities/abilityDefs/dark/dark_echo.ts` |
+| true_shot | hunt | Верный выстрел | Охота | цель | цель: 42 физ | одобрено | `src/abilities/abilityDefs/hunt/true_shot.ts` |
+| hunter_mark | hunt | Метка охотника | Охота | цель | цель: без урона, метка 6 с: усиливает Срыв добычи / Косой град / Тихую петлю по цели | одобрено | `src/abilities/abilityDefs/hunt/hunter_mark.ts` |
+| quarry_break | hunt | Срыв добычи | Охота | цель | цель: 26 физ; с Меткой охотника 52 и снятие метки | одобрено | `src/abilities/abilityDefs/hunt/quarry_break.ts` |
+| steel_snare | hunt | Стальной капкан | Охота | зона | зона: клик - капкан 10 с; при входе врага 28 физ + обездвиживание 1.5 с, капкан сгорает | одобрено | `src/abilities/abilityDefs/hunt/steel_snare.ts` |
+| hunting_hound | hunt | Гончая | Охота | на себя | на себя: призыв гончей в свободный слот (приоритет слева); автоатака 14 физ каждые 1.6 с | одобрено | `src/abilities/abilityDefs/hunt/hunting_hound.ts` |
+| skew_hail | hunt | Косой град | Охота | зона | зона: диагональ 3 клетки через клик; 22 физ; по Метке охотника +8 | одобрено | `src/abilities/abilityDefs/hunt/skew_hail.ts` |
+| drive_call | hunt | Загон | Охота | все враги | все враги: каст 2.5 с, кд 14 с: 14 физ всем + скорость атаки всех врагов -25% на 3 с | одобрено | `src/abilities/abilityDefs/hunt/drive_call.ts` |
+| hunter_fervor | hunt | Охотничий жар | Охота | на себя | на себя: урон атаки повышен на 30% на 5 с, без урона по врагам | одобрено | `src/abilities/abilityDefs/hunt/hunter_fervor.ts` |
+| silent_noose | hunt | Тихая петля | Охота | зона | зона: клик пустой, 4 угла вокруг; через 2 с 24 физ + скорость атаки -25% на 3 с; по метке +8 | одобрено | `src/abilities/abilityDefs/hunt/silent_noose.ts` |
+| counter_shot | hunt | Ответный выстрел | Охота | на себя | на себя: 6 с; первый удар по герою - ответ 28 физ по бьющему, затем эффект спадает | одобрено | `src/abilities/abilityDefs/hunt/counter_shot.ts` |
+| dark_spike | dark | Шип тьмы | Тьма | цель | цель: 40 тьмы | одобрено | `src/abilities/abilityDefs/dark/dark_spike.ts` |
+| gloom_seal | dark | Печать мрака | Тьма | цель | цель: без урона, печать 6 с: усиливает Срыв мрака / Клин затмения / Трясину пустоты по цели | одобрено | `src/abilities/abilityDefs/dark/gloom_seal.ts` |
+| gloom_rupture | dark | Срыв мрака | Тьма | цель | цель: 26 тьмы; с Печатью мрака 52 и снятие печати | одобрено | `src/abilities/abilityDefs/dark/gloom_rupture.ts` |
+| incorporeal | dark | Бестелесность | Тьма | на себя | на себя: входящий урон снижен на 35% на 5 с, без урона по врагам | одобрено | `src/abilities/abilityDefs/dark/incorporeal.ts` |
+| black_terror | dark | Чёрный ужас | Тьма | все враги | все враги: каст 2.5 с, кд 14 с: 14 тьмы всем + урон атаки всех врагов -30% на 4 с | одобрено | `src/abilities/abilityDefs/dark/black_terror.ts` |
+| gloom_veil | dark | Пелена мрака | Тьма | зона | зона: клик пустой, кольцо 4 клеток; без урона, скорость атаки -35% на 4 с | одобрено | `src/abilities/abilityDefs/dark/gloom_veil.ts` |
+| eclipse_wedge | dark | Клин затмения | Тьма | зона | зона: клин 3 клетки от клика вдаль; 28/18/18 тьмы; по Печати мрака +8 | одобрено | `src/abilities/abilityDefs/dark/eclipse_wedge.ts` |
+| umbral_harvest | dark | Теневая жатва | Тьма | цель | цель: 30 тьмы + лечение героя 15 | одобрено | `src/abilities/abilityDefs/dark/umbral_harvest.ts` |
+| void_mire | dark | Трясина пустоты | Тьма | зона | зона: столбец 3 клетки через клик; через 1.5 с 22 тьмы + обездвиживание 1.2 с; по печати +8 | одобрено | `src/abilities/abilityDefs/dark/void_mire.ts` |
+| dark_echo | dark | Отзвук тьмы | Тьма | на себя | на себя: 6 с; первый удар по герою - ответ 26 тьмы бьющему + скорость атаки -25% на 3 с, затем эффект спадает | одобрено | `src/abilities/abilityDefs/dark/dark_echo.ts` |
 

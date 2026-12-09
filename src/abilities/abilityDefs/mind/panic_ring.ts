@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../definitions";
 
 const def: AbilityCatalogDef = {
   id: "panic_ring",
   name: "Кольцо паники",
   aspectId: "mind",
-  status: "черновик",
+  status: "одобрено",
   icon: "panic_ring.png",
   hook: "зона: клик пустой, кольцо 4 клеток; без урона, страх 2.5 с (не атакует героя) + скорость атаки -25% на 3 с",
   description:
@@ -34,6 +35,18 @@ const def: AbilityCatalogDef = {
       "`+` - точка клика, без эффекта, (dcol 0, drow 0)",
       "A - страх и замедление атаки: (0, -1), (-1, 0), (+1, 0), (0, +1)",
     ],
+  },
+  combat: {
+    aspect: "mind",
+    glyph: "◯",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      fearDuration: 2.5,
+      slowDuration: 3,
+      slowPotency: attackSpeedReduceToSlowPotency(0.25),
+    },
   },
 };
 

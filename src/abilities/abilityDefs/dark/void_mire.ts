@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "void_mire",
   name: "Трясина пустоты",
   aspectId: "dark",
-  status: "черновик",
+  status: "одобрено",
   icon: "void_mire.png",
   hook: "зона: столбец 3 клетки через клик; через 1.5 с 22 тьмы + обездвиживание 1.2 с; по печати +8",
   description:
@@ -35,6 +35,20 @@ const def: AbilityCatalogDef = {
       "X - клик, срыв через 1.5 с, (dcol 0, drow 0)",
       "A - срыв через 1.5 с, (dcol 0, drow -1) и (dcol 0, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "dark",
+    glyph: "▤",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    damageChannel: "magical",
+    attackRange: "ranged",
+    effects: {
+      reactionDelay: 1.5,
+      rootDuration: 1.2,
+      voidMireSealBonus: 8,
+    },
   },
 };
 

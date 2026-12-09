@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "briar_growth",
   name: "Колючая поросль",
   aspectId: "nature",
-  status: "черновик",
+  status: "одобрено",
   icon: "briar_growth.png",
   hook: "зона: клик пустой, шахматный узор 4 клеток; поле 6 природы/с на 4 с + скорость атаки -25% на 3 с",
   description:
@@ -35,6 +36,19 @@ const def: AbilityCatalogDef = {
       "`+` - точка клика, без эффекта, (dcol 0, drow 0)",
       "A - поле: (dcol -1, drow -1), (+1, -1), (+2, 0), (-1, +1)",
     ],
+  },
+  combat: {
+    aspect: "nature",
+    glyph: "🪴",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      briarGrowthDuration: 4,
+      briarGrowthDps: 6,
+      slowDuration: 3,
+      slowPotency: attackSpeedReduceToSlowPotency(0.25),
+    },
   },
 };
 

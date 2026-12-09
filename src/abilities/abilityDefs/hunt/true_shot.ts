@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "true_shot",
   name: "Верный выстрел",
   aspectId: "hunt",
-  status: "черновик",
+  status: "одобрено",
   icon: "true_shot.png",
   hook: "цель: 42 физ",
   description:
@@ -18,6 +18,15 @@ const def: AbilityCatalogDef = {
   effect: "урон",
   numbers: ["42 физического урона по выбранному врагу"],
   zone: null,
+  combat: {
+    aspect: "hunt",
+    glyph: "◎",
+    targetMode: "cell",
+    range: "ranged",
+    reach: 4,
+    damageChannel: "physical",
+    attackRange: "ranged",
+  },
 };
 
 export default def;

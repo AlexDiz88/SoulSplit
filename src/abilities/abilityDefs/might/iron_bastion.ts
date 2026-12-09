@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "iron_bastion",
   name: "Глухой бастион",
   aspectId: "might",
-  status: "черновик",
+  status: "одобрено",
   icon: "iron_bastion.png",
   hook: "на себя: 6 с входящий урон -25%, шанс блока повышен на 25%",
   description:
@@ -22,6 +22,18 @@ const def: AbilityCatalogDef = {
     "без урона по врагам",
   ],
   zone: null,
+  combat: {
+    aspect: "might",
+    glyph: "⛨",
+    targetMode: "ally",
+    range: "any",
+    reach: 0,
+    effects: {
+      damageTakenReduceDuration: 6,
+      damageTakenReduceMult: 0.75,
+      blockChanceBonus: 25,
+    },
+  },
 };
 
 export default def;

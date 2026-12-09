@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "hunter_fervor",
   name: "Охотничий жар",
   aspectId: "hunt",
-  status: "черновик",
+  status: "одобрено",
   icon: "hunter_fervor.png",
   hook: "на себя: урон атаки повышен на 30% на 5 с, без урона по врагам",
   description:
@@ -18,6 +18,17 @@ const def: AbilityCatalogDef = {
   effect: "бафф",
   numbers: ["урон атаки повышен на 30% на 5 с", "без урона по врагам"],
   zone: null,
+  combat: {
+    aspect: "hunt",
+    glyph: "❂",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: {
+      atkBuffDuration: 5,
+      atkBuffPotency: 0.3,
+    },
+  },
 };
 
 export default def;

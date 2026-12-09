@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "briar_sting",
   name: "Укол терновника",
   aspectId: "nature",
-  status: "черновик",
+  status: "одобрено",
   icon: "briar_sting.png",
   hook: "цель: 36 природы + яд 7/с на 4 с",
   description:
@@ -22,6 +22,14 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Яд занимает слот DoT школы Природы и обновляет его.",
   zone: null,
+  combat: {
+    aspect: "nature",
+    glyph: "🌵",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { poisonPerSec: 7, poisonDuration: 4 },
+  },
 };
 
 export default def;

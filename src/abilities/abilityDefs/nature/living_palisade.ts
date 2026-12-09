@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "living_palisade",
   name: "Живой частокол",
   aspectId: "nature",
-  status: "черновик",
+  status: "одобрено",
   icon: "living_palisade.png",
   hook: "зона: столбец 3 клетки через клик; без урона, удержание на клетке 2.2 с",
   description:
@@ -34,6 +34,14 @@ const def: AbilityCatalogDef = {
       "X - клик, удержание 2.2 с, (dcol 0, drow 0)",
       "A - удержание 2.2 с: (dcol 0, drow -1), (dcol 0, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "nature",
+    glyph: "🌿",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: { rootDuration: 2.2 },
   },
 };
 

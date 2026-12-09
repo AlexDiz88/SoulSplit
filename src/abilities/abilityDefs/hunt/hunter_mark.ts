@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "hunter_mark",
   name: "Метка охотника",
   aspectId: "hunt",
-  status: "черновик",
+  status: "одобрено",
   icon: "hunter_mark.png",
   hook: "цель: без урона, метка 6 с: усиливает Срыв добычи / Косой град / Тихую петлю по цели",
   description:
@@ -23,6 +23,14 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Повторная метка на той же цели обновляет срок. На цели одна метка охотника.",
   zone: null,
+  combat: {
+    aspect: "hunt",
+    glyph: "✶",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { hunterMarkDuration: 6 },
+  },
 };
 
 export default def;

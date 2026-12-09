@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "dominate",
   name: "Подчинение",
   aspectId: "mind",
-  status: "черновик",
+  status: "одобрено",
   icon: "dominate.png",
   hook: "цель: без урона, очарование 4 с: цель бьёт ближайшего союзника; по Печати воли 5.5 с",
   description:
@@ -24,6 +24,18 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Если рядом нет союзников цели, очарование всё равно держит её от атак по герою.",
   zone: null,
+  combat: {
+    aspect: "mind",
+    glyph: "◉",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: {
+      castTime: 1.5,
+      charmDuration: 4,
+      willSealCharmDuration: 5.5,
+    },
+  },
 };
 
 export default def;

@@ -45,10 +45,35 @@ export type AbilityId =
   | "twin_hearth"
   | "heat_fall"
   | "hammer_throw"
+  | "dawn_barrier"
+  | "sanctifying_ray"
+  | "halo_ring"
+  | "solar_requiem"
+  | "judgment_seal"
+  | "healing_light"
+  | "radiant_pillar"
+  | "blight_smite"
+  | "martyr_oath"
   | "titan_might"
   | "demoralizing_shout"
+  | "crushing_blow"
+  | "shoulder_charge"
+  | "titan_stomp"
+  | "wound_suppress"
+  | "iron_bastion"
+  | "steel_mirror"
+  | "stunning_roar"
+  | "line_break"
   | "sever_artery"
   | "shadow_strike"
+  | "shadow_mark"
+  | "backstab"
+  | "vanish"
+  | "silent_blade"
+  | "shadow_veil"
+  | "dagger_fan"
+  | "smoke_screen"
+  | "blade_whisper"
   | "wind_gust"
   | "wind_speed"
   | "squall"
@@ -61,6 +86,13 @@ export type AbilityId =
   | "rejuvenation"
   | "root_grasp"
   | "poison_bush"
+  | "briar_sting"
+  | "grove_totem"
+  | "living_palisade"
+  | "thorn_swarm"
+  | "briar_growth"
+  | "grove_gift"
+  | "grove_warden"
   | "arcane_missiles"
   | "beast_bite"
   | "claw_sweep"
@@ -164,7 +196,37 @@ export type AbilityId =
   | "blight_whisper"
   | "hex_field"
   | "plague_band"
-  | "blight_transfer";
+  | "blight_transfer"
+  | "true_shot"
+  | "hunter_mark"
+  | "quarry_break"
+  | "steel_snare"
+  | "hunting_hound"
+  | "skew_hail"
+  | "drive_call"
+  | "hunter_fervor"
+  | "silent_noose"
+  | "counter_shot"
+  | "will_strike"
+  | "dominate"
+  | "thought_silence"
+  | "will_seal"
+  | "mind_exchange"
+  | "panic_ring"
+  | "attention_rift"
+  | "oblivion_field"
+  | "mind_ward"
+  | "terror_chorus"
+  | "dark_spike"
+  | "gloom_seal"
+  | "gloom_rupture"
+  | "incorporeal"
+  | "black_terror"
+  | "gloom_veil"
+  | "eclipse_wedge"
+  | "umbral_harvest"
+  | "void_mire"
+  | "dark_echo";
 
 /** enemy - нужна живая цель-враг; cell - одна клетка (можно пустая); zone - форма из клеток; all_enemies - мгновенно по всем; passive - не кастуется. */
 export type TargetMode =
@@ -235,7 +297,25 @@ export interface StatusEffect {
     | "gear_carapace"
     | "blight"
     | "rot_seal"
-    | "twin_bonds";
+    | "twin_bonds"
+    | "hunter_mark"
+    | "counter_shot"
+    | "silence"
+    | "fear"
+    | "charm"
+    | "will_seal"
+    | "mind_ward"
+    | "judgment_seal"
+    | "wound_suppress"
+    | "iron_bastion"
+    | "steel_mirror"
+    | "gloom_seal"
+    | "incorporeal"
+    | "dark_echo"
+    | "shadow_mark"
+    | "vanish"
+    | "shadow_amp"
+    | "shadow_veil";
   remaining: number;
   potency: number;
   /** Способность-источник (для DoT / регена на экране статистики). */
@@ -342,6 +422,14 @@ export interface AbilityEffects {
   fissureDuration?: number;
   poisonPerSec?: number;
   poisonDuration?: number;
+  /** Рой шипов: доп. урон по цели с ядом. */
+  poisonBonusDamage?: number;
+  /** Тотем рощи: длительность и интервал импульса. */
+  totemDuration?: number;
+  totemInterval?: number;
+  /** Колючая поросль: длительность и DPS поля. */
+  briarGrowthDuration?: number;
+  briarGrowthDps?: number;
   /** Кислота (DoT алхимии), урон/с. */
   acidPerSec?: number;
   acidDuration?: number;
@@ -536,6 +624,80 @@ export interface AbilityEffects {
   extraManaCost?: number;
   /** Мгновенное лечение (Жертва маны и т.п.). */
   healAmount?: number;
+  /** Метка охотника: длительность. */
+  hunterMarkDuration?: number;
+  /** Срыв добычи: урон по цели с Меткой охотника (абсолютный). */
+  hunterMarkMarkedDamage?: number;
+  /** Косой град / Тихая петля: доп. урон по Метке охотника. */
+  hunterMarkBonus?: number;
+  /** Ответный выстрел: длительность готовности. */
+  counterShotDuration?: number;
+  /** Ответный выстрел: урон по бьющему. */
+  counterShotReflectDamage?: number;
+  /** Печать воли: длительность метки. */
+  willSealDuration?: number;
+  /** Удар воли / Хор ужаса: доп. урон по Печати воли. */
+  willSealBonusDamage?: number;
+  /** Удар воли: длительность оглушения при Печати воли. */
+  willSealStunDuration?: number;
+  /** Подчинение: очарование / усиленное по Печати. */
+  charmDuration?: number;
+  willSealCharmDuration?: number;
+  /** Молчание мысли. */
+  silenceDuration?: number;
+  /** Страх: длительность / усиленный по Печати воли. */
+  fearDuration?: number;
+  willSealFearDuration?: number;
+  /** Поле забытья: срок поля. */
+  oblivionFieldDuration?: number;
+  /** Щит рассудка: окно снижения первого контроля. */
+  mindWardDuration?: number;
+  /** Печать суда: длительность метки. */
+  judgmentSealDuration?: number;
+  /** Печать суда: +% урона следующей способности Света (0.3 → +30%). */
+  judgmentSealDamageAmp?: number;
+  /** Освящающий луч: доп. урон при any_debuff. */
+  anyDebuffBonus?: number;
+  /** Кара скверны: доп. урон по аспекту смерть/тьма. */
+  aspectSmiteBonus?: number;
+  /** Кольцо сияния: урон вторичных клеток (C/D). */
+  haloRingSecondaryDamage?: number;
+  /** Подавление ран: длительность и доля снижения получаемого лечения (0.5 → −50%). */
+  healReduceDuration?: number;
+  healReducePotency?: number;
+  /** Бастион: бонус к шансу блока (процентные пункты). */
+  blockChanceBonus?: number;
+  /** Зеркало стали: длительность / снижение урона способности / ответ. */
+  steelMirrorDuration?: number;
+  steelMirrorMitigate?: number;
+  steelMirrorRiposte?: number;
+  /** Печать мрака: длительность метки. */
+  gloomSealDuration?: number;
+  /** Срыв мрака: урон по цели с Печатью мрака (абсолютный). */
+  gloomSealMarkedDamage?: number;
+  /** Клин затмения: доп. урон по Печати мрака. */
+  eclipseWedgeSealBonus?: number;
+  /** Трясина пустоты: доп. урон по Печати мрака. */
+  voidMireSealBonus?: number;
+  /** Отзвук тьмы: длительность готовности. */
+  darkEchoDuration?: number;
+  /** Метка тени: длительность. */
+  shadowMarkDuration?: number;
+  /** Удар в спину: урон по цели с Меткой тени (абсолютный). */
+  shadowMarkMarkedDamage?: number;
+  /** Исчезновение: длительность невидимости. */
+  vanishDuration?: number;
+  /** Исчезновение: окно усиления следующего удара. */
+  shadowAmpDuration?: number;
+  /** Исчезновение: +% урона следующего удара Скрытности / автоатаки (0.4 → +40%). */
+  shadowAmpPotency?: number;
+  /** Тихий клинок: доп. урон по Метке тени. */
+  silentBladeMarkBonus?: number;
+  /** Теневая завеса: длительность и бонус уклонения от физ. атак (0.35 → +35 п.п.). */
+  shadowVeilDuration?: number;
+  shadowVeilEvasionBonus?: number;
+  /** Веер кинжалов: доп. урон по Метке тени. */
+  daggerFanMarkBonus?: number;
 }
 
 export interface AbilityDef {

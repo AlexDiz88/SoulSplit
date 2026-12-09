@@ -13,6 +13,14 @@ import { playFrostBreathVfx } from "./premium/FrostBreathVfx";
 import { playShadowStrikeVfx } from "./premium/ShadowStrikeVfx";
 import { playSeverArteryVfx } from "./premium/SeverArteryVfx";
 import { playHammerThrowVfx } from "./premium/HammerThrowVfx";
+import { playCrushingBlowVfx } from "./premium/CrushingBlowVfx";
+import { playShoulderChargeVfx } from "./premium/ShoulderChargeVfx";
+import { playTitanStompVfx } from "./premium/TitanStompVfx";
+import { playWoundSuppressVfx } from "./premium/WoundSuppressVfx";
+import { playIronBastionVfx } from "./premium/IronBastionVfx";
+import { playSteelMirrorVfx, playSteelMirrorProcVfx } from "./premium/SteelMirrorVfx";
+import { playStunningRoarVfx } from "./premium/StunningRoarVfx";
+import { playLineBreakVfx } from "./premium/LineBreakVfx";
 import { playArcaneMissileVfx } from "./premium/ArcaneMissileVfx";
 import { playMeleeStrikeVfx } from "./premium/MeleeStrikeVfx";
 import { playBeastBiteVfx } from "./premium/BeastBiteVfx";
@@ -107,6 +115,14 @@ import { playFrostBrandVfx } from "./premium/FrostBrandVfx";
 import { playIceShardVfx } from "./premium/IceShardVfx";
 import { playFrostWreathArmVfx, playFrostWreathDetonateVfx } from "./premium/FrostWreathVfx";
 import { playBitterChillVfx } from "./premium/BitterChillVfx";
+import { playShadowMarkVfx } from "./premium/ShadowMarkVfx";
+import { playBackstabVfx } from "./premium/BackstabVfx";
+import { playVanishVfx } from "./premium/VanishVfx";
+import { playSilentBladeVfx } from "./premium/SilentBladeVfx";
+import { playShadowVeilVfx } from "./premium/ShadowVeilVfx";
+import { playDaggerFanVfx } from "./premium/DaggerFanVfx";
+import { playSmokeScreenVfx } from "./premium/SmokeScreenVfx";
+import { playBladeWhisperVfx } from "./premium/BladeWhisperVfx";
 import { playThunderStrikeVfx } from "./premium/ThunderStrikeVfx";
 import { playOverloadVfx } from "./premium/OverloadVfx";
 import { playArcSplitVfx } from "./premium/ArcSplitVfx";
@@ -137,6 +153,52 @@ import { playBloodBrandVfx } from "./premium/BloodBrandVfx";
 import { playSanguineBurstVfx } from "./premium/SanguineBurstVfx";
 import { playScarletArcArmVfx, playScarletArcDetonateVfx } from "./premium/ScarletArcVfx";
 import { playBloodRiteVfx } from "./premium/BloodRiteVfx";
+import { playBriarStingVfx } from "./premium/BriarStingVfx";
+import { playGroveTotemPlaceVfx, playGroveTotemPulseVfx } from "./premium/GroveTotemVfx";
+import { playLivingPalisadeVfx } from "./premium/LivingPalisadeVfx";
+import { playThornSwarmVfx } from "./premium/ThornSwarmVfx";
+import { playBriarGrowthVfx } from "./premium/BriarGrowthVfx";
+import { playGroveGiftVfx } from "./premium/GroveGiftVfx";
+import { playGroveWardenVfx } from "./premium/GroveWardenVfx";
+import { playTrueShotVfx } from "./premium/TrueShotVfx";
+import { playHunterMarkVfx } from "./premium/HunterMarkVfx";
+import { playQuarryBreakVfx } from "./premium/QuarryBreakVfx";
+import { playSteelSnarePlaceVfx, playSteelSnareTriggerVfx } from "./premium/SteelSnareVfx";
+import { playHuntingHoundVfx } from "./premium/HuntingHoundVfx";
+import { playSkewHailVfx } from "./premium/SkewHailVfx";
+import { playDriveCallVfx } from "./premium/DriveCallVfx";
+import { playHunterFervorVfx } from "./premium/HunterFervorVfx";
+import { playSilentNooseArmVfx, playSilentNooseDetonateVfx } from "./premium/SilentNooseVfx";
+import { playCounterShotVfx, playCounterShotProcVfx } from "./premium/CounterShotVfx";
+import { playWillStrikeVfx } from "./premium/WillStrikeVfx";
+import { playDominateVfx } from "./premium/DominateVfx";
+import { playThoughtSilenceVfx } from "./premium/ThoughtSilenceVfx";
+import { playWillSealVfx } from "./premium/WillSealVfx";
+import { playMindExchangeVfx } from "./premium/MindExchangeVfx";
+import { playPanicRingVfx } from "./premium/PanicRingVfx";
+import { playAttentionRiftVfx } from "./premium/AttentionRiftVfx";
+import { playOblivionFieldVfx } from "./premium/OblivionFieldVfx";
+import { playMindWardVfx } from "./premium/MindWardVfx";
+import { playTerrorChorusVfx } from "./premium/TerrorChorusVfx";
+import { playDawnBarrierVfx } from "./premium/DawnBarrierVfx";
+import { playSanctifyingRayVfx } from "./premium/SanctifyingRayVfx";
+import { playHaloRingVfx } from "./premium/HaloRingVfx";
+import { playSolarRequiemVfx } from "./premium/SolarRequiemVfx";
+import { playJudgmentSealVfx } from "./premium/JudgmentSealVfx";
+import { playHealingLightVfx } from "./premium/HealingLightVfx";
+import { playRadiantPillarVfx } from "./premium/RadiantPillarVfx";
+import { playBlightSmiteVfx } from "./premium/BlightSmiteVfx";
+import { playMartyrOathVfx } from "./premium/MartyrOathVfx";
+import { playDarkSpikeVfx } from "./premium/DarkSpikeVfx";
+import { playGloomSealVfx } from "./premium/GloomSealVfx";
+import { playGloomRuptureVfx } from "./premium/GloomRuptureVfx";
+import { playIncorporealVfx } from "./premium/IncorporealVfx";
+import { playBlackTerrorVfx } from "./premium/BlackTerrorVfx";
+import { playGloomVeilVfx } from "./premium/GloomVeilVfx";
+import { playEclipseWedgeVfx } from "./premium/EclipseWedgeVfx";
+import { playUmbralHarvestVfx } from "./premium/UmbralHarvestVfx";
+import { playVoidMireArmVfx, playVoidMireDetonateVfx } from "./premium/VoidMireVfx";
+import { playDarkEchoAuraVfx, playDarkEchoProcVfx } from "./premium/DarkEchoVfx";
 
 export class VfxManager {
   readonly layer = new Container();
@@ -347,6 +409,100 @@ export class VfxManager {
 
   async titanMight(origin: { x: number; y: number }, allies: { x: number; y: number }[]): Promise<void> {
     await playTitanMightVfx(this.layer, this.tweens, origin, allies, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async crushingBlow(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onCasterLunge?: (t: number) => void,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playCrushingBlowVfx(
+      this.layer,
+      this.tweens,
+      from,
+      to,
+      onCasterLunge,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async shoulderCharge(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onHit?: () => void,
+  ): Promise<void> {
+    await playShoulderChargeVfx(this.layer, this.tweens, from, to, onHit, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async titanStomp(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playTitanStompVfx(
+      this.layer,
+      this.tweens,
+      origin,
+      targets,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async woundSuppress(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onHit?: () => void,
+  ): Promise<void> {
+    await playWoundSuppressVfx(this.layer, this.tweens, from, to, onHit, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async ironBastion(x: number, y: number, radius?: number): Promise<void> {
+    await playIronBastionVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async steelMirror(x: number, y: number, radius?: number): Promise<void> {
+    await playSteelMirrorVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async steelMirrorProc(
+    x: number,
+    y: number,
+    to?: { x: number; y: number },
+  ): Promise<void> {
+    await playSteelMirrorProcVfx(this.layer, this.tweens, x, y, to);
+  }
+
+  async stunningRoar(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playStunningRoarVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async lineBreak(
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playLineBreakVfx(this.layer, this.tweens, cells, cellSize, onImpact, (amp, dur) =>
       this.screenShake(amp, dur),
     );
   }
@@ -1777,6 +1933,95 @@ export class VfxManager {
     );
   }
 
+  async shadowMark(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onSeal?: () => void,
+  ): Promise<void> {
+    await playShadowMarkVfx(this.layer, this.tweens, from, to, onSeal, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async backstab(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    empowered: boolean,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playBackstabVfx(
+      this.layer,
+      this.tweens,
+      from,
+      to,
+      empowered,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async vanish(x: number, y: number, radius?: number): Promise<void> {
+    await playVanishVfx(this.layer, this.tweens, x, y, radius);
+  }
+
+  async silentBlade(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playSilentBladeVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async shadowVeil(x: number, y: number, radius?: number): Promise<void> {
+    await playShadowVeilVfx(this.layer, this.tweens, x, y, radius);
+  }
+
+  async daggerFan(
+    anchor: { x: number; y: number },
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playDaggerFanVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      cells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async smokeScreen(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playSmokeScreenVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      ringCells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async bladeWhisper(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playBladeWhisperVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
   async evilEye(
     from: { x: number; y: number },
     to: { x: number; y: number },
@@ -1789,6 +2034,74 @@ export class VfxManager {
 
   async manaOffering(x: number, y: number, radius?: number): Promise<void> {
     await playManaOfferingVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async briarSting(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playBriarStingVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async groveTotemPlace(at: { x: number; y: number }, cellSize = 124): Promise<void> {
+    await playGroveTotemPlaceVfx(this.layer, this.tweens, at, cellSize);
+  }
+
+  async groveTotemPulse(
+    origin: { x: number; y: number },
+    cells: { x: number; y: number }[],
+    onPulse?: () => void,
+  ): Promise<void> {
+    await playGroveTotemPulseVfx(this.layer, this.tweens, origin, cells, onPulse, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async livingPalisade(
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playLivingPalisadeVfx(this.layer, this.tweens, cells, cellSize, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async thornSwarm(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playThornSwarmVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async briarGrowth(
+    anchor: { x: number; y: number },
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onReady?: () => void,
+  ): Promise<void> {
+    await playBriarGrowthVfx(this.layer, this.tweens, anchor, cells, cellSize, onReady);
+  }
+
+  async groveGift(x: number, y: number, radius?: number): Promise<void> {
+    await playGroveGiftVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async groveWarden(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+  ): Promise<void> {
+    await playGroveWardenVfx(this.layer, this.tweens, from, to, (amp, dur) =>
       this.screenShake(amp, dur),
     );
   }
@@ -1912,6 +2225,456 @@ export class VfxManager {
       onPrimary,
       onSecondary,
       (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async trueShot(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playTrueShotVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async hunterMark(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onSeal?: () => void,
+  ): Promise<void> {
+    await playHunterMarkVfx(this.layer, this.tweens, from, to, onSeal, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async quarryBreak(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    empowered: boolean,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playQuarryBreakVfx(
+      this.layer,
+      this.tweens,
+      from,
+      to,
+      empowered,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async steelSnarePlace(at: { x: number; y: number }): Promise<void> {
+    await playSteelSnarePlaceVfx(this.layer, this.tweens, at);
+  }
+
+  async steelSnareTrigger(
+    at: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playSteelSnareTriggerVfx(this.layer, this.tweens, at, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async huntingHound(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+  ): Promise<void> {
+    await playHuntingHoundVfx(this.layer, this.tweens, from, to, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async skewHail(
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playSkewHailVfx(this.layer, this.tweens, cells, cellSize, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async driveCall(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playDriveCallVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async hunterFervor(x: number, y: number, radius?: number): Promise<void> {
+    await playHunterFervorVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async silentNooseArm(
+    anchor: { x: number; y: number },
+    corners: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playSilentNooseArmVfx(this.layer, this.tweens, anchor, corners, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async silentNooseDetonate(
+    anchor: { x: number; y: number },
+    corners: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playSilentNooseDetonateVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      corners,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async counterShot(x: number, y: number, radius?: number): Promise<void> {
+    await playCounterShotVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async counterShotProc(x: number, y: number): Promise<void> {
+    await playCounterShotProcVfx(this.layer, this.tweens, x, y, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async willStrike(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playWillStrikeVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async dominate(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playDominateVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async thoughtSilence(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playThoughtSilenceVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async willSeal(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onSeal?: () => void,
+  ): Promise<void> {
+    await playWillSealVfx(this.layer, this.tweens, from, to, onSeal, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async mindExchange(
+    from: { x: number; y: number },
+    a: { x: number; y: number },
+    b: { x: number; y: number },
+    onSwap?: () => void,
+  ): Promise<void> {
+    await playMindExchangeVfx(this.layer, this.tweens, from, a, b, onSwap, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async panicRing(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playPanicRingVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      ringCells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async attentionRift(
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playAttentionRiftVfx(this.layer, this.tweens, cells, cellSize, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async oblivionField(
+    anchor: { x: number; y: number },
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onArm?: () => void,
+  ): Promise<void> {
+    await playOblivionFieldVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      cells,
+      cellSize,
+      onArm,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async mindWard(x: number, y: number, radius?: number): Promise<void> {
+    await playMindWardVfx(this.layer, this.tweens, x, y, radius);
+  }
+
+  async terrorChorus(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playTerrorChorusVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async dawnBarrier(x: number, y: number, radius?: number): Promise<void> {
+    await playDawnBarrierVfx(this.layer, this.tweens, x, y, radius);
+  }
+
+  async sanctifyingRay(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playSanctifyingRayVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async haloRing(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playHaloRingVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      ringCells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async solarRequiem(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playSolarRequiemVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async judgmentSeal(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onSeal?: () => void,
+  ): Promise<void> {
+    await playJudgmentSealVfx(this.layer, this.tweens, from, to, onSeal, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async healingLight(x: number, y: number, radius?: number): Promise<void> {
+    await playHealingLightVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async radiantPillar(
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playRadiantPillarVfx(this.layer, this.tweens, cells, cellSize, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async blightSmite(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    empowered: boolean,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playBlightSmiteVfx(
+      this.layer,
+      this.tweens,
+      from,
+      to,
+      empowered,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async martyrOath(x: number, y: number, radius?: number): Promise<void> {
+    await playMartyrOathVfx(this.layer, this.tweens, x, y, radius);
+  }
+
+  async darkSpike(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playDarkSpikeVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async gloomSeal(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onSeal?: () => void,
+  ): Promise<void> {
+    await playGloomSealVfx(this.layer, this.tweens, from, to, onSeal, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async gloomRupture(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    empowered: boolean,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playGloomRuptureVfx(
+      this.layer,
+      this.tweens,
+      from,
+      to,
+      empowered,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async incorporeal(x: number, y: number, radius?: number): Promise<void> {
+    await playIncorporealVfx(this.layer, this.tweens, x, y, radius);
+  }
+
+  async blackTerror(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playBlackTerrorVfx(this.layer, this.tweens, origin, targets, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async gloomVeil(
+    anchor: { x: number; y: number },
+    ringCells: { x: number; y: number }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playGloomVeilVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      ringCells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async eclipseWedge(
+    anchor: { x: number; y: number },
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playEclipseWedgeVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      cells,
+      cellSize,
+      onImpact,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async umbralHarvest(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onImpact?: () => void,
+  ): Promise<void> {
+    await playUmbralHarvestVfx(this.layer, this.tweens, from, to, onImpact, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async voidMireArm(
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playVoidMireArmVfx(this.layer, this.tweens, cells, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async voidMireDetonate(
+    cells: { x: number; y: number }[],
+    cellSize = 124,
+    onDetonate?: () => void,
+  ): Promise<void> {
+    await playVoidMireDetonateVfx(
+      this.layer,
+      this.tweens,
+      cells,
+      cellSize,
+      onDetonate,
+      (amp, dur) => this.screenShake(amp, dur),
+    );
+  }
+
+  async darkEcho(x: number, y: number, radius?: number): Promise<void> {
+    await playDarkEchoAuraVfx(this.layer, this.tweens, x, y, radius);
+  }
+
+  async darkEchoProc(x: number, y: number): Promise<void> {
+    await playDarkEchoProcVfx(this.layer, this.tweens, x, y, (amp, dur) =>
+      this.screenShake(amp, dur),
     );
   }
 

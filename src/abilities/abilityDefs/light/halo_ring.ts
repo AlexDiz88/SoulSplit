@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "halo_ring",
   name: "Кольцо сияния",
   aspectId: "light",
-  status: "черновик",
+  status: "одобрено",
   icon: "halo_ring.png",
   hook: "клик пустой, асимметричное кольцо: 24-30 урона света + ослепление -30% точности автоатак на 3 с",
   description:
@@ -35,6 +35,18 @@ const def: AbilityCatalogDef = {
       "C - 24 урона + ослепление, (dcol -2, drow -1)",
       "D - 24 урона + ослепление, (dcol -1, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "light",
+    glyph: "◯",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      blindDuration: 3,
+      blindPotency: 0.3,
+      haloRingSecondaryDamage: 24,
+    },
   },
 };
 

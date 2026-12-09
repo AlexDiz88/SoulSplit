@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "judgment_seal",
   name: "Печать суда",
   aspectId: "light",
-  status: "черновик",
+  status: "одобрено",
   icon: "judgment_seal.png",
   hook: "без урона, печать на цели 6 с: следующая способность Света по ней +30% урона",
   description:
@@ -21,6 +21,17 @@ const def: AbilityCatalogDef = {
   ],
   extra:
     "повторное наложение на ту же цель обновляет длительность печати, бонус урона не суммируется",
+  combat: {
+    aspect: "light",
+    glyph: "☍",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: {
+      judgmentSealDuration: 6,
+      judgmentSealDamageAmp: 0.3,
+    },
+  },
 };
 
 export default def;

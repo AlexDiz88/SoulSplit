@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "solar_requiem",
   name: "Солнечный реквием",
   aspectId: "light",
-  status: "черновик",
+  status: "одобрено",
   icon: "solar_requiem.png",
   hook: "каст 2.5 с, кд 14 с: 15 урона света всем + ослепление -35% точности автоатак на 3 с",
   description:
@@ -21,6 +21,18 @@ const def: AbilityCatalogDef = {
     "15 урона света каждому врагу",
     "ослепление на 3 с: точность автоатак снижена на 35%",
   ],
+  combat: {
+    aspect: "light",
+    glyph: "☀",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 0,
+    effects: {
+      castTime: 2.5,
+      blindDuration: 3,
+      blindPotency: 0.35,
+    },
+  },
 };
 
 export default def;

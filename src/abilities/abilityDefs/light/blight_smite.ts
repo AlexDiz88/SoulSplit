@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "blight_smite",
   name: "Кара скверны",
   aspectId: "light",
-  status: "черновик",
+  status: "одобрено",
   icon: "blight_smite.png",
   hook: "цель: 28 света; +22, если аспект цели смерть или тьма",
   description:
@@ -21,6 +21,14 @@ const def: AbilityCatalogDef = {
     "если аспект цели смерть или тьма: дополнительно 22 урона света",
   ],
   zone: null,
+  combat: {
+    aspect: "light",
+    glyph: "†",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { aspectSmiteBonus: 22 },
+  },
 };
 
 export default def;

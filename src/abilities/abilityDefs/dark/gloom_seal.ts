@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "gloom_seal",
   name: "Печать мрака",
   aspectId: "dark",
-  status: "черновик",
+  status: "одобрено",
   icon: "gloom_seal.png",
   hook: "цель: без урона, печать 6 с: усиливает Срыв мрака / Клин затмения / Трясину пустоты по цели",
   description:
@@ -23,6 +23,14 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Повторная печать на той же цели обновляет срок. На цели одна печать мрака.",
   zone: null,
+  combat: {
+    aspect: "dark",
+    glyph: "☉",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { gloomSealDuration: 6 },
+  },
 };
 
 export default def;

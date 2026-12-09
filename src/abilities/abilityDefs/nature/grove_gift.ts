@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "grove_gift",
   name: "Дар рощи",
   aspectId: "nature",
-  status: "черновик",
+  status: "одобрено",
   icon: "grove_gift.png",
   hook: "на себя: мгновенное лечение 48 + снимает один дебафф, без урона врагам",
   description:
@@ -22,6 +22,14 @@ const def: AbilityCatalogDef = {
     "без урона по врагам",
   ],
   zone: null,
+  combat: {
+    aspect: "nature",
+    glyph: "💚",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: { healAmount: 48 },
+  },
 };
 
 export default def;

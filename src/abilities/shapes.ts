@@ -391,6 +391,129 @@ export function plagueBandCells(origin: GridPos): { pos: GridPos; full: boolean 
   return clawSweepCells(origin);
 }
 
+/** Пелена мрака: клик без эффекта, ортогональный крест из 4 клеток. */
+export function gloomVeilCells(origin: GridPos): GridPos[] {
+  return ashRingCells(origin);
+}
+
+/**
+ * Клин затмения: клик (полный) + две клетки вдаль по бокам.
+ * (0,0), (-1,-1), (+1,-1).
+ */
+export function eclipseWedgeCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  const deltas = [
+    { col: 0, row: 0, full: true },
+    { col: -1, row: -1, full: false },
+    { col: 1, row: -1, full: false },
+  ];
+  const out: { pos: GridPos; full: boolean }[] = [];
+  for (const d of deltas) {
+    const pos = { col: origin.col + d.col, row: origin.row + d.row };
+    if (inBounds(pos)) out.push({ pos, full: d.full });
+  }
+  return out;
+}
+
+/** Трясина пустоты: столбец из 3 клеток через клик. */
+export function voidMireCells(origin: GridPos): GridPos[] {
+  const deltas = [
+    { col: 0, row: -1 },
+    { col: 0, row: 0 },
+    { col: 0, row: 1 },
+  ];
+  const out: GridPos[] = [];
+  for (const d of deltas) {
+    const pos = { col: origin.col + d.col, row: origin.row + d.row };
+    if (inBounds(pos)) out.push(pos);
+  }
+  return out;
+}
+
+/** Тотем рощи: клик + четыре ортогонали. */
+export function groveTotemCells(origin: GridPos): GridPos[] {
+  const out: GridPos[] = [];
+  if (inBounds(origin)) out.push({ ...origin });
+  out.push(...orthoNeighbors(origin));
+  return out;
+}
+
+/** Живой частокол: столбец из 3 через клик (клик ±1 ряд). */
+export function livingPalisadeCells(origin: GridPos): GridPos[] {
+  const out: GridPos[] = [];
+  for (const dr of [-1, 0, 1]) {
+    const pos = { col: origin.col, row: origin.row + dr };
+    if (inBounds(pos)) out.push(pos);
+  }
+  return out;
+}
+
+/**
+ * Колючая поросль: клик без эффекта; A (-1,-1), (+1,-1), (+2,0), (-1,+1).
+ */
+export function briarGrowthCells(origin: GridPos): GridPos[] {
+  const deltas = [
+    { col: -1, row: -1 },
+    { col: 1, row: -1 },
+    { col: 2, row: 0 },
+    { col: -1, row: 1 },
+  ];
+  const out: GridPos[] = [];
+  for (const d of deltas) {
+    const pos = { col: origin.col + d.col, row: origin.row + d.row };
+    if (inBounds(pos)) out.push(pos);
+  }
+  return out;
+}
+
+/** Кольцо паники: ортогональный крест из 4 клеток (клик без эффекта). */
+export function panicRingCells(origin: GridPos): GridPos[] {
+  return ashRingCells(origin);
+}
+
+/** Раскол внимания: диагональ NW-SE через клик (3 клетки). */
+export function attentionRiftCells(origin: GridPos): GridPos[] {
+  return coalTrailCells(origin);
+}
+
+/** Поле забытья: тот же шахматный узор, что у Колючей поросли. */
+export function oblivionFieldCells(origin: GridPos): GridPos[] {
+  return briarGrowthCells(origin);
+}
+
+/** Косой град: диагональ NW-SE через клик (3 клетки). */
+export function skewHailCells(origin: GridPos): GridPos[] {
+  return coalTrailCells(origin);
+}
+
+/** Тихая петля: клик без эффекта, четыре угловые клетки. */
+export function silentNooseCells(origin: GridPos): GridPos[] {
+  return poisonBushCells(origin);
+}
+
+/**
+ * Кольцо сияния: клик без эффекта; A/B полный, C/D вторичный.
+ * A (-1,-2), B (+1,-1), C (-2,-1), D (-1,+1).
+ */
+export function haloRingCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  const deltas = [
+    { col: -1, row: -2, full: true },
+    { col: 1, row: -1, full: true },
+    { col: -2, row: -1, full: false },
+    { col: -1, row: 1, full: false },
+  ];
+  const out: { pos: GridPos; full: boolean }[] = [];
+  for (const d of deltas) {
+    const pos = { col: origin.col + d.col, row: origin.row + d.row };
+    if (inBounds(pos)) out.push({ pos, full: d.full });
+  }
+  return out;
+}
+
+/** Столб сияния: столбец из 3 через клик (клик ±1 ряд). */
+export function radiantPillarCells(origin: GridPos): GridPos[] {
+  return livingPalisadeCells(origin);
+}
+
 /**
  * Морозное дыхание: буква Т от клика на 1-м (ближнем) ряду.
  * Ствол на 3 клетки вдаль + бока на дальней клетке ствола. 4-й ряд не задевает.

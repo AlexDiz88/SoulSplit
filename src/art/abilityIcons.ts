@@ -20,9 +20,26 @@ import iceShardIconUrl from "../../assets/art/skills/ice_shard.png";
 import frostWreathIconUrl from "../../assets/art/skills/frost_wreath.png";
 import bitterChillIconUrl from "../../assets/art/skills/bitter_chill.png";
 import hammerThrowIconUrl from "../../assets/art/skills/hammer_throw.png";
+import dawnBarrierIconUrl from "../../assets/art/skills/dawn_barrier.png";
+import sanctifyingRayIconUrl from "../../assets/art/skills/sanctifying_ray.png";
+import haloRingIconUrl from "../../assets/art/skills/halo_ring.png";
+import solarRequiemIconUrl from "../../assets/art/skills/solar_requiem.png";
+import judgmentSealIconUrl from "../../assets/art/skills/judgment_seal.png";
+import healingLightIconUrl from "../../assets/art/skills/healing_light.png";
+import radiantPillarIconUrl from "../../assets/art/skills/radiant_pillar.png";
+import blightSmiteIconUrl from "../../assets/art/skills/blight_smite.png";
+import martyrOathIconUrl from "../../assets/art/skills/martyr_oath.png";
 import emptySkillIconUrl from "../../assets/art/skills/no_image.png";
 import severArteryIconUrl from "../../assets/art/skills/sever_artery.png";
 import shadowStrikeIconUrl from "../../assets/art/skills/shadow_strike.png";
+import shadowMarkIconUrl from "../../assets/art/skills/shadow_mark.png";
+import backstabIconUrl from "../../assets/art/skills/backstab.png";
+import vanishIconUrl from "../../assets/art/skills/vanish.png";
+import silentBladeIconUrl from "../../assets/art/skills/silent_blade.png";
+import shadowVeilIconUrl from "../../assets/art/skills/shadow_veil.png";
+import daggerFanIconUrl from "../../assets/art/skills/dagger_fan.png";
+import smokeScreenIconUrl from "../../assets/art/skills/smoke_screen.png";
+import bladeWhisperIconUrl from "../../assets/art/skills/blade_whisper.png";
 import windGustIconUrl from "../../assets/art/skills/wind_gust.png";
 import windSpeedIconUrl from "../../assets/art/skills/wind_speed.png";
 import squallIconUrl from "../../assets/art/skills/squall.png";
@@ -33,9 +50,24 @@ import darkArrowIconUrl from "../../assets/art/skills/dark_arrow.png";
 import behindBacksIconUrl from "../../assets/art/skills/behind_backs.png";
 import livingBonesIconUrl from "../../assets/art/skills/living_bones.png";
 import demoralizingShoutIconUrl from "../../assets/art/skills/demoralizing_shout.png";
+import crushingBlowIconUrl from "../../assets/art/skills/crushing_blow.png";
+import shoulderChargeIconUrl from "../../assets/art/skills/shoulder_charge.png";
+import titanStompIconUrl from "../../assets/art/skills/titan_stomp.png";
+import woundSuppressIconUrl from "../../assets/art/skills/wound_suppress.png";
+import ironBastionIconUrl from "../../assets/art/skills/iron_bastion.png";
+import steelMirrorIconUrl from "../../assets/art/skills/steel_mirror.png";
+import stunningRoarIconUrl from "../../assets/art/skills/stunning_roar.png";
+import lineBreakIconUrl from "../../assets/art/skills/line_break.png";
 import rejuvenationIconUrl from "../../assets/art/skills/rejuvenation.png";
 import rootGraspIconUrl from "../../assets/art/skills/root_grasp.png";
 import poisonBushIconUrl from "../../assets/art/skills/poison_bush.png";
+import briarStingIconUrl from "../../assets/art/skills/briar_sting.png";
+import groveTotemIconUrl from "../../assets/art/skills/grove_totem.png";
+import livingPalisadeIconUrl from "../../assets/art/skills/living_palisade.png";
+import thornSwarmIconUrl from "../../assets/art/skills/thorn_swarm.png";
+import briarGrowthIconUrl from "../../assets/art/skills/briar_growth.png";
+import groveGiftIconUrl from "../../assets/art/skills/grove_gift.png";
+import groveWardenIconUrl from "../../assets/art/skills/grove_warden.png";
 import arcaneMissilesIconUrl from "../../assets/art/skills/arcane_missiles.png";
 import beastBiteIconUrl from "../../assets/art/skills/beast_bite.png";
 import clawSweepIconUrl from "../../assets/art/skills/claw_sweep.png";
@@ -140,6 +172,36 @@ import blightWhisperIconUrl from "../../assets/art/skills/blight_whisper.png";
 import hexFieldIconUrl from "../../assets/art/skills/hex_field.png";
 import plagueBandIconUrl from "../../assets/art/skills/plague_band.png";
 import blightTransferIconUrl from "../../assets/art/skills/blight_transfer.png";
+import trueShotIconUrl from "../../assets/art/skills/true_shot.png";
+import hunterMarkIconUrl from "../../assets/art/skills/hunter_mark.png";
+import quarryBreakIconUrl from "../../assets/art/skills/quarry_break.png";
+import steelSnareIconUrl from "../../assets/art/skills/steel_snare.png";
+import huntingHoundIconUrl from "../../assets/art/skills/hunting_hound.png";
+import skewHailIconUrl from "../../assets/art/skills/skew_hail.png";
+import driveCallIconUrl from "../../assets/art/skills/drive_call.png";
+import hunterFervorIconUrl from "../../assets/art/skills/hunter_fervor.png";
+import silentNooseIconUrl from "../../assets/art/skills/silent_noose.png";
+import counterShotIconUrl from "../../assets/art/skills/counter_shot.png";
+import willStrikeIconUrl from "../../assets/art/skills/will_strike.png";
+import dominateIconUrl from "../../assets/art/skills/dominate.png";
+import thoughtSilenceIconUrl from "../../assets/art/skills/thought_silence.png";
+import willSealIconUrl from "../../assets/art/skills/will_seal.png";
+import mindExchangeIconUrl from "../../assets/art/skills/mind_exchange.png";
+import panicRingIconUrl from "../../assets/art/skills/panic_ring.png";
+import attentionRiftIconUrl from "../../assets/art/skills/attention_rift.png";
+import oblivionFieldIconUrl from "../../assets/art/skills/oblivion_field.png";
+import mindWardIconUrl from "../../assets/art/skills/mind_ward.png";
+import terrorChorusIconUrl from "../../assets/art/skills/terror_chorus.png";
+import darkSpikeIconUrl from "../../assets/art/skills/dark_spike.png";
+import gloomSealIconUrl from "../../assets/art/skills/gloom_seal.png";
+import gloomRuptureIconUrl from "../../assets/art/skills/gloom_rupture.png";
+import incorporealIconUrl from "../../assets/art/skills/incorporeal.png";
+import blackTerrorIconUrl from "../../assets/art/skills/black_terror.png";
+import gloomVeilIconUrl from "../../assets/art/skills/gloom_veil.png";
+import eclipseWedgeIconUrl from "../../assets/art/skills/eclipse_wedge.png";
+import umbralHarvestIconUrl from "../../assets/art/skills/umbral_harvest.png";
+import voidMireIconUrl from "../../assets/art/skills/void_mire.png";
+import darkEchoIconUrl from "../../assets/art/skills/dark_echo.png";
 import type { AbilityId } from "../types";
 
 /** Круглый плейсхолдер пустого слота панели способностей. */
@@ -168,10 +230,35 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   twin_hearth: twinHearthIconUrl,
   heat_fall: heatFallIconUrl,
   hammer_throw: hammerThrowIconUrl,
+  dawn_barrier: dawnBarrierIconUrl,
+  sanctifying_ray: sanctifyingRayIconUrl,
+  halo_ring: haloRingIconUrl,
+  solar_requiem: solarRequiemIconUrl,
+  judgment_seal: judgmentSealIconUrl,
+  healing_light: healingLightIconUrl,
+  radiant_pillar: radiantPillarIconUrl,
+  blight_smite: blightSmiteIconUrl,
+  martyr_oath: martyrOathIconUrl,
   titan_might: titanMightIconUrl,
   demoralizing_shout: demoralizingShoutIconUrl,
+  crushing_blow: crushingBlowIconUrl,
+  shoulder_charge: shoulderChargeIconUrl,
+  titan_stomp: titanStompIconUrl,
+  wound_suppress: woundSuppressIconUrl,
+  iron_bastion: ironBastionIconUrl,
+  steel_mirror: steelMirrorIconUrl,
+  stunning_roar: stunningRoarIconUrl,
+  line_break: lineBreakIconUrl,
   sever_artery: severArteryIconUrl,
   shadow_strike: shadowStrikeIconUrl,
+  shadow_mark: shadowMarkIconUrl,
+  backstab: backstabIconUrl,
+  vanish: vanishIconUrl,
+  silent_blade: silentBladeIconUrl,
+  shadow_veil: shadowVeilIconUrl,
+  dagger_fan: daggerFanIconUrl,
+  smoke_screen: smokeScreenIconUrl,
+  blade_whisper: bladeWhisperIconUrl,
   wind_gust: windGustIconUrl,
   wind_speed: windSpeedIconUrl,
   squall: squallIconUrl,
@@ -184,6 +271,13 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   rejuvenation: rejuvenationIconUrl,
   root_grasp: rootGraspIconUrl,
   poison_bush: poisonBushIconUrl,
+  briar_sting: briarStingIconUrl,
+  grove_totem: groveTotemIconUrl,
+  living_palisade: livingPalisadeIconUrl,
+  thorn_swarm: thornSwarmIconUrl,
+  briar_growth: briarGrowthIconUrl,
+  grove_gift: groveGiftIconUrl,
+  grove_warden: groveWardenIconUrl,
   arcane_missiles: arcaneMissilesIconUrl,
   beast_bite: beastBiteIconUrl,
   claw_sweep: clawSweepIconUrl,
@@ -288,4 +382,34 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   hex_field: hexFieldIconUrl,
   plague_band: plagueBandIconUrl,
   blight_transfer: blightTransferIconUrl,
+  true_shot: trueShotIconUrl,
+  hunter_mark: hunterMarkIconUrl,
+  quarry_break: quarryBreakIconUrl,
+  steel_snare: steelSnareIconUrl,
+  hunting_hound: huntingHoundIconUrl,
+  skew_hail: skewHailIconUrl,
+  drive_call: driveCallIconUrl,
+  hunter_fervor: hunterFervorIconUrl,
+  silent_noose: silentNooseIconUrl,
+  counter_shot: counterShotIconUrl,
+  will_strike: willStrikeIconUrl,
+  dominate: dominateIconUrl,
+  thought_silence: thoughtSilenceIconUrl,
+  will_seal: willSealIconUrl,
+  mind_exchange: mindExchangeIconUrl,
+  panic_ring: panicRingIconUrl,
+  attention_rift: attentionRiftIconUrl,
+  oblivion_field: oblivionFieldIconUrl,
+  mind_ward: mindWardIconUrl,
+  terror_chorus: terrorChorusIconUrl,
+  dark_spike: darkSpikeIconUrl,
+  gloom_seal: gloomSealIconUrl,
+  gloom_rupture: gloomRuptureIconUrl,
+  incorporeal: incorporealIconUrl,
+  black_terror: blackTerrorIconUrl,
+  gloom_veil: gloomVeilIconUrl,
+  eclipse_wedge: eclipseWedgeIconUrl,
+  umbral_harvest: umbralHarvestIconUrl,
+  void_mire: voidMireIconUrl,
+  dark_echo: darkEchoIconUrl,
 };

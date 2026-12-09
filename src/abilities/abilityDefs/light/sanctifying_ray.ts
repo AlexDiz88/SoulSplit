@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "sanctifying_ray",
   name: "Освящающий луч",
   aspectId: "light",
-  status: "черновик",
+  status: "одобрено",
   icon: "sanctifying_ray.png",
   hook: "38 урона света по цели; +20, если на цели любой дебафф (any_debuff)",
   description:
@@ -19,6 +19,14 @@ const def: AbilityCatalogDef = {
     "38 урона света по выбранному врагу",
     "если на цели любой дебафф (any_debuff): ещё 20 урона света",
   ],
+  combat: {
+    aspect: "light",
+    glyph: "✝",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { anyDebuffBonus: 20 },
+  },
 };
 
 export default def;

@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "vanish",
   name: "Исчезновение",
   aspectId: "stealth",
-  status: "черновик",
+  status: "одобрено",
   icon: "vanish.png",
   hook: "на себя: невидимость 2.5 с; следующий удар Скрытности или автоатака +40% урона",
   description:
@@ -23,6 +23,18 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Получение урона по площади может сорвать невидимость досрочно.",
   zone: null,
+  combat: {
+    aspect: "stealth",
+    glyph: "☁",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: {
+      vanishDuration: 2.5,
+      shadowAmpDuration: 12,
+      shadowAmpPotency: 0.4,
+    },
+  },
 };
 
 export default def;

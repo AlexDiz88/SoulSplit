@@ -108,14 +108,39 @@ description: >-
 | ice_arrow | мгновенная | projectile_impact | эталон промаха |
 | fireball | мгновенная | projectile_impact | |
 | hammer_throw | мгновенная | projectile_impact | |
+| dawn_barrier | мгновенная | self_buff_sync | щит 62 + снятие одного дебаффа |
+| sanctifying_ray | мгновенная | projectile_impact | +20 при any_debuff |
+| halo_ring | мгновенная | zone_after_vfx | пустой клик, асим. кольцо 30/24 + blind −30% |
+| solar_requiem | каст 2.5 | multi_callback после волны | blind −35% всем |
+| judgment_seal | мгновенная | projectile_impact | метка без урона; next light +30% |
+| healing_light | мгновенная | self_buff_sync | heal 52 |
+| radiant_pillar | мгновенная | zone_after_vfx | столбец 3 + blind −30% |
+| blight_smite | мгновенная | projectile_impact | +22 vs necromancy/dark |
+| martyr_oath | мгновенная | self_buff_sync | regen 12/с + exposed +15% |
 | sever_artery | мгновенная | instant_frame | |
 | ice_shield | мгновенная | self_buff_sync | |
 | shadow_strike | мгновенная | projectile_impact / рывок | sameEnemyOnCell |
+| shadow_mark | мгновенная | projectile_impact | метка без урона |
+| backstab | мгновенная | projectile_impact | 32 / 58 с меткой + forceCrit + снятие |
+| vanish | мгновенная | self_buff_sync | hide 2.5 с + shadow_amp +40% |
+| silent_blade | мгновенная | projectile_impact | silence 2.5 с; метка +10 |
+| shadow_veil | мгновенная | self_buff_sync | физ. уклонение +35% 5 с |
+| dagger_fan | мгновенная | zone_after_vfx | пустой клик, ±1 col; метка +8 |
+| smoke_screen | мгновенная | zone_after_vfx | ortho 4; blind −35% 4 с |
+| blade_whisper | каст 2 | multi_callback после волны | 12 всем + slow −25% 3 с |
 | flame_cone | мгновенная | zone_after_vfx | |
 | frost_breath | мгновенная | zone_after_vfx | ближний ряд |
 | avalanche | каст 2.5 | multi_callback после волны | подготовка в бое, VFX без windup |
 | arcane_missiles | канал 3×1 с | projectile_impact на стадию | стадии в тике боя, срыв на hard CC |
 | titan_might, wind_speed, demoralizing_shout | мгновенная | instant_frame / self_buff_sync | |
+| crushing_blow | мгновенная | projectile_impact (рывок) | ближний ряд, стан 1.8 с |
+| shoulder_charge | мгновенная | projectile_impact | pull на 1 шаг к герою |
+| titan_stomp | мгновенная | zone_after_vfx | ряд 3: 24+стан / 18 |
+| wound_suppress | мгновенная | projectile_impact | heal −50% 6 с |
+| iron_bastion | мгновенная | self_buff_sync | DR −25% + блок +25% |
+| steel_mirror | мгновенная | self_buff_sync | первая ability −40% + riposte 22 |
+| stunning_roar | каст 2.5 | multi_callback после волны | стан 1.2 с всем |
+| line_break | мгновенная | zone_after_vfx | диагональ 3 + slow −25% 3 с |
 | beast_bite | мгновенная | instant_frame | метка добычи +25% входящего |
 | claw_sweep | мгновенная | zone_after_vfx | горизонталь 40/26 |
 | pounce | мгновенная | projectile_impact (рывок) | стан 1.5 с при any_debuff+DoT |
@@ -194,6 +219,43 @@ description: >-
 | saw_strip | мгновенная | zone field DoT | ряд 3, 7/с 4 с |
 | magnetic_clamp | мгновенная | projectile_impact | root 2.5 с |
 | emp_pulse | каст 2.5 | multi_callback после волны | interrupt + blind −25% |
+| briar_sting | мгновенная | projectile_impact | яд 7/с 4 с |
+| grove_totem | мгновенная | device field | тотем 6 с, импульс 1.5 с крест |
+| living_palisade | мгновенная | zone_after_vfx | столбец 3, только root 2.2 с |
+| thorn_swarm | каст 2.5 | multi_callback после волны | яд: +8 и root 1.5 с |
+| briar_growth | мгновенная | zone field DoT | 4 клетки, 6/с 4 с + slow −25% 3 с |
+| grove_gift | мгновенная | self_buff_sync | heal 48 + один дебафф |
+| grove_warden | мгновенная | self_buff_sync (призыв) | слот призыва как wolf_spirit |
+| true_shot | мгновенная | projectile_impact | 42 физ |
+| hunter_mark | мгновенная | projectile_impact | метка без урона |
+| quarry_break | мгновенная | projectile_impact | 26 / 52 с меткой + снятие |
+| steel_snare | мгновенная | trap field | капкан; trigger on enter; root 1.5 |
+| hunting_hound | каст 1.5 | self_buff_sync (призыв) | слот призыва как wolf_spirit |
+| skew_hail | мгновенная | zone_after_vfx | диагональ 3; метка +8 |
+| drive_call | каст 2.5 | multi_callback после волны | slow −25% всем |
+| hunter_fervor | мгновенная | self_buff_sync | atk +30% 5 с |
+| silent_noose | мгновенная | delayed zone 2 с | 4 угла; slow −25%; метка +8 |
+| counter_shot | мгновенная | self_buff_sync | первый удар - ответ 28 физ |
+| will_strike | мгновенная | projectile_impact | stun 1.5 / 2.2 +10 по Печати воли |
+| dominate | каст 1.5 | projectile_impact | charm 4 / 5.5 по печати |
+| thought_silence | мгновенная | projectile_impact | silence 3 с |
+| will_seal | мгновенная | projectile_impact | метка без урона |
+| mind_exchange | мгновенная | zone_after_vfx (swap) | обмен с дальним + slow −25% |
+| panic_ring | мгновенная | zone_after_vfx | пустой клик, fear + slow |
+| attention_rift | мгновенная | zone_after_vfx | диагональ 18 + blind −35% |
+| oblivion_field | мгновенная | zone field silence | пустой клик, молчание на клетках |
+| mind_ward | мгновенная | self_buff_sync | щит 55 + первый CC −50% |
+| terror_chorus | каст 2.5 | multi_callback после волны | fear 2 / 3 +8 по печати |
+| dark_spike | мгновенная | projectile_impact | 40 тьмы |
+| gloom_seal | мгновенная | projectile_impact | метка без урона |
+| gloom_rupture | мгновенная | projectile_impact | 26 / 52 с печатью + снятие |
+| incorporeal | мгновенная | self_buff_sync | DR −35% 5 с |
+| black_terror | каст 2.5 | multi_callback после волны | atk −30% 4 с всем |
+| gloom_veil | мгновенная | zone_after_vfx | пустой клик, slow −35% 4 с |
+| eclipse_wedge | мгновенная | zone_after_vfx | клин 28/18; печать +8 |
+| umbral_harvest | мгновенная | projectile_impact | 30 + heal 15 |
+| void_mire | мгновенная | delayed column 1.5 с | 22 + root 1.2; печать +8 |
+| dark_echo | мгновенная | self_buff_sync | первый удар - ответ 26 + slow −25% |
 
 При добавлении строки - обнови таблицу в этом файле.
 

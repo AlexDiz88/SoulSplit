@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "dawn_barrier",
   name: "Барьер рассвета",
   aspectId: "light",
-  status: "черновик",
+  status: "одобрено",
   icon: "dawn_barrier.png",
   hook: "щит 62 на 6 с + снимает один дебафф с героя, без урона по врагам",
   description:
@@ -19,6 +19,14 @@ const def: AbilityCatalogDef = {
     "щит 62 на 6 с",
     "снимает один дебафф с героя (новые не блокирует)",
   ],
+  combat: {
+    aspect: "light",
+    glyph: "☀",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: { shieldAmount: 62, shieldDuration: 6 },
+  },
 };
 
 export default def;

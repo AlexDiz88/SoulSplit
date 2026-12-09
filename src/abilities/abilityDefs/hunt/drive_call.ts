@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "drive_call",
   name: "Загон",
   aspectId: "hunt",
-  status: "черновик",
+  status: "одобрено",
   icon: "drive_call.png",
   hook: "все враги: каст 2.5 с, кд 14 с: 14 физ всем + скорость атаки всех врагов -25% на 3 с",
   description:
@@ -22,6 +23,20 @@ const def: AbilityCatalogDef = {
     "скорость атаки всех врагов снижена на 25% на 3 с",
   ],
   zone: null,
+  combat: {
+    aspect: "hunt",
+    glyph: "📯",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 0,
+    damageChannel: "physical",
+    attackRange: "ranged",
+    effects: {
+      castTime: 2.5,
+      slowDuration: 3,
+      slowPotency: attackSpeedReduceToSlowPotency(0.25),
+    },
+  },
 };
 
 export default def;

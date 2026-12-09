@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "radiant_pillar",
   name: "Столб сияния",
   aspectId: "light",
-  status: "черновик",
+  status: "одобрено",
   icon: "radiant_pillar.png",
   hook: "зона: столбец 3 клетки через клик; 26 света + ослепление -30% точности автоатак на 3 с",
   description:
@@ -33,6 +33,17 @@ const def: AbilityCatalogDef = {
       "X - клик, 26 урона и ослепление, (dcol 0, drow 0)",
       "A - то же: (dcol 0, drow -1), (dcol 0, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "light",
+    glyph: "┃",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      blindDuration: 3,
+      blindPotency: 0.3,
+    },
   },
 };
 

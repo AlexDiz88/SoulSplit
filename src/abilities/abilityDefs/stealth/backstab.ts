@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "backstab",
   name: "Удар в спину",
   aspectId: "stealth",
-  status: "черновик",
+  status: "одобрено",
   icon: "backstab.png",
   hook: "цель: 32 физич.; с Меткой тени 58, снятие метки и гарантированный крит удара",
   description:
@@ -21,6 +21,16 @@ const def: AbilityCatalogDef = {
     "если на цели Метка тени: 58 физического урона, удар считается критическим, метка снимается",
   ],
   zone: null,
+  combat: {
+    aspect: "stealth",
+    glyph: "🗡",
+    targetMode: "enemy",
+    range: "melee",
+    reach: 1,
+    damageChannel: "physical",
+    attackRange: "melee",
+    effects: { shadowMarkMarkedDamage: 58 },
+  },
 };
 
 export default def;

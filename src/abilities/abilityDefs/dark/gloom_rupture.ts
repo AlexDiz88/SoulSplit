@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "gloom_rupture",
   name: "Срыв мрака",
   aspectId: "dark",
-  status: "черновик",
+  status: "одобрено",
   icon: "gloom_rupture.png",
   hook: "цель: 26 тьмы; с Печатью мрака 52 и снятие печати",
   description:
@@ -21,6 +21,16 @@ const def: AbilityCatalogDef = {
     "если на цели Печать мрака: 52 урона тьмы и печать снимается",
   ],
   zone: null,
+  combat: {
+    aspect: "dark",
+    glyph: "✱",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    damageChannel: "magical",
+    attackRange: "ranged",
+    effects: { gloomSealMarkedDamage: 52 },
+  },
 };
 
 export default def;

@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "stunning_roar",
   name: "Оглушающий рёв",
   aspectId: "might",
-  status: "черновик",
+  status: "одобрено",
   icon: "stunning_roar.png",
   hook: "все враги: каст 2.5 с, кд 14 с: 14 физич. всем + оглушение 1.2 с",
   description:
@@ -22,6 +22,16 @@ const def: AbilityCatalogDef = {
     "оглушение 1.2 с у каждого поражённого",
   ],
   zone: null,
+  combat: {
+    aspect: "might",
+    glyph: "🔊",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 0,
+    damageChannel: "physical",
+    attackRange: "ranged",
+    effects: { castTime: 2.5, stunDuration: 1.2 },
+  },
 };
 
 export default def;

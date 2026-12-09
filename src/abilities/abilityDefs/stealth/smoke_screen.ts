@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "smoke_screen",
   name: "Дымовая завеса",
   aspectId: "stealth",
-  status: "черновик",
+  status: "одобрено",
   icon: "smoke_screen.png",
   hook: "зона: клик пустой, кольцо 4 клеток; без урона, точность автоатак -35% на 4 с",
   description:
@@ -33,6 +33,17 @@ const def: AbilityCatalogDef = {
       "`+` - точка клика, без эффекта, (dcol 0, drow 0)",
       "A - ослепление точности: (0, -1), (-1, 0), (+1, 0), (0, +1)",
     ],
+  },
+  combat: {
+    aspect: "stealth",
+    glyph: "◯",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      blindDuration: 4,
+      blindPotency: 0.35,
+    },
   },
 };
 

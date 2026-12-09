@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "attention_rift",
   name: "Раскол внимания",
   aspectId: "mind",
-  status: "черновик",
+  status: "одобрено",
   icon: "attention_rift.png",
   hook: "зона: диагональ 3 клетки через клик; 18 разума + точность автоатак -35% на 4 с",
   description:
@@ -33,6 +33,17 @@ const def: AbilityCatalogDef = {
       "X - клик, 18 урона и ослепление точности, (dcol 0, drow 0)",
       "A - то же: (dcol -1, drow -1), (dcol +1, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "mind",
+    glyph: "∕",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      blindDuration: 4,
+      blindPotency: 0.35,
+    },
   },
 };
 

@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "silent_noose",
   name: "Тихая петля",
   aspectId: "hunt",
-  status: "черновик",
+  status: "одобрено",
   icon: "silent_noose.png",
   hook: "зона: клик пустой, 4 угла вокруг; через 2 с 24 физ + скорость атаки -25% на 3 с; по метке +8",
   description:
@@ -35,6 +36,21 @@ const def: AbilityCatalogDef = {
       "`+` - точка клика, без эффекта, (dcol 0, drow 0)",
       "A - срыв через 2 с, (dcol -1, drow -1), (dcol +1, drow -1), (dcol -1, drow +1), (dcol +1, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "hunt",
+    glyph: "⌖",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    damageChannel: "physical",
+    attackRange: "ranged",
+    effects: {
+      reactionDelay: 2,
+      slowDuration: 3,
+      slowPotency: attackSpeedReduceToSlowPotency(0.25),
+      hunterMarkBonus: 8,
+    },
   },
 };
 

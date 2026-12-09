@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "shoulder_charge",
   name: "Рывок плечом",
   aspectId: "might",
-  status: "черновик",
+  status: "одобрено",
   icon: "shoulder_charge.png",
   hook: "цель: 30 физич. + сдвиг цели на 1 шаг ближе к герою (если место свободно)",
   description:
@@ -22,6 +22,15 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Если сдвиг невозможен, урон всё равно проходит.",
   zone: null,
+  combat: {
+    aspect: "might",
+    glyph: "⊳",
+    targetMode: "enemy",
+    range: "any",
+    reach: 4,
+    damageChannel: "physical",
+    attackRange: "melee",
+  },
 };
 
 export default def;

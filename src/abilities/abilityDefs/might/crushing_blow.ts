@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "crushing_blow",
   name: "Сокрушающий удар",
   aspectId: "might",
-  status: "черновик",
+  status: "одобрено",
   icon: "crushing_blow.png",
   hook: "цель: 44 физич. + оглушение 1.8 с; только ближний ряд",
   description:
@@ -22,6 +22,16 @@ const def: AbilityCatalogDef = {
     "только цели в ближнем ряду",
   ],
   zone: null,
+  combat: {
+    aspect: "might",
+    glyph: "⚒",
+    targetMode: "enemy",
+    range: "melee",
+    reach: 1,
+    damageChannel: "physical",
+    attackRange: "melee",
+    effects: { stunDuration: 1.8 },
+  },
 };
 
 export default def;

@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "counter_shot",
   name: "Ответный выстрел",
   aspectId: "hunt",
-  status: "черновик",
+  status: "одобрено",
   icon: "counter_shot.png",
   hook: "на себя: 6 с; первый удар по герою - ответ 28 физ по бьющему, затем эффект спадает",
   description:
@@ -22,6 +22,19 @@ const def: AbilityCatalogDef = {
     "если за 6 с удара не было - эффект просто истекает",
   ],
   zone: null,
+  combat: {
+    aspect: "hunt",
+    glyph: "⇉",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    damageChannel: "physical",
+    attackRange: "ranged",
+    effects: {
+      counterShotDuration: 6,
+      counterShotReflectDamage: 28,
+    },
+  },
 };
 
 export default def;

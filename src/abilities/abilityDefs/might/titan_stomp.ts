@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "titan_stomp",
   name: "Топот титана",
   aspectId: "might",
-  status: "черновик",
+  status: "одобрено",
   icon: "titan_stomp.png",
   hook: "зона: ряд из 3 через клик; 24 физич. в клике + оглушение 1.2 с, по 18 на соседях",
   description:
@@ -34,6 +34,16 @@ const def: AbilityCatalogDef = {
       "A - 18 урона, (dcol -1, drow 0)",
       "B - 18 урона, (dcol +1, drow 0)",
     ],
+  },
+  combat: {
+    aspect: "might",
+    glyph: "☷",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    damageChannel: "physical",
+    attackRange: "melee",
+    effects: { stunDuration: 1.2, zoneSecondaryRatio: 0.75 },
   },
 };
 

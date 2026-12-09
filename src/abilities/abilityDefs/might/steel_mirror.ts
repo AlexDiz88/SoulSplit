@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "steel_mirror",
   name: "Зеркало стали",
   aspectId: "might",
-  status: "черновик",
+  status: "одобрено",
   icon: "steel_mirror.png",
   hook: "на себя: 6 с; первая способность врага по герою: её урон -40% и ответ 22 физич. кастеру",
   description:
@@ -24,6 +24,18 @@ const def: AbilityCatalogDef = {
   ],
   extra: "Автоатаки зеркало не отражает.",
   zone: null,
+  combat: {
+    aspect: "might",
+    glyph: "▣",
+    targetMode: "ally",
+    range: "any",
+    reach: 0,
+    effects: {
+      steelMirrorDuration: 6,
+      steelMirrorMitigate: 0.4,
+      steelMirrorRiposte: 22,
+    },
+  },
 };
 
 export default def;

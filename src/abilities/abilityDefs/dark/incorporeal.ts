@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "incorporeal",
   name: "Бестелесность",
   aspectId: "dark",
-  status: "черновик",
+  status: "одобрено",
   icon: "incorporeal.png",
   hook: "на себя: входящий урон снижен на 35% на 5 с, без урона по врагам",
   description:
@@ -21,6 +21,17 @@ const def: AbilityCatalogDef = {
     "без урона по врагам",
   ],
   zone: null,
+  combat: {
+    aspect: "dark",
+    glyph: "◌",
+    targetMode: "ally",
+    range: "any",
+    reach: 0,
+    effects: {
+      damageTakenReduceDuration: 5,
+      damageTakenReduceMult: 0.65,
+    },
+  },
 };
 
 export default def;

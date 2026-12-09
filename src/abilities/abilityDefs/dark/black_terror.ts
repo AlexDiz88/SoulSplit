@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "black_terror",
   name: "Чёрный ужас",
   aspectId: "dark",
-  status: "черновик",
+  status: "одобрено",
   icon: "black_terror.png",
   hook: "все враги: каст 2.5 с, кд 14 с: 14 тьмы всем + урон атаки всех врагов -30% на 4 с",
   description:
@@ -22,6 +22,20 @@ const def: AbilityCatalogDef = {
     "урон атаки всех врагов снижен на 30% на 4 с",
   ],
   zone: null,
+  combat: {
+    aspect: "dark",
+    glyph: "☠",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 0,
+    damageChannel: "magical",
+    attackRange: "ranged",
+    effects: {
+      castTime: 2.5,
+      atkDebuffDuration: 4,
+      atkDebuffMult: 0.7,
+    },
+  },
 };
 
 export default def;

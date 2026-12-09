@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "dark_echo",
   name: "Отзвук тьмы",
   aspectId: "dark",
-  status: "черновик",
+  status: "одобрено",
   icon: "dark_echo.png",
   hook: "на себя: 6 с; первый удар по герою - ответ 26 тьмы бьющему + скорость атаки -25% на 3 с, затем эффект спадает",
   description:
@@ -22,6 +23,20 @@ const def: AbilityCatalogDef = {
     "если за 6 с удара не было - эффект просто истекает",
   ],
   zone: null,
+  combat: {
+    aspect: "dark",
+    glyph: "♪",
+    targetMode: "ally",
+    range: "any",
+    reach: 0,
+    damageChannel: "magical",
+    attackRange: "melee",
+    effects: {
+      darkEchoDuration: 6,
+      slowDuration: 3,
+      slowPotency: attackSpeedReduceToSlowPotency(0.25),
+    },
+  },
 };
 
 export default def;

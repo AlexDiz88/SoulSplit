@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "silent_blade",
   name: "Тихий клинок",
   aspectId: "stealth",
-  status: "черновик",
+  status: "одобрено",
   icon: "silent_blade.png",
   hook: "цель: 24 физич. + молчание 2.5 с; по Метке тени +10",
   description:
@@ -22,6 +22,20 @@ const def: AbilityCatalogDef = {
     "если на цели Метка тени: дополнительно 10 физического урона (метка не снимается)",
   ],
   zone: null,
+  combat: {
+    aspect: "stealth",
+    glyph: "✂",
+    targetMode: "enemy",
+    range: "melee",
+    reach: 1,
+    damageChannel: "physical",
+    attackRange: "melee",
+    effects: {
+      silenceDuration: 2.5,
+      interruptsCast: true,
+      silentBladeMarkBonus: 10,
+    },
+  },
 };
 
 export default def;

@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "gloom_veil",
   name: "Пелена мрака",
   aspectId: "dark",
-  status: "черновик",
+  status: "одобрено",
   icon: "gloom_veil.png",
   hook: "зона: клик пустой, кольцо 4 клеток; без урона, скорость атаки -35% на 4 с",
   description:
@@ -34,6 +35,17 @@ const def: AbilityCatalogDef = {
       "`+` - точка клика, без эффекта, (dcol 0, drow 0)",
       "A - эффект, (dcol 0, drow -1), (dcol -1, drow 0), (dcol +1, drow 0), (dcol 0, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "dark",
+    glyph: "◎",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: {
+      slowDuration: 4,
+      slowPotency: attackSpeedReduceToSlowPotency(0.35),
+    },
   },
 };
 

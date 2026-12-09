@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "thorn_swarm",
   name: "Рой шипов",
   aspectId: "nature",
-  status: "черновик",
+  status: "одобрено",
   icon: "thorn_swarm.png",
   hook: "все враги: каст 2.5 с, кд 14 с: 13 природы всем; с ядом +8 и удержание 1.5 с",
   description:
@@ -22,6 +22,18 @@ const def: AbilityCatalogDef = {
     "если на цели уже есть яд: дополнительно 8 урона природы и удержание на клетке 1.5 с",
   ],
   zone: null,
+  combat: {
+    aspect: "nature",
+    glyph: "⚔",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 4,
+    effects: {
+      castTime: 2.5,
+      poisonBonusDamage: 8,
+      rootDuration: 1.5,
+    },
+  },
 };
 
 export default def;

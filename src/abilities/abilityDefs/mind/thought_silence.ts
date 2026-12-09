@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "thought_silence",
   name: "Молчание мысли",
   aspectId: "mind",
-  status: "черновик",
+  status: "одобрено",
   icon: "thought_silence.png",
   hook: "цель: без урона, молчание 3 с (блок способностей цели)",
   description:
@@ -22,6 +22,14 @@ const def: AbilityCatalogDef = {
     "автоатака и перемещение не блокируются",
   ],
   zone: null,
+  combat: {
+    aspect: "mind",
+    glyph: "⊘",
+    targetMode: "enemy",
+    range: "ranged",
+    reach: 4,
+    effects: { silenceDuration: 3 },
+  },
 };
 
 export default def;

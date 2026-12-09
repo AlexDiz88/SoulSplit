@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "blade_whisper",
   name: "Шёпот клинков",
   aspectId: "stealth",
-  status: "черновик",
+  status: "одобрено",
   icon: "blade_whisper.png",
   hook: "все враги: каст 2 с, кд 12 с: 12 физич. всем + скорость атаки -25% на 3 с",
   description:
@@ -22,6 +23,20 @@ const def: AbilityCatalogDef = {
     "скорость атаки всех врагов снижена на 25% на 3 с",
   ],
   zone: null,
+  combat: {
+    aspect: "stealth",
+    glyph: "〰",
+    targetMode: "all_enemies",
+    range: "any",
+    reach: 0,
+    damageChannel: "physical",
+    attackRange: "ranged",
+    effects: {
+      castTime: 2,
+      slowDuration: 3,
+      slowPotency: attackSpeedReduceToSlowPotency(0.25),
+    },
+  },
 };
 
 export default def;
