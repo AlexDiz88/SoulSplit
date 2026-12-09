@@ -41,6 +41,10 @@
 | dust_veil | air | Пыльная пелена | Воздух | все враги | без урона, скорость атаки всех врагов -30% на 4 с | отказ | `src/abilities/abilityDefs/air/dust_veil.ts` |
 | air_veil | air | Воздушная завеса | Воздух | зона | без урона, скорость атаки -35% на 5 с на клике и 3 соседних | под вопросом | `src/abilities/abilityDefs/air/air_veil.ts` |
 | tornado | air | Смерч | Воздух | зона | 10/с воздуха на клетке, 3 стоянки по 3 с, сам прыгает на случайного соседа | одобрено | `src/abilities/abilityDefs/air/tornado.ts` |
+| wind_cloak | air | Плащ ветра | Воздух | на себя | на себя 6 с: первый удар по герою отбрасывает бьющего на 1 шаг дальше и скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/air/wind_cloak.ts` |
+| wind_pillar | air | Ветряной столб | Воздух | зона | зона: столбец через клик 36/24/24/24 воздуха | черновик | `src/abilities/abilityDefs/air/wind_pillar.ts` |
+| wind_draw | air | Притяжение | Воздух | цель | цель: 36 воздуха + сдвиг на 1 шаг ближе к герою (если место свободно) | черновик | `src/abilities/abilityDefs/air/wind_draw.ts` |
+| dust_storm | air | Пыльная буря | Воздух | все враги | каст 2.5 с, кд 14 с: 14 воздуха всем + скорость атаки всех врагов -30% на 3 с | черновик | `src/abilities/abilityDefs/air/dust_storm.ts` |
 | dark_arrow | enemies | Стрела тьмы | враги | герой | 44 урона по герою после подготовки 2 с; пока готовит, автоатаки нет и шкала стоит; после каста кулдаун автоатаки с нуля; каст срывают только молчание/контрзаклинание или сдвиг с клетки | одобрено | `src/abilities/abilityDefs/enemies/dark_arrow.ts` |
 | order | enemies | Приказ | враги | союзник | без урона, урон атаки союзника +20% на 5 с | одобрено | `src/abilities/abilityDefs/enemies/order.ts` |
 | behind_backs | enemies | За спинами | враги | пассив | без урона, вне 1 ряда входящий урон -50% | одобрено | `src/abilities/abilityDefs/enemies/behind_backs.ts` |
