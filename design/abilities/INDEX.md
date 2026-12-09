@@ -71,6 +71,16 @@
 | briar_growth | nature | Колючая поросль | Природа | зона | зона: клик пустой, шахматный узор 4 клеток; поле 6 природы/с на 4 с + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/nature/briar_growth.ts` |
 | grove_gift | nature | Дар рощи | Природа | на себя | на себя: мгновенное лечение 48 + снимает один дебафф, без урона врагам | черновик | `src/abilities/abilityDefs/nature/grove_gift.ts` |
 | grove_warden | nature | Страж поросли | Природа | на себя | на себя: призыв стража поросли в свободный слот слева/справа от героя, кд 14 с | черновик | `src/abilities/abilityDefs/nature/grove_warden.ts` |
+| will_strike | mind | Удар воли | Разум | цель | цель: 30 разума + оглушение воли 1.5 с; по Печати воли +10 и оглушение 2.2 с | черновик | `src/abilities/abilityDefs/mind/will_strike.ts` |
+| dominate | mind | Подчинение | Разум | цель | цель: без урона, очарование 4 с: цель бьёт ближайшего союзника; по Печати воли 5.5 с | черновик | `src/abilities/abilityDefs/mind/dominate.ts` |
+| thought_silence | mind | Молчание мысли | Разум | цель | цель: без урона, молчание 3 с (блок способностей цели) | черновик | `src/abilities/abilityDefs/mind/thought_silence.ts` |
+| will_seal | mind | Печать воли | Разум | цель | цель: без урона, печать 6 с: усиливает Удар воли / Подчинение / Хор ужаса по цели | черновик | `src/abilities/abilityDefs/mind/will_seal.ts` |
+| mind_exchange | mind | Обмен сознаний | Разум | цель | цель: без урона, обмен клетками с самым дальним другим врагом; оба: скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/mind/mind_exchange.ts` |
+| panic_ring | mind | Кольцо паники | Разум | зона | зона: клик пустой, кольцо 4 клеток; без урона, страх 2.5 с + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/mind/panic_ring.ts` |
+| attention_rift | mind | Раскол внимания | Разум | зона | зона: диагональ 3 клетки через клик; 18 разума + точность автоатак -35% на 4 с | черновик | `src/abilities/abilityDefs/mind/attention_rift.ts` |
+| oblivion_field | mind | Поле забытья | Разум | зона | зона: клик пустой, шахматный узор 4 клеток; поле 5 с: молчание, пока враг на клетке | черновик | `src/abilities/abilityDefs/mind/oblivion_field.ts` |
+| mind_ward | mind | Щит рассудка | Разум | на себя | на себя: щит 55 на 6 с; первый контроль по герою короче на 50% | черновик | `src/abilities/abilityDefs/mind/mind_ward.ts` |
+| terror_chorus | mind | Хор ужаса | Разум | все враги | все враги: каст 2.5 с, кд 14 с: 12 разума всем + страх 2 с; по Печати воли +8 и страх 3 с | черновик | `src/abilities/abilityDefs/mind/terror_chorus.ts` |
 | thunder_strike | lightning | Громовой удар | Молния | цель | 40 урона молнии + 1 стак шока (любая Молния +15%/стак, до 3), 5 с | черновик | `src/abilities/abilityDefs/lightning/thunder_strike.ts` |
 | overload | lightning | Перегрузка | Молния | на себя | без урона, следующая молния с уроном +50%, 6 с, один каст | черновик | `src/abilities/abilityDefs/lightning/overload.ts` |
 | arc_split | lightning | Дуговой раскол | Молния | зона | 40/28/28 + 1 стак шока на каждую цель; раскол вдаль, на 4-м ряду - к герою | черновик | `src/abilities/abilityDefs/lightning/arc_split.ts` |
