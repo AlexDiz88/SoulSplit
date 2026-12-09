@@ -21,6 +21,7 @@ import manaWardIconUrl from "../../assets/art/skills/mana_ward.png";
 import unstableChargeIconUrl from "../../assets/art/skills/unstable_charge.png";
 import riftSealIconUrl from "../../assets/art/skills/rift_seal.png";
 import manaOverheatIconUrl from "../../assets/art/skills/mana_overheat.png";
+import windCloakIconUrl from "../../assets/art/skills/wind_cloak.png";
 import { ABILITIES, describeAbility } from "../abilities/definitions";
 import { ABILITY_ICON_URLS } from "../art/abilityIcons";
 import type { AbilityId, StatusEffect } from "../types";
@@ -224,6 +225,13 @@ const META: Record<StatusEffect["kind"], CombatStatusMeta> = {
     name: "Перегрев маны",
     description: "Урон способностей Аркана повышен, стоимость маны этих способностей выше.",
     fallbackIconUrl: manaOverheatIconUrl,
+  },
+  wind_cloak: {
+    kind: "wind_cloak",
+    polarity: "buff",
+    name: "Плащ ветра",
+    description: "Первый удар по герою отбрасывает бьющего и снижает его скорость атаки.",
+    fallbackIconUrl: windCloakIconUrl,
   },
 };
 

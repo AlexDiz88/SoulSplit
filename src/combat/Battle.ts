@@ -21,6 +21,7 @@ import {
   saltWedgeCells,
   skewBreachCells,
   squallCells,
+  windPillarCells,
 } from "../abilities/shapes";
 import { getBackgroundTexture, pickRandomBackgroundUrl } from "../art/backgrounds";
 import type { AbilityDef, AbilityId, GridPos, Aspect, WeaponKind } from "../types";
@@ -1252,7 +1253,9 @@ export class Battle {
                         ? (def.id === "charged_ring" ? chargedRingCells(cell) : reactionRingCells(cell))
                         : def.id === "rift_star"
                           ? riftStarCells(cell)
-                          : [cell];
+                          : def.id === "wind_pillar"
+                            ? windPillarCells(cell).map((h) => h.pos)
+                            : [cell];
     const centers = hits.map((pos) => {
       const c = this.cellCenter(pos);
       return { x: c.x, y: c.y, size: CELL - 6 };
@@ -1673,17 +1676,90 @@ export class Battle {
         const aim = this.aimCell(cell, clicked);
         if (!aim) return;
         const hits = airVeilCells(aim);
-        await this.vfx.flashCircle(this.cellCenter(aim).x, this.cellCenter(aim).y, ASPECT_COLOR.air, CELL * 0.5, 0.3);
+        const centers = hits.map((pos) => this.cellCenter(pos));
         const slowDur = def.effects?.slowDuration ?? 5;
         const slowPot = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.35);
+        await this.vfx.airVeil(centers, CELL);
         for (const pos of hits) {
-          const c = this.cellCenter(pos);
-          void this.vfx.ring(c.x, c.y, ASPECT_COLOR.air, CELL * 0.4, 0.35);
           const u = this.unitAtCell(pos);
           if (!u) continue;
-          u.addStatus({ id: "slow", kind: "slow", remaining: slowDur, potency: slowPot });
-          this.vfx.floatingText(u.center.x, u.center.y - 20, "ЗАВЕСА", 0xa8c8dc);
+          u.addStatus({
+            id: "slow",
+            kind: "slow",
+            remaining: slowDur,
+            potency: slowPot,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(u.center.x, u.center.y - 20, "ЗАВЕСА", ASPECT_COLOR.air);
         }
+        break;
+      }
+      case "wind_cloak": {
+        const dur = def.effects?.windCloakDuration ?? 6;
+        caster.addStatus({
+          id: "wind_cloak",
+          kind: "wind_cloak",
+          remaining: dur,
+          potency: 1,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "ПЛАЩ", ASPECT_COLOR.air);
+        await this.vfx.windCloak(caster.center.x, caster.center.y, caster.cardSize * 0.62);
+        break;
+      }
+      case "wind_pillar": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        const hits = windPillarCells(aim);
+        const centers = hits.map((h) => ({
+          x: this.cellCenter(h.pos).x,
+          y: this.cellCenter(h.pos).y,
+          full: h.full,
+        }));
+        const secondaryRatio = def.effects?.zoneSecondaryRatio ?? 24 / 36;
+        await this.vfx.windPillar(centers, CELL);
+        for (const hit of hits) {
+          const u = this.unitAtCell(hit.pos);
+          if (!u) continue;
+          this.dealAbilityDamage(
+            caster,
+            u,
+            hit.full ? def.damage : def.damage * secondaryRatio,
+            def,
+          );
+        }
+        break;
+      }
+      case "wind_draw": {
+        if (!clicked || !clicked.alive) return;
+        const aim = { ...clicked.pos };
+        const to = this.cellCenter(aim);
+        await this.vfx.windDraw(from, to, () => {
+          if (!this.sameEnemyOnCell(clicked, aim, to)) return;
+          this.dealAbilityDamage(caster, clicked, def.damage, def);
+          this.tryPullTowardHero(clicked);
+        });
+        break;
+      }
+      case "dust_storm": {
+        const slowDur = def.effects?.slowDuration ?? 3;
+        const slowPot = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.3);
+        const targets = this.livingEnemies();
+        for (const u of targets) {
+          this.dealAbilityDamage(caster, u, def.damage, def);
+          u.addStatus({
+            id: "slow",
+            kind: "slow",
+            remaining: slowDur,
+            potency: slowPot,
+            sourceAbilityId: def.id,
+          });
+          this.vfx.floatingText(u.center.x, u.center.y - 20, "БУРЯ", ASPECT_COLOR.air);
+        }
+        await this.vfx.dustStorm(
+          from,
+          targets.map((u) => ({ x: u.center.x, y: u.center.y })),
+        );
         break;
       }
       case "tornado": {
@@ -2335,7 +2411,7 @@ export class Battle {
     if (!inBounds(next) || this.unitAtCell(next)) return;
     u.pos = next;
     this.retargetMotion(u);
-    this.vfx.floatingText(u.center.x, u.center.y - 28, "СДВИГ", ASPECT_COLOR.arcane);
+    this.vfx.floatingText(u.center.x, u.center.y - 28, "СДВИГ", 0xc8c4b8);
     this.interruptUnitCast(u);
   }
 
@@ -3195,6 +3271,28 @@ export class Battle {
         });
         this.vfx.floatingText(attacker.center.x, attacker.center.y - 24, "ИНЕЙ", 0xa8e6ff);
         void this.vfx.frostArmorProc(attacker.center.x, attacker.center.y);
+      }
+      if (
+        target.team === "player" &&
+        target.hasStatus("wind_cloak") &&
+        attacker.team === "enemy" &&
+        attacker.alive &&
+        (result.outcome === "none" || result.outcome === "blocked")
+      ) {
+        const cloak = ABILITIES.wind_cloak;
+        const slowDur = cloak.effects?.slowDuration ?? 3;
+        const slowPot = cloak.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.25);
+        target.clearStatus("wind_cloak");
+        this.tryKnockbackAway(attacker);
+        attacker.addStatus({
+          id: "slow",
+          kind: "slow",
+          remaining: slowDur,
+          potency: slowPot,
+          sourceAbilityId: "wind_cloak",
+        });
+        this.vfx.floatingText(attacker.center.x, attacker.center.y - 24, "ПОРЫВ", ASPECT_COLOR.air);
+        void this.vfx.windCloakProc(attacker.center.x, attacker.center.y);
       }
       if (result.thornsBase && result.thornsBase > 0) {
         this.applyBeastHideThorns(target, attacker, result.thornsBase);

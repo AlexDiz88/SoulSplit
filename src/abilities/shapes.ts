@@ -141,6 +141,16 @@ export function chargedRingCells(origin: GridPos): GridPos[] {
   return reactionRingCells(origin);
 }
 
+/** Ветряной столб: весь столбец клика; якорь - полный урон. */
+export function windPillarCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
+  const out: { pos: GridPos; full: boolean }[] = [];
+  if (origin.col < 0 || origin.col >= GRID_SIZE) return out;
+  for (let row = 0; row < GRID_SIZE; row++) {
+    out.push({ pos: { col: origin.col, row }, full: row === origin.row });
+  }
+  return out;
+}
+
 /** Взмах когтей: клик (полный урон) + соседи слева/справа на том же ряду. */
 export function clawSweepCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
   const out: { pos: GridPos; full: boolean }[] = [];

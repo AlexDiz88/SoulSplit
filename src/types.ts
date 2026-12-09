@@ -74,7 +74,11 @@ export type AbilityId =
   | "rift_star"
   | "mana_overheat"
   | "charged_ring"
-  | "rift_seal";
+  | "rift_seal"
+  | "wind_cloak"
+  | "wind_pillar"
+  | "wind_draw"
+  | "dust_storm";
 
 /** enemy - нужна живая цель-враг; cell - одна клетка (можно пустая); zone - форма из клеток; all_enemies - мгновенно по всем; passive - не кастуется. */
 export type TargetMode =
@@ -121,7 +125,8 @@ export interface StatusEffect {
     | "mana_regen"
     | "unstable"
     | "rift_seal"
-    | "mana_overheat";
+    | "mana_overheat"
+    | "wind_cloak";
   remaining: number;
   potency: number;
   /** Способность-источник (для DoT / регена на экране статистики). */
@@ -201,6 +206,8 @@ export interface AbilityEffects {
   frostArmorDuration?: number;
   frostArmorSlowDuration?: number;
   frostArmorSlowPotency?: number;
+  /** Плащ ветра: длительность баффа до первого удара. */
+  windCloakDuration?: number;
   poisonPerSec?: number;
   poisonDuration?: number;
   /** Кислота (DoT алхимии), урон/с. */

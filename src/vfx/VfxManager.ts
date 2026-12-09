@@ -40,6 +40,11 @@ import { playRiftStarVfx } from "./premium/RiftStarVfx";
 import { playManaOverheatVfx } from "./premium/ManaOverheatVfx";
 import { playChargedRingArmVfx, playChargedRingDetonateVfx } from "./premium/ChargedRingVfx";
 import { playRiftSealVfx } from "./premium/RiftSealVfx";
+import { playAirVeilVfx } from "./premium/AirVeilVfx";
+import { playWindCloakVfx, playWindCloakProcVfx } from "./premium/WindCloakVfx";
+import { playWindPillarVfx } from "./premium/WindPillarVfx";
+import { playWindDrawVfx } from "./premium/WindDrawVfx";
+import { playDustStormVfx } from "./premium/DustStormVfx";
 
 export class VfxManager {
   readonly layer = new Container();
@@ -592,6 +597,52 @@ export class VfxManager {
     onSeal?: () => void,
   ): Promise<void> {
     await playRiftSealVfx(this.layer, this.tweens, from, to, onSeal, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async airVeil(cells: { x: number; y: number }[], cellSize = 124): Promise<void> {
+    await playAirVeilVfx(this.layer, this.tweens, cells, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async windCloak(x: number, y: number, radius?: number): Promise<void> {
+    await playWindCloakVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async windCloakProc(x: number, y: number): Promise<void> {
+    await playWindCloakProcVfx(this.layer, this.tweens, x, y, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async windPillar(
+    cells: { x: number; y: number; full: boolean }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playWindPillarVfx(this.layer, this.tweens, cells, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async windDraw(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    onHit?: () => void,
+  ): Promise<void> {
+    await playWindDrawVfx(this.layer, this.tweens, from, to, onHit, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async dustStorm(
+    origin: { x: number; y: number },
+    targets: { x: number; y: number }[],
+  ): Promise<void> {
+    await playDustStormVfx(this.layer, this.tweens, origin, targets, (amp, dur) =>
       this.screenShake(amp, dur),
     );
   }

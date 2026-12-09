@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "wind_cloak",
   name: "Плащ ветра",
   aspectId: "air",
-  status: "черновик",
+  status: "одобрено",
   icon: "wind_cloak.png",
   hook: "на себя 6 с: первый удар по герою отбрасывает бьющего на 1 шаг дальше и скорость атаки -25% на 3 с",
   description:
@@ -23,6 +24,18 @@ const def: AbilityCatalogDef = {
   ],
   extra:
     "Срабатывает один раз. Если место для отброса занято или за краем поля, дебафф скорости всё равно накладывается.",
+  combat: {
+    aspect: "air",
+    glyph: "🌬",
+    targetMode: "self",
+    range: "any",
+    reach: 0,
+    effects: {
+      windCloakDuration: 6,
+      slowDuration: 3,
+      slowPotency: attackSpeedReduceToSlowPotency(0.25),
+    },
+  },
 };
 
 export default def;

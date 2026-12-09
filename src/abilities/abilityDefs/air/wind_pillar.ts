@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "wind_pillar",
   name: "Ветряной столб",
   aspectId: "air",
-  status: "черновик",
+  status: "одобрено",
   icon: "wind_pillar.png",
   hook: "зона: столбец через клик 36/24/24/24 воздуха",
   description:
@@ -34,6 +34,14 @@ const def: AbilityCatalogDef = {
       "A - 24 урона, тот же столбец: (0, -2), (0, -1), (0, +1) относительно клика",
       "клетки за краем сетки игнорируются",
     ],
+  },
+  combat: {
+    aspect: "air",
+    glyph: "┃",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    effects: { zoneSecondaryRatio: 24 / 36 },
   },
 };
 

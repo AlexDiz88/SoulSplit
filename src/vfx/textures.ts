@@ -145,4 +145,19 @@ export const TEX = {
       { t: 0.75, color: "rgba(180, 100, 230, 0.4)" },
       { t: 1, color: "rgba(100, 40, 160, 0)" },
     ]),
+  airGlow: () =>
+    glowTexture("airGlow", 128, [
+      { t: 0, color: "rgba(255, 255, 255, 1)" },
+      { t: 0.22, color: "rgba(200, 230, 245, 0.9)" },
+      { t: 0.55, color: "rgba(140, 185, 210, 0.4)" },
+      { t: 0.85, color: "rgba(80, 120, 150, 0.15)" },
+      { t: 1, color: "rgba(30, 50, 70, 0)" },
+    ]),
+  airCore: () =>
+    glowTexture("airCore", 64, [
+      { t: 0, color: "rgba(255, 255, 255, 1)" },
+      { t: 0.35, color: "rgba(220, 240, 255, 0.95)" },
+      { t: 0.75, color: "rgba(150, 200, 220, 0.35)" },
+      { t: 1, color: "rgba(80, 130, 160, 0)" },
+    ]),
 };

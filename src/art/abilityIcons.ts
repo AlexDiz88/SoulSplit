@@ -50,6 +50,10 @@ import riftStarIconUrl from "../../assets/art/skills/rift_star.png";
 import manaOverheatIconUrl from "../../assets/art/skills/mana_overheat.png";
 import chargedRingIconUrl from "../../assets/art/skills/charged_ring.png";
 import riftSealIconUrl from "../../assets/art/skills/rift_seal.png";
+import windCloakIconUrl from "../../assets/art/skills/wind_cloak.png";
+import windPillarIconUrl from "../../assets/art/skills/wind_pillar.png";
+import windDrawIconUrl from "../../assets/art/skills/wind_draw.png";
+import dustStormIconUrl from "../../assets/art/skills/dust_storm.png";
 import type { AbilityId } from "../types";
 
 /** Круглый плейсхолдер пустого слота панели способностей. */
@@ -108,4 +112,8 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   mana_overheat: manaOverheatIconUrl,
   charged_ring: chargedRingIconUrl,
   rift_seal: riftSealIconUrl,
+  wind_cloak: windCloakIconUrl,
+  wind_pillar: windPillarIconUrl,
+  wind_draw: windDrawIconUrl,
+  dust_storm: dustStormIconUrl,
 };

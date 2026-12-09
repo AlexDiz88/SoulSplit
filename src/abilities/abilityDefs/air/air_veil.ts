@@ -5,7 +5,7 @@ const def: AbilityCatalogDef = {
   id: "air_veil",
   name: "Воздушная завеса",
   aspectId: "air",
-  status: "под вопросом",
+  status: "одобрено",
   icon: "air_veil.png",
   hook: "без урона, скорость атаки -35% на 5 с на клике и 3 соседних",
   description:
