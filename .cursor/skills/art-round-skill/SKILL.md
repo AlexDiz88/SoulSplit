@@ -183,18 +183,26 @@ Icons of the **same aspect** must read as one family in the grimoire list.
 4. **Never invent a brighter / more neon sibling** of a locked mono-hue aspect
    (e.g. electric cyan for air when approved icons are silver-grey-blue;
    neon gold for light when approved icons are cream / honey).
-5. **Before drafting**, open 1-3 **одобрено** icons of the same `aspectId`
-   under `assets/art/skills/` (prefer the oldest approved / most used as
-   palette masters). Attach them in Gemini / GenerateImage as palette + scale
-   references together with `ability_icon_round_example.png`. For alchemy,
-   attach approved alchemy icons for **scale / glass craft**, not to copy one
-   green onto every new icon.
+5. **Before drafting (NON-NEGOTIABLE when одобрено exist):** **open and look at**
+   (Read) 1-3 **одобрено** icons of the same `aspectId` under
+   `assets/art/skills/`. Match **their actual hues, saturation, and frame
+   language** - do **not** invent a neon sibling from the hex table alone.
+   Prefer the oldest / most-used as palette masters. **Attach those PNG files**
+   in GenerateImage as palette + scale references together with
+   `ability_icon_round_example_01.png` (ink / medallion). For alchemy, attach
+   approved alchemy icons for **scale / glass craft**, not to copy one green
+   onto every new icon.
 6. If the aspect has **no** approved icons yet, use the table row + the round
    example only - still keep saturation restrained (rich, not neon).
 7. Bake into Subject: `aspect palette lock: match attached approved {aspect}
-   icons - same primary accents; secondary motif colors minority only`
+   icons PIXEL-FOR-FAMILY - same soft cyan/cream/crimson as those files, not
+   a brighter neon cousin; secondary motif colors minority only`
    (alchemy: `alchemy craft lock: shared glass/reaction framing + scale;
    reagent color chosen for THIS ability, not mono acid-green`).
+8. **Ice canon refs (одобрено):** `frostbolt.png`, `frost_shield.png`,
+   `avalanche.png`, `frost_breath.png`, `frost_armor.png`, `crystal_cage.png`
+   - soft pale cyan / ice-blue + white highlights on dark charcoal disc;
+   **not** electric neon cyan, not purple-blue glow.
 
 Air example (canon refs: `wind_speed.png`, `tornado.png`, `squall.png`): soft
 silver-cyan / cool grey / metallic white sculpted wind - not electric cyan

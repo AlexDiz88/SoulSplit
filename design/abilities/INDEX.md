@@ -23,6 +23,10 @@
 | frost_armor | ice | Морозная броня | Лёд | на себя | на себя 6 с: каждый мили-удар по герою - скорость атаки бьющего -60% на 3 с | одобрено | `src/abilities/abilityDefs/ice/frost_armor.ts` |
 | crystal_cage | ice | Кристальная клеть | Лёд | цель | цель: заморозка 3 с (блок атак/кастов/хода) + 8 льда/с; после - Охлаждение 5 с, скорость атаки и каста -75%; кд 12 с | одобрено | `src/abilities/abilityDefs/ice/crystal_cage.ts` |
 | frost_breath | ice | Морозное дыхание | Лёд | зона | зона Т только с 1 ряда: 3 клетки вперёд + бока на 3-м; 12 льда + заморозка 1.5 с (блок всех действий); кд 6 с | одобрено | `src/abilities/abilityDefs/ice/frost_breath.ts` |
+| frost_brand | ice | Клеймо стужи | Лёд | цель | цель: без урона, клеймо 6 с: усиливает Ледяной осколок / Морозный венец по цели | черновик | `src/abilities/abilityDefs/ice/frost_brand.ts` |
+| ice_shard | ice | Ледяной осколок | Лёд | цель | цель: 26 льда; с Клеймом стужи 50 и снятие; иначе хрупкость: следующий удар +35%, 4 с | черновик | `src/abilities/abilityDefs/ice/ice_shard.ts` |
+| frost_wreath | ice | Морозный венец | Лёд | зона | зона: клик пустой, кольцо 6 клеток; через 1.5 с 22 льда + скорость атаки -25% на 3 с; по клейму +10 | черновик | `src/abilities/abilityDefs/ice/frost_wreath.ts` |
+| bitter_chill | ice | Стужа | Лёд | все враги | каст 2 с, кд 12 с: 12 льда всем + скорость атаки всех врагов -30% на 3 с | черновик | `src/abilities/abilityDefs/ice/bitter_chill.ts` |
 | fireball | fire | Огненный шар | Огонь | цель | 42 урона + горение 8/с на 4 с | одобрено | `src/abilities/abilityDefs/fire/fireball.ts` |
 | flame_cone | fire | Дыхание дракона | Огонь | зона | клик ряд 1: 40 в клик, 22 в до 3 клеток выше | одобрено | `src/abilities/abilityDefs/fire/flame_cone.ts` |
 | hammer_throw | light | Бросок молота | Свет | цель | 45 урона + стан 2.2 с, только ближний ряд | одобрено | `src/abilities/abilityDefs/light/hammer_throw.ts` |
