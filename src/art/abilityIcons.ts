@@ -54,6 +54,10 @@ import windCloakIconUrl from "../../assets/art/skills/wind_cloak.png";
 import windPillarIconUrl from "../../assets/art/skills/wind_pillar.png";
 import windDrawIconUrl from "../../assets/art/skills/wind_draw.png";
 import dustStormIconUrl from "../../assets/art/skills/dust_storm.png";
+import rendingWoundIconUrl from "../../assets/art/skills/rending_wound.png";
+import frenzyIconUrl from "../../assets/art/skills/frenzy.png";
+import wolfSpiritIconUrl from "../../assets/art/skills/wolf_spirit.png";
+import harryingIconUrl from "../../assets/art/skills/harrying.png";
 import type { AbilityId } from "../types";
 
 /** Круглый плейсхолдер пустого слота панели способностей. */
@@ -116,4 +120,8 @@ export const ABILITY_ICON_URLS: Partial<Record<AbilityId, string>> = {
   wind_pillar: windPillarIconUrl,
   wind_draw: windDrawIconUrl,
   dust_storm: dustStormIconUrl,
+  rending_wound: rendingWoundIconUrl,
+  frenzy: frenzyIconUrl,
+  wolf_spirit: wolfSpiritIconUrl,
+  harrying: harryingIconUrl,
 };

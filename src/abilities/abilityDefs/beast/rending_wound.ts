@@ -4,7 +4,7 @@ const def: AbilityCatalogDef = {
   id: "rending_wound",
   name: "Рваная рана",
   aspectId: "beast",
-  status: "черновик",
+  status: "одобрено",
   icon: "rending_wound.png",
   hook: "28 физ + кровотечение 8/с на 5 с (DoT Духа Зверя, слот школы)",
   description:
@@ -20,6 +20,16 @@ const def: AbilityCatalogDef = {
     "28 физического урона по выбранному врагу",
     "кровотечение 8 физического урона в секунду на 5 с",
   ],
+  combat: {
+    aspect: "beast",
+    glyph: "🩸",
+    targetMode: "enemy",
+    range: "melee",
+    reach: 1,
+    damageChannel: "physical",
+    attackRange: "melee",
+    effects: { bleedPerSec: 8, bleedDuration: 5 },
+  },
 };
 
 export default def;

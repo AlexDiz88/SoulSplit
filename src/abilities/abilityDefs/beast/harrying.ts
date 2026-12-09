@@ -1,10 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
+import { attackSpeedReduceToSlowPotency } from "../../attackSpeed";
 
 const def: AbilityCatalogDef = {
   id: "harrying",
   name: "Травля",
   aspectId: "beast",
-  status: "черновик",
+  status: "одобрено",
   icon: "harrying.png",
   hook:
     "зона: углы вокруг пустого клика; через 1.5 с 24 физ + скорость атаки -25% на 3 с; по цели с меткой добычи +10",
@@ -37,6 +38,21 @@ const def: AbilityCatalogDef = {
       "`+` - точка клика, без эффекта, (dcol 0, drow 0)",
       "A - через 1.5 с: 24 физ (+10 при метке добычи), (dcol -1, drow -1), (dcol +1, drow -1), (dcol -1, drow +1), (dcol +1, drow +1)",
     ],
+  },
+  combat: {
+    aspect: "beast",
+    glyph: "🐾",
+    targetMode: "zone",
+    range: "any",
+    reach: 4,
+    damageChannel: "physical",
+    attackRange: "ranged",
+    effects: {
+      reactionDelay: 1.5,
+      slowDuration: 3,
+      slowPotency: attackSpeedReduceToSlowPotency(0.25),
+      harryingPreyBonus: 10,
+    },
   },
 };
 

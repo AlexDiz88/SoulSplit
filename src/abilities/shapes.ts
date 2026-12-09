@@ -141,6 +141,11 @@ export function chargedRingCells(origin: GridPos): GridPos[] {
   return reactionRingCells(origin);
 }
 
+/** Травля: клик без эффекта, четыре диагонали (как ядовитый куст / звезда разлома). */
+export function harryingCells(origin: GridPos): GridPos[] {
+  return poisonBushCells(origin);
+}
+
 /** Ветряной столб: весь столбец клика; якорь - полный урон. */
 export function windPillarCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
   const out: { pos: GridPos; full: boolean }[] = [];

@@ -45,6 +45,10 @@ import { playWindCloakVfx, playWindCloakProcVfx } from "./premium/WindCloakVfx";
 import { playWindPillarVfx } from "./premium/WindPillarVfx";
 import { playWindDrawVfx } from "./premium/WindDrawVfx";
 import { playDustStormVfx } from "./premium/DustStormVfx";
+import { playRendingWoundVfx } from "./premium/RendingWoundVfx";
+import { playFrenzyVfx } from "./premium/FrenzyVfx";
+import { playWolfSpiritVfx } from "./premium/WolfSpiritVfx";
+import { playHarryingArmVfx, playHarryingDetonateVfx } from "./premium/HarryingVfx";
 
 export class VfxManager {
   readonly layer = new Container();
@@ -644,6 +648,54 @@ export class VfxManager {
   ): Promise<void> {
     await playDustStormVfx(this.layer, this.tweens, origin, targets, (amp, dur) =>
       this.screenShake(amp, dur),
+    );
+  }
+
+  async rendingWound(x: number, y: number, onHit?: () => void): Promise<void> {
+    await playRendingWoundVfx(this.layer, this.tweens, x, y, onHit, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async frenzy(x: number, y: number, radius?: number): Promise<void> {
+    await playFrenzyVfx(this.layer, this.tweens, x, y, radius, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async wolfSpirit(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+  ): Promise<void> {
+    await playWolfSpiritVfx(this.layer, this.tweens, from, to, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async harryingArm(
+    anchor: { x: number; y: number },
+    corners: { x: number; y: number }[],
+    cellSize = 124,
+  ): Promise<void> {
+    await playHarryingArmVfx(this.layer, this.tweens, anchor, corners, cellSize, (amp, dur) =>
+      this.screenShake(amp, dur),
+    );
+  }
+
+  async harryingDetonate(
+    anchor: { x: number; y: number },
+    corners: { x: number; y: number }[],
+    cellSize = 124,
+    onDetonate?: () => void,
+  ): Promise<void> {
+    await playHarryingDetonateVfx(
+      this.layer,
+      this.tweens,
+      anchor,
+      corners,
+      cellSize,
+      onDetonate,
+      (amp, dur) => this.screenShake(amp, dur),
     );
   }
 

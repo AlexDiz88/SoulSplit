@@ -15,6 +15,7 @@ import {
   inBounds,
   orthoNeighbors,
   chargedRingCells,
+  harryingCells,
   poisonBushCells,
   reactionRingCells,
   riftStarCells,
@@ -23,6 +24,7 @@ import {
   squallCells,
   windPillarCells,
 } from "../abilities/shapes";
+import { ABILITY_ICON_URLS } from "../art/abilityIcons";
 import { getBackgroundTexture, pickRandomBackgroundUrl } from "../art/backgrounds";
 import type { AbilityDef, AbilityId, GridPos, Aspect, WeaponKind } from "../types";
 import {
@@ -153,6 +155,17 @@ interface ChargedRingField {
   gfx: Graphics;
 }
 
+interface HarryingField {
+  pos: GridPos;
+  remaining: number;
+  delay: number;
+  damage: number;
+  preyBonus: number;
+  slowDuration: number;
+  slowPotency: number;
+  gfx: Graphics;
+}
+
 /** Один герой снизу, враги на сетке 4×4. Ближний ряд зачищен — остальные опускаются. */
 export class Battle {
   readonly app: Application;
@@ -205,6 +218,8 @@ export class Battle {
   private resinMires: ResinMireField[] = [];
   private reactionRings: ReactionRingField[] = [];
   private chargedRings: ChargedRingField[] = [];
+  private harryingFields: HarryingField[] = [];
+  private allySummonSeq = 0;
   private readonly hud: BattleHudApi;
   private readonly background: Sprite;
   private readonly config: BattleConfig;
@@ -438,6 +453,7 @@ export class Battle {
     this.clearResinMires();
     this.clearReactionRings();
     this.clearChargedRings();
+    this.clearHarryingFields();
     this.app.ticker.remove(this.onTick);
     this.app.canvas.removeEventListener("pointerdown", this.onPointer);
     this.app.canvas.removeEventListener("pointermove", this.onPointerMove);
@@ -1106,7 +1122,10 @@ export class Battle {
         return;
       }
       if (
-        (def.id === "reaction_ring" || def.id === "charged_ring" || def.id === "rift_star") &&
+        (def.id === "reaction_ring" ||
+          def.id === "charged_ring" ||
+          def.id === "rift_star" ||
+          def.id === "harrying") &&
         this.unitAtCell(cell)
       ) {
         this.hud.showToast("Нужна пустая клетка");
@@ -1134,7 +1153,12 @@ export class Battle {
         this.hud.showToast("Цель вне радиуса способности");
         return;
       }
-      if (def.id === "reaction_ring" || def.id === "charged_ring" || def.id === "rift_star") {
+      if (
+        def.id === "reaction_ring" ||
+        def.id === "charged_ring" ||
+        def.id === "rift_star" ||
+        def.id === "harrying"
+      ) {
         this.hud.showToast("Нужна пустая клетка");
         return;
       }
@@ -1255,7 +1279,9 @@ export class Battle {
                           ? riftStarCells(cell)
                           : def.id === "wind_pillar"
                             ? windPillarCells(cell).map((h) => h.pos)
-                            : [cell];
+                            : def.id === "harrying"
+                              ? harryingCells(cell)
+                              : [cell];
     const centers = hits.map((pos) => {
       const c = this.cellCenter(pos);
       return { x: c.x, y: c.y, size: CELL - 6 };
@@ -1290,12 +1316,21 @@ export class Battle {
       this.hud.showToast("Нужна клетка");
       return;
     }
-    if (def.id === "reaction_ring" || def.id === "charged_ring" || def.id === "rift_star") {
+    if (
+      def.id === "reaction_ring" ||
+      def.id === "charged_ring" ||
+      def.id === "rift_star" ||
+      def.id === "harrying"
+    ) {
       const aim = this.aimCell(cell, clicked);
       if (!aim || this.unitAtCell(aim)) {
         this.hud.showToast("Нужна пустая клетка");
         return;
       }
+    }
+    if (def.id === "wolf_spirit" && this.firstFreeSummonSlot() == null) {
+      this.hud.showToast("Нет свободного слота призыва");
+      return;
     }
     if (this.casting) {
       // Не глотаем клик во время VFX предыдущего каста — ставим в очередь.
@@ -1760,6 +1795,68 @@ export class Battle {
           from,
           targets.map((u) => ({ x: u.center.x, y: u.center.y })),
         );
+        break;
+      }
+      case "rending_wound": {
+        if (!clicked || !clicked.alive) return;
+        const bleedDur = def.effects?.bleedDuration ?? 5;
+        const bleedPot = this.scaleDotPotency(caster, def.aspect, def.effects?.bleedPerSec ?? 8);
+        this.dealAbilityDamage(caster, clicked, def.damage, def);
+        clicked.addStatus({
+          id: "bleed",
+          kind: "bleed",
+          remaining: bleedDur,
+          potency: bleedPot,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(clicked.center.x, clicked.center.y - 20, "КРОВОТЕЧЕНИЕ", 0xc45a4a);
+        await this.vfx.rendingWound(clicked.center.x, clicked.center.y);
+        break;
+      }
+      case "frenzy": {
+        const dur = def.effects?.frenzyDuration ?? def.effects?.hasteDuration ?? 5;
+        const hasteMult = def.effects?.hasteIntervalMult ?? attackSpeedIncreaseToHasteMult(0.35);
+        const vuln = def.effects?.frenzyDamageTakenAmp ?? 0.15;
+        caster.addStatus({
+          id: "haste",
+          kind: "haste",
+          remaining: dur,
+          potency: hasteMult,
+          sourceAbilityId: def.id,
+        });
+        caster.addStatus({
+          id: "exposed",
+          kind: "exposed",
+          remaining: dur,
+          potency: vuln,
+          sourceAbilityId: def.id,
+        });
+        this.vfx.floatingText(caster.center.x, caster.center.y - 20, "БЕШЕНСТВО", ASPECT_COLOR.beast);
+        await this.vfx.frenzy(caster.center.x, caster.center.y, caster.cardSize * 0.65);
+        break;
+      }
+      case "wolf_spirit": {
+        const slot = this.firstFreeSummonSlot();
+        if (slot == null) {
+          this.hud.showToast("Нет свободного слота призыва");
+          return;
+        }
+        const wolf = this.spawnAllySummon(slot, def);
+        if (!wolf) return;
+        this.vfx.floatingText(wolf.view.x, wolf.view.y - 28, "ВОЛК", ASPECT_COLOR.beast);
+        await this.vfx.wolfSpirit(from, { x: wolf.view.x, y: wolf.view.y });
+        break;
+      }
+      case "harrying": {
+        const aim = this.aimCell(cell, clicked);
+        if (!aim) return;
+        if (this.unitAtCell(aim)) {
+          this.hud.showToast("Нужна пустая клетка");
+          return;
+        }
+        this.spawnHarrying(aim, def);
+        const corners = harryingCells(aim).map((pos) => this.cellCenter(pos));
+        await this.vfx.harryingArm(this.cellCenter(aim), corners, CELL);
         break;
       }
       case "tornado": {
@@ -2865,6 +2962,156 @@ export class Battle {
     this.chargedRings = [];
   }
 
+  private firstFreeSummonSlot(): SummonSlot | null {
+    const taken = new Set<number>();
+    for (const u of this.units) {
+      if (u.team !== "player" || !u.alive || u.summonSlot == null) continue;
+      taken.add(u.summonSlot);
+    }
+    for (let slot = 0; slot < SUMMON_SLOT_COUNT; slot++) {
+      if (!taken.has(slot)) return slot as SummonSlot;
+    }
+    return null;
+  }
+
+  private spawnAllySummon(slot: SummonSlot, def: AbilityDef): Unit | null {
+    const hp = def.effects?.summonHp ?? 90;
+    const atk = def.effects?.summonAtk ?? 16;
+    const cd = def.effects?.summonAutoCd ?? 1.5;
+    const reach = def.effects?.summonReach ?? 3;
+    const seq = this.allySummonSeq++;
+    const portraitUrl = ABILITY_ICON_URLS[def.id];
+    const u = new Unit({
+      id: `${def.id}-ally-${seq}`,
+      name: def.name,
+      short: def.glyph,
+      team: "player",
+      aspect: def.aspect,
+      pos: { col: 0, row: 0 },
+      stats: {
+        maxHp: hp,
+        atk,
+        autoAttackCd: cd,
+        range: reach <= 2 ? "melee" : "ranged",
+        reach,
+      },
+      abilities: [],
+      portraitUrl: portraitUrl || undefined,
+      level: this.hero.level,
+      sheet: null,
+      cardSize: CELL,
+      summonSlot: slot,
+    });
+    this.unitsLayer.addChild(u.view);
+    this.units.push(u);
+    const c = this.summonSlotCenter(slot);
+    u.view.position.set(c.x, c.y);
+    return u;
+  }
+
+  private spawnHarrying(pos: GridPos, def: AbilityDef): void {
+    const delay = def.effects?.reactionDelay ?? 1.5;
+    const damage = def.damage;
+    const preyBonus = def.effects?.harryingPreyBonus ?? 10;
+    const slowDuration = def.effects?.slowDuration ?? 3;
+    const slowPotency = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.25);
+    const existing = this.harryingFields.find((f) => f.pos.col === pos.col && f.pos.row === pos.row);
+    if (existing) {
+      existing.remaining = delay;
+      existing.delay = delay;
+      existing.damage = damage;
+      existing.preyBonus = preyBonus;
+      existing.slowDuration = slowDuration;
+      existing.slowPotency = slowPotency;
+      return;
+    }
+    const gfx = new Graphics();
+    this.drawHarryingGfx(gfx, pos, 0);
+    this.telegraphLayer.addChild(gfx);
+    this.harryingFields.push({
+      pos: { ...pos },
+      remaining: delay,
+      delay,
+      damage,
+      preyBonus,
+      slowDuration,
+      slowPotency,
+      gfx,
+    });
+  }
+
+  private drawHarryingGfx(gfx: Graphics, origin: GridPos, progress: number): void {
+    gfx.clear();
+    const anchor = this.cellCenter(origin);
+    const cells = harryingCells(origin);
+    const pulse = 0.55 + Math.sin(progress * Math.PI * 6) * 0.2;
+    gfx.circle(anchor.x, anchor.y, CELL * 0.14).stroke({
+      color: 0xd08a45,
+      width: 2,
+      alpha: 0.4 + progress * 0.4,
+    });
+    for (const pos of cells) {
+      const c = this.cellCenter(pos);
+      gfx.circle(c.x, c.y, CELL * 0.26).stroke({
+        color: 0xd08a45,
+        width: 2,
+        alpha: (0.35 + progress * 0.5) * pulse,
+      });
+      gfx.moveTo(anchor.x, anchor.y).lineTo(c.x, c.y).stroke({
+        color: 0xd08a45,
+        width: 1,
+        alpha: 0.2 + progress * 0.35,
+      });
+    }
+  }
+
+  private updateHarryingFields(dt: number): void {
+    if (!this.harryingFields.length) return;
+    const keep: HarryingField[] = [];
+    for (const field of this.harryingFields) {
+      field.remaining -= dt;
+      const progress = 1 - Math.max(0, field.remaining) / field.delay;
+      this.drawHarryingGfx(field.gfx, field.pos, progress);
+      if (field.remaining > 0) {
+        keep.push(field);
+        continue;
+      }
+      field.gfx.destroy();
+      const corners = harryingCells(field.pos);
+      const centers = corners.map((pos) => this.cellCenter(pos));
+      const anchor = this.cellCenter(field.pos);
+      const damage = field.damage;
+      const bonus = field.preyBonus;
+      const slowDur = field.slowDuration;
+      const slowPot = field.slowPotency;
+      void this.vfx.harryingDetonate(anchor, centers, CELL, () => {
+        for (const pos of corners) {
+          const u = this.unitAtCell(pos);
+          if (!u) continue;
+          let dmg = damage;
+          if (u.hasStatus("prey_mark")) {
+            dmg += bonus;
+            this.vfx.floatingText(u.center.x, u.center.y - 28, "ДОБЫЧА", ASPECT_COLOR.beast);
+          }
+          this.dealAbilityDamage(this.hero, u, dmg, ABILITIES.harrying);
+          u.addStatus({
+            id: "slow",
+            kind: "slow",
+            remaining: slowDur,
+            potency: slowPot,
+            sourceAbilityId: "harrying",
+          });
+        }
+      });
+    }
+    this.harryingFields = keep;
+  }
+
+  private clearHarryingFields(): void {
+    for (const field of this.harryingFields) field.gfx.destroy();
+    this.harryingFields = [];
+  }
+
   private aimCell(cell: GridPos | null, clicked: Unit | null): GridPos | null {
     if (cell) return { ...cell };
     if (clicked) return { ...clicked.pos };
@@ -3178,6 +3425,7 @@ export class Battle {
   }
 
   private weaponReachForHand(attacker: Unit, hand: AutoHand): number {
+    if (attacker.summonSlot != null) return attacker.stats.reach ?? 3;
     if (attacker.team !== "player") return attacker.stats.reach ?? 1;
     const w =
       hand === "mainhand"
@@ -3237,6 +3485,9 @@ export class Battle {
         if (hand === "offhand") {
           dmg = Math.max(0, Math.round(dmg * OFFHAND_WEAPON_DAMAGE_MULT));
         }
+      } else if (attacker.team === "player" && attacker.summonSlot != null) {
+        crit = rollEnemyCrit();
+        dmg = enemyAutoAttackDamage(attacker.stats.atk, attacker.atkMultiplier(), crit);
       } else {
         crit = rollEnemyCrit();
         dmg = enemyAutoAttackDamage(attacker.stats.atk, attacker.atkMultiplier(), crit);
@@ -3451,6 +3702,7 @@ export class Battle {
     this.updateResinMires(combatDt);
     this.updateReactionRings(combatDt);
     this.updateChargedRings(combatDt);
+    this.updateHarryingFields(combatDt);
     this.gcdRemaining = Math.max(0, this.gcdRemaining - combatDt);
     const potionCdBefore = this.potionCdRemaining;
     this.potionCdRemaining = Math.max(0, this.potionCdRemaining - combatDt);
@@ -3462,12 +3714,17 @@ export class Battle {
       if (u.team === "player" && passiveHeal > 0) this.statsTracker.notePassiveHeal(passiveHeal);
       const needPreview = u.autoAttackNeed();
       if (u.team === "player") {
-        const hasMain = Boolean(u.equipment.mainhand?.weapon);
-        u.attackCharge =
-          hasMain && needPreview > 0 ? Math.min(1, u.autoTimer / needPreview) : hasMain ? 1 : 0;
-        const offNeed = u.offhandAutoAttackNeed();
-        u.offhandAttackCharge =
-          offNeed > 0 ? Math.min(1, u.offhandAutoTimer / offNeed) : 0;
+        if (u.summonSlot != null) {
+          u.attackCharge = needPreview > 0 ? Math.min(1, u.autoTimer / needPreview) : 1;
+          u.offhandAttackCharge = 0;
+        } else {
+          const hasMain = Boolean(u.equipment.mainhand?.weapon);
+          u.attackCharge =
+            hasMain && needPreview > 0 ? Math.min(1, u.autoTimer / needPreview) : hasMain ? 1 : 0;
+          const offNeed = u.offhandAutoAttackNeed();
+          u.offhandAttackCharge =
+            offNeed > 0 ? Math.min(1, u.offhandAutoTimer / offNeed) : 0;
+        }
       } else if (!u.cast) {
         u.attackCharge = needPreview > 0 ? Math.min(1, u.autoTimer / needPreview) : 1;
       }
@@ -3582,11 +3839,13 @@ export class Battle {
         if (u.cast) continue;
       }
 
-      const heroChargingAbility = u.team === "player" && (u.cast || u.channel);
+      const heroChargingAbility =
+        u.team === "player" && u.summonSlot == null && (u.cast || u.channel);
       if (heroChargingAbility) continue;
 
-      const mainWeapon = u.team === "player" ? u.equipment.mainhand?.weapon : true;
-      if (mainWeapon) {
+      const canAutoAttack =
+        u.team !== "player" || u.summonSlot != null || Boolean(u.equipment.mainhand?.weapon);
+      if (canAutoAttack) {
         u.autoTimer += combatDt;
         const need = u.autoAttackNeed();
         if (u.autoTimer >= need) {

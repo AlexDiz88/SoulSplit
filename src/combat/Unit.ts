@@ -1074,6 +1074,8 @@ export class Unit {
     }
     const prey = this.statuses.find((s) => s.kind === "prey_mark");
     if (prey) m *= 1 + prey.potency;
+    const exposed = this.statuses.find((s) => s.kind === "exposed");
+    if (exposed) m *= 1 + exposed.potency;
     if (!opts?.ignoreBeastHide) {
       const hide = this.statuses.find((s) => s.kind === "beast_hide");
       if (hide) m *= hide.potency;

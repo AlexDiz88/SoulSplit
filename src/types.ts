@@ -78,7 +78,11 @@ export type AbilityId =
   | "wind_cloak"
   | "wind_pillar"
   | "wind_draw"
-  | "dust_storm";
+  | "dust_storm"
+  | "rending_wound"
+  | "frenzy"
+  | "wolf_spirit"
+  | "harrying";
 
 /** enemy - нужна живая цель-враг; cell - одна клетка (можно пустая); zone - форма из клеток; all_enemies - мгновенно по всем; passive - не кастуется. */
 export type TargetMode =
@@ -126,7 +130,8 @@ export interface StatusEffect {
     | "unstable"
     | "rift_seal"
     | "mana_overheat"
-    | "wind_cloak";
+    | "wind_cloak"
+    | "exposed";
   remaining: number;
   potency: number;
   /** Способность-источник (для DoT / регена на экране статистики). */
@@ -208,6 +213,17 @@ export interface AbilityEffects {
   frostArmorSlowPotency?: number;
   /** Плащ ветра: длительность баффа до первого удара. */
   windCloakDuration?: number;
+  /** Бешенство: длительность tradeoff-баффа. */
+  frenzyDuration?: number;
+  /** Бешенство: прибавка к входящему урону (0.15 → +15%). */
+  frenzyDamageTakenAmp?: number;
+  /** Призыв: HP / урон автоатаки / интервал / reach. */
+  summonHp?: number;
+  summonAtk?: number;
+  summonAutoCd?: number;
+  summonReach?: number;
+  /** Травля: доп. урон по цели с меткой добычи. */
+  harryingPreyBonus?: number;
   poisonPerSec?: number;
   poisonDuration?: number;
   /** Кислота (DoT алхимии), урон/с. */

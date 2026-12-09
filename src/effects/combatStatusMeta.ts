@@ -22,6 +22,7 @@ import unstableChargeIconUrl from "../../assets/art/skills/unstable_charge.png";
 import riftSealIconUrl from "../../assets/art/skills/rift_seal.png";
 import manaOverheatIconUrl from "../../assets/art/skills/mana_overheat.png";
 import windCloakIconUrl from "../../assets/art/skills/wind_cloak.png";
+import frenzyIconUrl from "../../assets/art/skills/frenzy.png";
 import { ABILITIES, describeAbility } from "../abilities/definitions";
 import { ABILITY_ICON_URLS } from "../art/abilityIcons";
 import type { AbilityId, StatusEffect } from "../types";
@@ -232,6 +233,13 @@ const META: Record<StatusEffect["kind"], CombatStatusMeta> = {
     name: "Плащ ветра",
     description: "Первый удар по герою отбрасывает бьющего и снижает его скорость атаки.",
     fallbackIconUrl: windCloakIconUrl,
+  },
+  exposed: {
+    kind: "exposed",
+    polarity: "debuff",
+    name: "Уязвимость",
+    description: "Входящий урон повышен.",
+    fallbackIconUrl: frenzyIconUrl,
   },
 };
 
