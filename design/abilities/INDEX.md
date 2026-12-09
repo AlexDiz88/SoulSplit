@@ -117,6 +117,11 @@
 | crimson_spray | blood | Багровый веер | Кровь | зона | клик + клин к герою 38/26/26 + кровотечение 8/с 3 с | черновик | `src/abilities/abilityDefs/blood/crimson_spray.ts` |
 | blood_pulse | blood | Пульс крови | Кровь | все враги | каст 2.5 с, кд 14 с: 13 урона крови всем + кровотечение 6/с 3 с | черновик | `src/abilities/abilityDefs/blood/blood_pulse.ts` |
 | scarlet_reap | blood | Жатва алого | Кровь | цель | каст 1.8 с, жертва 8% HP: 52 крови; при кровотечении +50% урона и лечение 30 | черновик | `src/abilities/abilityDefs/blood/scarlet_reap.ts` |
+| crimson_shell | blood | Багровая оболочка | Кровь | на себя | на себя: жертва 10% текущего HP, щит 58 на 5 с | черновик | `src/abilities/abilityDefs/blood/crimson_shell.ts` |
+| blood_brand | blood | Метка крови | Кровь | цель | цель: без урона, метка 6 с: усиливает Кровавый срыв / Алую дугу | черновик | `src/abilities/abilityDefs/blood/blood_brand.ts` |
+| sanguine_burst | blood | Кровавый срыв | Кровь | цель | цель: 24 крови; с Меткой крови 50 + лечение 25 и снятие; иначе при кровотечении 36 | черновик | `src/abilities/abilityDefs/blood/sanguine_burst.ts` |
+| scarlet_arc | blood | Алая дуга | Кровь | зона | зона: клик пустой, кольцо 6 клеток; через 1.6 с 22 крови; по Метке крови +12 | черновик | `src/abilities/abilityDefs/blood/scarlet_arc.ts` |
+| blood_rite | blood | Ритуал крови | Кровь | все враги | каст 2 с, кд 12 с: 10 крови всем; лечение 10 за каждого поражённого с кровотечением | черновик | `src/abilities/abilityDefs/blood/blood_rite.ts` |
 | evil_eye | witchcraft | Сглаз | Колдовство | цель | цель: 38 порча + урон атаки цели снижен на 30% на 4 с | черновик | `src/abilities/abilityDefs/witchcraft/evil_eye.ts` |
 | mana_offering | witchcraft | Жертва маны | Колдовство | на себя | на себя: дополнительно 30 маны, лечение 45, без урона врагам | черновик | `src/abilities/abilityDefs/witchcraft/mana_offering.ts` |
 | rot_seal | witchcraft | Гнилая печать | Колдовство | цель | цель: без урона, печать 6 с: усиливает Срыв порчи / Перенос порчи / Чумную полосу | черновик | `src/abilities/abilityDefs/witchcraft/rot_seal.ts` |
