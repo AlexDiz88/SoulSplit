@@ -132,7 +132,7 @@ Style: STRONGLY stylized 2D game skill icon - hard toon/cel shading with clear f
 
 **Ability icon defaults (LOCKED):** always **3×3 contact sheet**; always the Style Lock above; same ability concept × 9 composition variants; **no steampunk / brass-gear props**.
 
-**In-game skill icons (IMPORTANT):** the shipped UI uses **medallion** icons from skill `art-round-skill` (thick dark ring + jagged aspect aura), **not** this thin white sticker path. For `/art-round-skill`, create-ability icon generation, or regenerating grimoire icons - follow `art-round-skill` (Aspect Palette Lock + Scale Lock). Do not mix the two canons.
+**In-game skill icons (IMPORTANT):** the shipped UI uses **medallion** icons from skill `art-round-skill` (thick dark ring + jagged aspect aura), **not** this thin white sticker path. For `/art-round-skill`, create-ability icon generation, or regenerating grimoire icons - follow `art-round-skill` (Aspect Palette Lock + Scale Lock + **Nature Aspect Icon Gold Standard** as the bar for same-aspect pack cohesion: unified family palette with small variation, diverse subjects, crisp detail, name-fit / apt abstraction). Do not mix the two canons. Do not steal Nature's green onto other aspects when using that quality bar.
 
 ## Creative Freedom Lock (DEFAULT for `portrait` / `unit_card` / enemies / bestiary)
 

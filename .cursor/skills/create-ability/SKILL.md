@@ -8,7 +8,8 @@ description: >-
   ~2 complex mechanics per ~10-ability aspect pool; names in serious RU RPG tone
   (BG3 / DOS2 / Diablo samples in naming.md); generates a real round medallion
   icon per card (no no_image stub) with palette from aspect chip + existing
-  same-aspect skill icons (not UI hex alone); budgets multi-target damage vs single-target;
+  same-aspect skill icons (not UI hex alone); icon pack quality bar = Nature
+  (природа) gold standard in art-round-skill; budgets multi-target damage vs single-target;
   refuses same-aspect duplicates, repeated zone shapes, and renamed copies from
   other aspects. Records cooldown, mana, castTime, application type, zone, and
   numbers. Use when the user invokes create-ability, create-abilities, or asks
@@ -201,7 +202,8 @@ disable-model-invocation: true
 1. Собери деф по шаблону из [format.md](format.md). Имя - по [naming.md](naming.md).
 2. Сохрани в `src/abilities/abilityDefs/{aspect_id}/{id}.ts`. `id` - латиница, **snake_case**, уникальный в каталоге.
 3. **Иконка сразу** (и для `"черновик"`). **Не** копируй `assets/art/skills/no_image.png`.
-   - Полный канон: [art-round-skill](../art-round-skill/SKILL.md) - круглый медальон (пассив - ромб), **Aspect Palette Lock**, **Scale / Format Lock**, без текста/UI/персонажа.
+   - Полный канон: [art-round-skill](../art-round-skill/SKILL.md) - круглый медальон (пассив - ромб), **Aspect Palette Lock**, **Scale / Format Lock**, **Nature Aspect Icon Gold Standard**, без текста/UI/персонажа.
+   - **Эталон набора (HARD):** иконки аспекта **Природа** - бар качества для **любой** школы. Критерии: (1) единая цветовая семья с небольшими вариациями, (2) разные объекты/мотивы на иконку, (3) высокая детализация и чёткость, (4) сильное соответствие названию или уместная абстракция. Refs: chip `aspects/nature.png`; `rejuvenation` / `root_grasp` / `poison_bush`; пачка `briar_sting`, `grove_totem`, `living_palisade`, `thorn_swarm`, `briar_growth`, `grove_gift`, `grove_warden`. Для чужого аспекта `Read` 2–3 из них как quality bar; в GenerateImage **не** подмешивай зелень Природы - палитра только целевой школы.
    - **Палитра аспекта (HARD) - пиксели важнее hex:**
      1. **Всегда** `Read` + приложи `assets/art/aspects/{aspectId}.png` (чип аспекта, см. `src/art/aspectIcons.ts`) как **главный** эталон цвета. Опиши в промпте то, что **видно** на чипе.
      2. **Всегда** `Read` + приложи 1-3 уже существующих skill-иконок этого `aspectId` из `assets/art/skills/` - статус **любой** (`одобрено` / `черновик` / `под вопросом`), если файл не `no_image.png`. Нет одобренных - бери черновики школы; **нельзя** игнорировать их и красить по таблице accents / `ASPECT_HEX`.
@@ -214,11 +216,11 @@ disable-model-invocation: true
      1. `assets/art/aspects/{aspectId}.png` - палитра (главный)
      2. 1-3 существующих `assets/art/skills/*.png` того же аспекта (палитра + масштаб; одобрено если есть, иначе черновики)
      3. `assets/art/approved/ability_icon_round_example_01.png` (или соседний `*_0N.png`) - рамка / ink
-   - В промпт явно впиши aspect palette lock (match attached chip + same-aspect skills) и scale lock (как в art-round-skill Subject). Цвета - с приложенных файлов, не с hex-угадайки.
+   - В промпт явно впиши aspect palette lock (match attached chip + same-aspect skills), scale lock и quality bar Природы (сплочённость / разнообразие / чёткость / имя-fit) как в art-round-skill. Цвета - с приложенных файлов **целевого** аспекта, не с hex-угадайки и не с палитры Nature, если аспект другой.
    - Subject - визуальная метафора из `description` / `effect` / зоны; не рисуй сетку боя и цифры.
    - Сохрани файл как `assets/art/skills/{id}.png` (**330×330**). В деф: `icon: "{id}.png"`.
    - Если `{id}.png` уже есть и это **не** байт-в-байт заглушка `no_image.png` - не затирай без просьбы.
-   - В пачке иконка делается **в том же цикле**, что и каждая карточка (не откладывай на потом). Во всей пачке одного аспекта держи одну и ту же палитру и масштаб (как чип + уже лежащие skills).
+   - В пачке иконка делается **в том же цикле**, что и каждая карточка (не откладывай на потом). Во всей пачке одного аспекта держи одну и ту же палитру и масштаб (как чип + уже лежащие skills) и проверь пачку по четырём критериям эталона Природы.
 4. В ответе пользователю всегда указывай английский id и имя файла иконки. При смене русского названия способности одновременно меняй id везде (см. `.cursor/rules/ability-rename.mdc`).
 5. Допиши строку в INDEX. Крючок обязан содержать тип применения, урон или его отсутствие и решение (для сложных - петлю). По крючку следующая генерация должна узнать копию, не открывая файл. Колонка `файл` - путь к `.ts`.
 6. Статус новой карточки - `"черновик"`. Дефы со статусом `"одобрено"`, `"отказ"` или `"под вопросом"` не трогай (игрока не перебивай).
@@ -242,4 +244,5 @@ disable-model-invocation: true
 4. Не делай пачку из нескольких крестов (или нескольких одинаковых рядов/конусов) с разными числами - это провал разнообразия. Не делай два `все враги` / две `цель` с одним и тем же классом решения (урон + дебафф темпа и т.п.). Мощный `все враги` / широкое AoE без каста и без редкого кд при уроне "как у цели" - провал баланса.
 5. Дальше каждая карточка идёт полным циклом: сверка с каталогом (включая уже записанные в этой пачке), уникальность, файл, **реальная иконка** (не `no_image`), строка INDEX.
 6. Между карточками подтверждения не спрашивай.
-7. В конце - таблица пачки.
+7. Перед таблицей проверь **все** иконки пачки по эталону Природы (art-round-skill → Nature Aspect Icon Gold Standard): одна цветовая семья, разные мотивы, чёткость, соответствие именам. Провал - перерисуй слабые, не сдавай "почти одинаковые" или выпавшие из палитры школы.
+8. В конце - таблица пачки.

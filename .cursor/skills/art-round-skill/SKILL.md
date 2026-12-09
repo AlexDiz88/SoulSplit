@@ -8,7 +8,10 @@ description: >-
   subject matches description, application type, zone, and effect. Palette HARD:
   always Read+attach assets/art/aspects/{aspectId}.png and 1-3 existing
   same-aspect skill PNGs (approved or draft) - never paint from UI ASPECT_HEX
-  alone when those files exist. Passive abilities (user said "пассивное", or
+  alone when those files exist. Gold standard for same-aspect icon packs:
+  Nature (природа / nature) - unified moss-olive family with small variation,
+  diverse subjects, high detail/clarity, strong name fit (see Nature Aspect
+  Icon Gold Standard). Passive abilities (user said "пассивное", or
   def/combat marks пассив / targetMode passive) must be drawn for a diamond
   medallion, not a circle. Aspect comes from the catalog def when the ability
   already exists - the user only needs the ability name (optional aspect
@@ -216,13 +219,18 @@ Further rules:
 5. **Before drafting (NON-NEGOTIABLE checklist):**
    - `Read` `assets/art/aspects/{aspectId}.png`
    - `Read` 1-3 existing same-aspect skill PNGs (одобрено if any, else черновик)
-   - Attach in GenerateImage: aspect chip + those skills +
+   - `Read` 2–3 Nature gold-standard icons (quality bar; any aspect) - see
+     Nature Aspect Icon Gold Standard; do **not** attach them as color masters
+     unless the target aspect is Nature
+   - Attach in GenerateImage: aspect chip + those **same-aspect** skills +
      `ability_icon_round_example_01.png` (frame/ink)
-   - Prompt colors = what you saw in those files, not a hex guess
+   - Prompt colors = what you saw on the **target** aspect files, not a hex guess
 6. Bake into Subject: `aspect palette lock: match attached aspect chip AND
    attached same-aspect skill icons PIXEL-FOR-FAMILY - same primary accents as
    those files, not a brighter neon cousin or a different hue from the UI hex
-   table; secondary motif colors minority only`
+   table; secondary motif colors minority only; quality bar: Nature aspect pack
+   cohesion (unified family + diverse subjects + crisp detail + name-fit) -
+   keep THIS aspect's palette`
    (alchemy: `alchemy craft lock: shared glass/reaction framing + scale;
    reagent color chosen for THIS ability, not mono acid-green`).
 7. **Ice canon refs (одобрено):** `frostbolt.png`, `frost_shield.png`,
@@ -244,6 +252,49 @@ Necromancy example (chip `aspects/necromancy.png` + drafts `bone_servant` /
 Alchemy: mixture of materials and potions - amber oil, crimson tincture,
 mercury silver shell, cobalt salt, pale aqua elixir - not "everything is acid
 poison green".
+
+### Nature Aspect Icon Gold Standard (HARD - bar for every aspect pack)
+
+**Канон качества набора внутри одного аспекта:** школа **Природа** (`nature`).
+Одобрено игроком как эталон. Любая новая пачка / одиночная иконка (любой
+аспект, включая врагов с elemental cue) обязана тянуться к этому уровню
+сплочённости и читаемости - **не** копируя зелёную палитру Природы на чужие
+школы.
+
+**Chip + refs (Read before judging / when locking Nature itself):**
+
+- Chip: `assets/art/aspects/nature.png` (cream tree on deep forest green)
+- Одобренные: `rejuvenation.png`, `root_grasp.png`, `poison_bush.png`
+- Эталонная пачка (черновики, тот же бар): `briar_sting.png`,
+  `grove_totem.png`, `living_palisade.png`, `thorn_swarm.png`,
+  `briar_growth.png`, `grove_gift.png`, `grove_warden.png`
+
+**Четыре критерия эталона (проверяй пачку аспекта по ним):**
+
+1. **Единая цветовая семья** - одна primary hue family чипа/школы; внутри
+   набора допустимы **небольшие** сдвиги (светлее лист / темнее кора /
+   ядовитый акцент), без выпадения в чужой спектр и без neon-cousin.
+2. **Разнообразие объектов** - у каждой иконки свой читаемый мотив (лист,
+   корни, куст, шип, тотем, частокол, рой, цветок, страж…), не перекраска
+   одного силуэта.
+3. **Детализация и чёткость** - толстый ink, ясный силуэт на ~64px, painterly
+   fill диска, без мыла и без edge-to-edge glow.
+4. **Соответствие названию** - прямая метафора или **уместная абстракция**
+   (лечение → мягкий свет/цветок; контроль → путы/частокол; AoE → рой), без
+   сетки боя, цифр и UI.
+
+**Как пользоваться эталоном для других аспектов:**
+
+- Палитра GenerateImage: **только** чип + skills **целевого** `aspectId`
+  (Огонь остаётся оранжевым и т.д.).
+- Перед сдачей пачки: `Read` 2–3 иконки Природы выше как **quality bar**
+  (сплочённость / разнообразие / чёткость / имя), не как color lock.
+- В промпт можно явно: `quality bar: Nature aspect pack cohesion (unified
+  family + diverse subjects + crisp detail + name-fit) - keep THIS aspect's
+  palette`.
+- Провал пачки: все иконки почти одинаковые; разный hue на каждую кнопку;
+  мотив не читается из названия; деталь хуже эталона Природы при том же
+  Scale Lock.
 
 ### Scale / Format Lock (CRITICAL - identical display size)
 
@@ -333,10 +384,12 @@ Do **not** draft the Gemini prompt until ability data is fully read. Guessing fr
 6. Map accents: for normal aspects use the table; for `враги` / `enemies` run
    **Enemy accent resolution** (element cue in name → elemental palette;
    otherwise neutral `no_image.png`).
-7. **Aspect Palette Lock + Scale Lock:** find 1-3 `status: "одобрено"` icons of
-   the same `aspectId` in `assets/art/skills/` (INDEX / defs). Those are
-   **palette and size masters** - attach them. If regenerating a draft that
-   drifted, match the masters, not the drifted file.
+7. **Aspect Palette Lock + Scale Lock + Nature quality bar:** find 1-3
+   `status: "одобрено"` icons of the same `aspectId` in `assets/art/skills/`
+   (INDEX / defs). Those are **palette and size masters** - attach them. If
+   regenerating a draft that drifted, match the masters, not the drifted file.
+   Also `Read` Nature gold-standard icons for cohesion/diversity/clarity/name-fit
+   (do not recolor other aspects green).
 8. If motif is set, plan Subject + Negatives per Motif override (never ban the
    requested motif).
 9. If the def `icon` already points at a real file under `assets/art/skills/` (not `no_image.png`), glance at it so the new prompt stays consistent with an approved look when regenerating. For enemy skills on the **neutral** path, keep
@@ -496,7 +549,7 @@ Setting: medieval fantasy dark-magic game world; pure magical effect only - no s
 
 {Framing Lock — circle or diamond by passive; motif-adjusted if needed}
 
-Subject / theme: {English name from card} - {1 short clause from Описание + Тип эффекта + visual metaphor from Тип применения / Зона}{; REQUIRED motif: … if parentheses were set}; same spell/effect in every panel; aspect {card aspect} with accents {colors seen on attached aspect chip + same-aspect skills} for jagged ring aura and effect; aspect palette lock: match attached aspect chip AND attached same-aspect skill icons PIXEL-FOR-FAMILY - same primary accents as those files (not UI hex alone), secondary motif colors minority only; scale lock: same medallion size and subject padding as attached same-aspect icons - subject ~55-70% of interior, not edge-to-edge; silhouette inside the {circular|diamond} medallion{; PASSIVE diamond frame if passive}.
+Subject / theme: {English name from card} - {1 short clause from Описание + Тип эффекта + visual metaphor from Тип применения / Зона}{; REQUIRED motif: … if parentheses were set}; same spell/effect in every panel; aspect {card aspect} with accents {colors seen on attached aspect chip + same-aspect skills} for jagged ring aura and effect; aspect palette lock: match attached aspect chip AND attached same-aspect skill icons PIXEL-FOR-FAMILY - same primary accents as those files (not UI hex alone), secondary motif colors minority only; quality bar: Nature aspect pack cohesion (unified family + diverse subjects + crisp detail + name-fit) - keep THIS aspect's palette; scale lock: same medallion size and subject padding as attached same-aspect icons - subject ~55-70% of interior, not edge-to-edge; silhouette inside the {circular|diamond} medallion{; PASSIVE diamond frame if passive}.
 
 {Diversity Lock}
 
@@ -542,20 +595,29 @@ Negatives: photorealistic, semi-realistic, 3d, cgi, soft airbrush anime, circula
   For enemy skills: element-from-name if clear, else neutral `no_image.png`.
 - Enforce **Scale / Format Lock**: same medallion size and subject padding as
   attached same-aspect skill icons.
+- Enforce **Nature Aspect Icon Gold Standard** as quality bar (unified family,
+  diverse subjects, crisp detail, name-fit) without stealing Nature green onto
+  other aspects.
 - Prefer verbs and nouns from **Описание** / **Тип эффекта**; skip mana, cooldown, and numeric values in the prompt.
 - For passives, say diamond / rhombus medallion in Subject and Panel brief; keep
   the effect readable inside the diamond (not a round icon awaiting crop).
 - After the user picks a panel: crop to square PNG → `assets/art/skills/{icon from card}.png` and wire via `src/art/abilityIcons.ts` if needed.
 - Workflow note (NOT in the reply): **Read + attach** `assets/art/aspects/{aspectId}.png`
   (palette master), 1-3 existing same-aspect skill icons (одобрено if any, else
-  черновики), and `ability_icon_round_example.png` (frame/ink). Do **not** skip
-  chip/skills and paint from UI hex alone. For enemy skills on the neutral path
-  also attach `no_image.png`; bake references into the prompt.
+  черновики), and `ability_icon_round_example.png` (frame/ink). **Read** Nature
+  gold-standard icons as quality bar. Do **not** skip chip/skills and paint from
+  UI hex alone. For enemy skills on the neutral path also attach `no_image.png`;
+  bake references into the prompt.
 
 ## After user approves / corrects style
 
 1. Save under `assets/art/skills/{ability_id}.png` at **330×330** (range
    300–360 only when matching a ref). Downscale from GenerateImage output if needed.
 2. If replacing the round-icon canon, update `approved/ability_icon_round_example*.png` + this skill together.
-3. Do not change `gemini-art-prompts` or the enemy portrait Style Bible unless the user explicitly asks.
-4. Do not mass-regenerate old assets unless asked.
+3. If the user elevates another aspect pack above Nature as the cohesion
+   gold standard, update **Nature Aspect Icon Gold Standard** (or rename the
+   section) in this skill and the cross-links in `create-ability` /
+   `gemini-art-prompts` together.
+4. Do not change `gemini-art-prompts` Style Bible / enemy portraits unless the
+   user explicitly asks.
+5. Do not mass-regenerate old assets unless asked.

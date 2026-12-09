@@ -34,7 +34,7 @@
 
 1. `aspectId`: `"enemies"`.
 2. Файл: `src/abilities/abilityDefs/enemies/{id}.ts`. `id` - snake_case, уникальный в каталоге способностей.
-3. Иконка-заглушка: скопируй `assets/art/skills/no_image.png` → `assets/art/skills/{id}.png`. Готовый файл не затирай. В деф: `icon: "{id}.png"`.
+3. Иконка: по умолчанию заглушка `assets/art/skills/no_image.png` → `assets/art/skills/{id}.png` (готовый файл не затирай). Если в том же запросе просят **реальную** иконку / `art-round-skill` - рисуй медальон по `art-round-skill` (палитра врага/стихии + **Nature Aspect Icon Gold Standard** как бар качества набора, без кражи зелени Природы на нейтральные/чужие стихии). В деф: `icon: "{id}.png"`.
 4. Мана у врагов обычно `manaCost: null`, если пользователь не просит иное.
 5. Статус новой карточки - `"черновик"`. Блок `combat` не добавляй (пока нет реализации в бою).
 6. Строка в `design/abilities/INDEX.md` (тот же формат, что у create-ability).
