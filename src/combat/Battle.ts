@@ -6,7 +6,7 @@ import {
   attackSpeedReduceToSlowPotency,
 } from "../abilities/definitions";
 import {
-  airPocketCells,
+  airVeilCells,
   boarSpiritColumn,
   clawSweepCells,
   dragonBreathCells,
@@ -1190,8 +1190,8 @@ export class Battle {
             ? boarSpiritColumn(cell.col)
             : def.id === "squall"
               ? squallCells(cell)
-              : def.id === "air_pocket"
-                ? airPocketCells(cell)
+              : def.id === "air_veil"
+                ? airVeilCells(cell)
                 : def.id === "poison_bush"
                   ? poisonBushCells(cell)
                   : def.id === "frost_breath"
@@ -1606,10 +1606,10 @@ export class Battle {
         }
         break;
       }
-      case "air_pocket": {
+      case "air_veil": {
         const aim = this.aimCell(cell, clicked);
         if (!aim) return;
-        const hits = airPocketCells(aim);
+        const hits = airVeilCells(aim);
         await this.vfx.flashCircle(this.cellCenter(aim).x, this.cellCenter(aim).y, ASPECT_COLOR.air, CELL * 0.5, 0.3);
         const slowDur = def.effects?.slowDuration ?? 5;
         const slowPot = def.effects?.slowPotency ?? attackSpeedReduceToSlowPotency(0.35);
@@ -1619,7 +1619,7 @@ export class Battle {
           const u = this.unitAtCell(pos);
           if (!u) continue;
           u.addStatus({ id: "slow", kind: "slow", remaining: slowDur, potency: slowPot });
-          this.vfx.floatingText(u.center.x, u.center.y - 20, "КАРМАН", 0xa8c8dc);
+          this.vfx.floatingText(u.center.x, u.center.y - 20, "ЗАВЕСА", 0xa8c8dc);
         }
         break;
       }

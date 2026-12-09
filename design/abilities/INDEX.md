@@ -21,7 +21,7 @@
 | ice_shackles | ice | Ледяные оковы | Лёд | цель | без урона, цель заморожена на месте на 2.2 с | отказ | `src/abilities/abilityDefs/ice/ice_shackles.ts` |
 | rime_cage | ice | Инеевая клеть | Лёд | зона | без урона, клик и крест: заморозка на месте на 1.8 с | отказ | `src/abilities/abilityDefs/ice/rime_cage.ts` |
 | frost_armor | ice | Морозная броня | Лёд | на себя | на себя 6 с: каждый мили-удар по герою - скорость атаки бьющего -60% на 3 с | одобрено | `src/abilities/abilityDefs/ice/frost_armor.ts` |
-| crystal_cage | ice | Кристальная клетка | Лёд | цель | цель: заморозка 3 с (блок атак/кастов/хода) + 8 льда/с; после - Охлаждение 5 с, скорость атаки и каста -75%; кд 12 с | одобрено | `src/abilities/abilityDefs/ice/crystal_cage.ts` |
+| crystal_cage | ice | Кристальная клеть | Лёд | цель | цель: заморозка 3 с (блок атак/кастов/хода) + 8 льда/с; после - Охлаждение 5 с, скорость атаки и каста -75%; кд 12 с | одобрено | `src/abilities/abilityDefs/ice/crystal_cage.ts` |
 | frost_breath | ice | Морозное дыхание | Лёд | зона | зона Т только с 1 ряда: 3 клетки вперёд + бока на 3-м; 12 льда + заморозка 1.5 с (блок всех действий); кд 6 с | одобрено | `src/abilities/abilityDefs/ice/frost_breath.ts` |
 | fireball | fire | Огненный шар | Огонь | цель | 42 урона + горение 8/с на 4 с | одобрено | `src/abilities/abilityDefs/fire/fireball.ts` |
 | flame_cone | fire | Дыхание дракона | Огонь | зона | клик ряд 1: 40 в клик, 22 в до 3 клеток выше | одобрено | `src/abilities/abilityDefs/fire/flame_cone.ts` |
@@ -39,7 +39,7 @@
 | wind_speed | air | Скорость ветра | Воздух | на себя | без урона, скорость атаки +25% на 5 с | одобрено | `src/abilities/abilityDefs/air/wind_speed.ts` |
 | squall | air | Шквал | Воздух | зона | клик пустой, 34 урона воздуха на 4 клетках крестом | одобрено | `src/abilities/abilityDefs/air/squall.ts` |
 | dust_veil | air | Пыльная пелена | Воздух | все враги | без урона, скорость атаки всех врагов -30% на 4 с | отказ | `src/abilities/abilityDefs/air/dust_veil.ts` |
-| air_pocket | air | Воздушный карман | Воздух | зона | без урона, скорость атаки -35% на 5 с на клике и 3 соседних | под вопросом | `src/abilities/abilityDefs/air/air_pocket.ts` |
+| air_veil | air | Воздушная завеса | Воздух | зона | без урона, скорость атаки -35% на 5 с на клике и 3 соседних | под вопросом | `src/abilities/abilityDefs/air/air_veil.ts` |
 | tornado | air | Смерч | Воздух | зона | 10/с воздуха на клетке, 3 стоянки по 3 с, сам прыгает на случайного соседа | одобрено | `src/abilities/abilityDefs/air/tornado.ts` |
 | dark_arrow | enemies | Стрела тьмы | враги | герой | 44 урона по герою после подготовки 2 с; пока готовит, автоатаки нет и шкала стоит; после каста кулдаун автоатаки с нуля; каст срывают только молчание/контрзаклинание или сдвиг с клетки | одобрено | `src/abilities/abilityDefs/enemies/dark_arrow.ts` |
 | order | enemies | Приказ | враги | союзник | без урона, урон атаки союзника +20% на 5 с | одобрено | `src/abilities/abilityDefs/enemies/order.ts` |
@@ -50,17 +50,17 @@
 | poison_bush | nature | Ядовитый куст | Природа | зона | клик пустой, яд 8/с на 4 с на 4 диагоналях | одобрено | `src/abilities/abilityDefs/nature/poison_bush.ts` |
 | thunder_strike | lightning | Громовой удар | Молния | цель | 40 урона молнии + 1 стак шока (любая Молния +15%/стак, до 3), 5 с | черновик | `src/abilities/abilityDefs/lightning/thunder_strike.ts` |
 | overload | lightning | Перегрузка | Молния | на себя | без урона, следующая молния с уроном +50%, 6 с, один каст | черновик | `src/abilities/abilityDefs/lightning/overload.ts` |
-| arc_fork | lightning | Дуговая вилка | Молния | зона | 40/28/28 + 1 стак шока на каждую цель; вилка вдаль, на 4-м ряду - к герою | черновик | `src/abilities/abilityDefs/lightning/arc_fork.ts` |
+| arc_split | lightning | Дуговой раскол | Молния | зона | 40/28/28 + 1 стак шока на каждую цель; раскол вдаль, на 4-м ряду - к герою | черновик | `src/abilities/abilityDefs/lightning/arc_split.ts` |
 | storm_front | lightning | Грозовой фронт | Молния | все враги | 24 урона всем + 1 стак шока на каждого (любая Молния +15%/стак, до 3) | отказ | `src/abilities/abilityDefs/lightning/storm_front.ts` |
 | chain_lightning | lightning | Цепная молния | Молния | цель | база 36, до 4 целей, прыжок манхэттен 1, урон 100/75/50/25% | черновик | `src/abilities/abilityDefs/lightning/chain_lightning.ts` |
 | phantom_shot | illusion | Призрачный выстрел | Иллюзии | цель | 38 эфир + следующая автоатака врага промах | черновик | `src/abilities/abilityDefs/illusion/phantom_shot.ts` |
 | image_reflect | illusion | Отражение образа | Иллюзии | на себя | 5 с, первый удар по герою без урона и без эффектов, 1 раз | черновик | `src/abilities/abilityDefs/illusion/image_reflect.ts` |
 | ether_breach | illusion | Эфирный разлом | Иллюзии | зона | клик пустой, 34 эфир на кресте вокруг | черновик | `src/abilities/abilityDefs/illusion/ether_breach.ts` |
 | mirage_ripple | illusion | Зыбь миражей | Иллюзии | все враги | 22 эфир всем + скорость атаки -25% на 4 с | черновик | `src/abilities/abilityDefs/illusion/mirage_ripple.ts` |
-| blind_spot_strike | illusion | Удар слепого пятна | Иллюзии | цель | 36 эфир по цели + 22 эфир одному соседу манхэттен 1 | черновик | `src/abilities/abilityDefs/illusion/blind_spot_strike.ts` |
+| blindside | illusion | Удар вслепую | Иллюзии | цель | 36 эфир по цели + 22 эфир одному соседу манхэттен 1 | черновик | `src/abilities/abilityDefs/illusion/blindside.ts` |
 | beast_bite | beast | Укус зверя | Дух Зверя | цель | 42 физ + метка добычи: входящий урон цели +25%, 6 с | одобрено | `src/abilities/abilityDefs/beast/beast_bite.ts` |
 | beast_hide | beast | Шкура зверя | Дух Зверя | на себя | 5 с: входящий урон -35%, возврат 10% урона до снижения, кд 16 с | одобрено | `src/abilities/abilityDefs/beast/beast_hide.ts` |
-| claw_sweep | beast | Когтистый взмах | Дух Зверя | зона | клик: 40 в клике, 26 на двух соседях по горизонтали, кд 8 с | одобрено | `src/abilities/abilityDefs/beast/claw_sweep.ts` |
+| claw_sweep | beast | Взмах когтей | Дух Зверя | зона | клик: 40 в клике, 26 на двух соседях по горизонтали, кд 8 с | одобрено | `src/abilities/abilityDefs/beast/claw_sweep.ts` |
 | pack_roar | beast | Рев стаи | Дух Зверя | все враги | 20 физ всем + урон атаки врагов -25% на 3 с | одобрено | `src/abilities/abilityDefs/beast/pack_roar.ts` |
 | pounce | beast | Прыжок на добычу | Дух Зверя | цель | 40 физ + оглушение 1.5 с при любом дебаффе (вкл. DoT) | одобрено | `src/abilities/abilityDefs/beast/pounce.ts` |
 | boar_spirit | beast | Дух вепря | Дух Зверя | зона | столбец 1-4: база 36 физ, -15% урона за каждую задетую цель | одобрено | `src/abilities/abilityDefs/beast/boar_spirit.ts` |
@@ -68,22 +68,22 @@
 | mana_ward | arcane | Манащит | Аркан | на себя | щит 58 на 6 с + восстановление маны 4/с на 6 с, без урона по врагам | черновик | `src/abilities/abilityDefs/arcane/mana_ward.ts` |
 | skew_breach | arcane | Косой разрыв | Аркан | зона | зона: диагональный клин от клика 40/28/28 аркана; по цели с Печатью разрыва +25% урона | черновик | `src/abilities/abilityDefs/arcane/skew_breach.ts` |
 | space_collapse | arcane | Коллапс пространства | Аркан | все враги | каст 2.5 с, кд 14 с: 14 аркана всем + сдвиг на 1 клетку ближе к герою | черновик | `src/abilities/abilityDefs/arcane/space_collapse.ts` |
-| unstable_node | arcane | Нестабильный узел | Аркан | цель | цель: 22 аркана + нестабильный урон 8/с на 5 с (DoT Аркана, слот школы) | черновик | `src/abilities/abilityDefs/arcane/unstable_node.ts` |
+| unstable_charge | arcane | Нестабильный заряд | Аркан | цель | цель: 22 аркана + нестабильный урон 8/с на 5 с (DoT Аркана, слот школы) | черновик | `src/abilities/abilityDefs/arcane/unstable_charge.ts` |
 | spatial_shift | arcane | Пространственный сдвиг | Аркан | цель | цель: 36 аркана + телепорт на 1 шаг ближе к герою (если место свободно) | черновик | `src/abilities/abilityDefs/arcane/spatial_shift.ts` |
-| rift_corners | arcane | Углы разлома | Аркан | зона | зона: клик пустой, 4 угла вокруг 26 аркана + прерывание каста на поражённых | черновик | `src/abilities/abilityDefs/arcane/rift_corners.ts` |
+| rift_star | arcane | Звезда разлома | Аркан | зона | зона: клик пустой, 4 луча вокруг 26 аркана + прерывание каста на поражённых | черновик | `src/abilities/abilityDefs/arcane/rift_star.ts` |
 | mana_overheat | arcane | Перегрев маны | Аркан | на себя | на себя 6 с: урон способностей Аркана +30%, стоимость маны этих способностей +40% | черновик | `src/abilities/abilityDefs/arcane/mana_overheat.ts` |
 | charged_ring | arcane | Заряженное кольцо | Аркан | зона | зона: клик пустой, кольцо 6 клеток; через 1.8 с 22 аркана; по цели с Печатью разрыва +12 | черновик | `src/abilities/abilityDefs/arcane/charged_ring.ts` |
 | rift_seal | arcane | Печать разрыва | Аркан | цель | цель: без урона, печать 6 с: усиливает Косой разрыв / Заряженное кольцо по цели | черновик | `src/abilities/abilityDefs/arcane/rift_seal.ts` |
 | acid_flask | alchemy | Кислотная склянка | Алхимия | цель | 38 кислота + 8/с кислота 4 с | черновик | `src/abilities/abilityDefs/alchemy/acid_flask.ts` |
 | vitality_elixir | alchemy | Эликсир оживления | Алхимия | на себя | регенерация 10/с на 5 с | черновик | `src/abilities/abilityDefs/alchemy/vitality_elixir.ts` |
-| caustic_pool | alchemy | Едкая лужа | Алхимия | зона | лужа на клике: 30 при появлении + 8/с 4 с на клетке | черновик | `src/abilities/abilityDefs/alchemy/caustic_pool.ts` |
+| caustic_mere | alchemy | Едкая заводь | Алхимия | зона | заводь на клике: 30 при появлении + 8/с 4 с на клетке | черновик | `src/abilities/abilityDefs/alchemy/caustic_mere.ts` |
 | corrosive_mist | alchemy | Коррозионный туман | Алхимия | все враги | 22 кислота всем + урон атаки врагов -20% на 4 с | черновик | `src/abilities/abilityDefs/alchemy/corrosive_mist.ts` |
 | catalyst | alchemy | Катализ | Алхимия | цель | 24 кислота; при любом DoT (any_dot) +22 и переплавка в кислоту 8/с | черновик | `src/abilities/abilityDefs/alchemy/catalyst.ts` |
 | granite_shell | earth | Гранитная оболочка | Земля | на себя | щит 60 на 6 с + входящий урон героя -25% на 6 с, без урона | черновик | `src/abilities/abilityDefs/earth/granite_shell.ts` |
 | stone_spike | earth | Каменный шип | Земля | цель | 42 урона земли + скорость атаки цели -30% на 4 с | черновик | `src/abilities/abilityDefs/earth/stone_spike.ts` |
 | fault_line | earth | Линия разлома | Земля | зона | клик + диагональный клин 38/28/28 + рыхлость 5 с: Земля +25% по цели на клетке | черновик | `src/abilities/abilityDefs/earth/fault_line.ts` |
-| quake_heart | earth | Сердце толчка | Земля | все враги | каст 2.5 с, кд 14 с: 15 урона земли всем + оглушение 1.4 с | черновик | `src/abilities/abilityDefs/earth/quake_heart.ts` |
-| fissure_charge | earth | Заряженная трещина | Земля | зона | клик пустой, ореол 6 клеток: задержка 1.5 с, 7/с земли 4 с + скорость атаки -20% | черновик | `src/abilities/abilityDefs/earth/fissure_charge.ts` |
+| earth_tremor | earth | Сотрясение | Земля | все враги | каст 2.5 с, кд 14 с: 15 урона земли всем + оглушение 1.4 с | черновик | `src/abilities/abilityDefs/earth/earth_tremor.ts` |
+| charged_fissure | earth | Заряженный разлом | Земля | зона | клик пустой, ореол 6 клеток: задержка 1.5 с, 7/с земли 4 с + скорость атаки -20% | черновик | `src/abilities/abilityDefs/earth/charged_fissure.ts` |
 | bone_servant | necromancy | Костяной слуга | Некромантия | на себя | призыв костяного прислужника в слот слева/справа от героя, кд 14 с, до 2 слотов | черновик | `src/abilities/abilityDefs/necromancy/bone_servant.ts` |
 | life_siphon | necromancy | Вытягивание жизни | Некромантия | цель | канал 2.5 с: 5×8 смерти каждые 0.5 с + лечение героя 50% за тик | черновик | `src/abilities/abilityDefs/necromancy/life_siphon.ts` |
 | grave_dust | necromancy | Погребальная пыль | Некромантия | зона | клик пустой, шахматный узор: разложение 8/с на 4 с на четырёх клетках вокруг | черновик | `src/abilities/abilityDefs/necromancy/grave_dust.ts` |

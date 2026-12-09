@@ -41,7 +41,7 @@ export type AbilityId =
   | "wind_speed"
   | "squall"
   | "dust_veil"
-  | "air_pocket"
+  | "air_veil"
   | "tornado"
   | "dark_arrow"
   | "behind_backs"

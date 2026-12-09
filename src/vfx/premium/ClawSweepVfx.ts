@@ -5,7 +5,7 @@ import { TEX } from "../textures";
 
 type Pt = { x: number; y: number };
 
-/** Премиум "Когтистый взмах": дуга когтей через ряд клеток. */
+/** Премиум "Взмах когтей": дуга когтей через ряд клеток. */
 export async function playClawSweepVfx(
   layer: Container,
   tweens: TweenManager,

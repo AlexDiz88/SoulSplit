@@ -2,7 +2,7 @@ import type { AbilityCatalogDef } from "../types";
 
 const def: AbilityCatalogDef = {
   id: "claw_sweep",
-  name: "Когтистый взмах",
+  name: "Взмах когтей",
   aspectId: "beast",
   status: "одобрено",
   icon: "claw_sweep.png",

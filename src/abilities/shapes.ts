@@ -56,10 +56,10 @@ export function squallCells(origin: GridPos): GridPos[] {
 }
 
 /**
- * Воздушный карман: клик + влево/вправо + ближе к герою (row+1).
+ * Воздушная завеса: клик + влево/вправо + ближе к герою (row+1).
  * Клетки за краем игнорируются.
  */
-export function airPocketCells(origin: GridPos): GridPos[] {
+export function airVeilCells(origin: GridPos): GridPos[] {
   const deltas = [
     { col: 0, row: 0 },
     { col: -1, row: 0 },
@@ -90,7 +90,7 @@ export function poisonBushCells(origin: GridPos): GridPos[] {
   return out;
 }
 
-/** Когтистый взмах: клик (полный урон) + соседи слева/справа на том же ряду. */
+/** Взмах когтей: клик (полный урон) + соседи слева/справа на том же ряду. */
 export function clawSweepCells(origin: GridPos): { pos: GridPos; full: boolean }[] {
   const out: { pos: GridPos; full: boolean }[] = [];
   if (inBounds(origin)) out.push({ pos: { ...origin }, full: true });

@@ -3,7 +3,7 @@ import { ensureItemIcon } from "../art/itemIcons";
 import { normalizeWeaponItemSlot } from "../items/equipment";
 import type { ItemDef } from "../items/types";
 import type { StatId } from "../stats/statIds";
-import type { Aspect } from "../types";
+import type { AbilityId, Aspect } from "../types";
 import {
   ALL_REGION_IDS,
   cloneGameState,
@@ -33,6 +33,16 @@ const REGION_ID_REMAP: Record<string, RegionId> = {
   ruined_temple: "ruins",
   south_meadow: "south_hills",
 };
+
+/** Старые AbilityId в loadout → актуальные. */
+const ABILITY_ID_REMAP: Record<string, AbilityId> = {
+  air_pocket: "air_veil",
+};
+
+function remapAbilityId(id: string | null | undefined): AbilityId | null {
+  if (!id) return null;
+  return (ABILITY_ID_REMAP[id] ?? id) as AbilityId;
+}
 
 const REGION_ID_SET = new Set<string>(ALL_REGION_IDS);
 
@@ -184,7 +194,7 @@ function normalizeState(parsed: GameState): GameState {
     state.hero.learnedAspects = [state.hero.aspect, ...state.hero.learnedAspects];
   }
   state.hero.abilityLoadout = normalizeAbilityLoadout(
-    state.hero.abilityLoadout ?? [],
+    (state.hero.abilityLoadout ?? []).map((id) => remapAbilityId(id)),
     state.hero,
   );
   ensureHeroPendingLoadoutPicks(state.hero);

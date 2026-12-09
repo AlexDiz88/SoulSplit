@@ -1,14 +1,14 @@
 import type { AbilityCatalogDef } from "../types";
 
 const def: AbilityCatalogDef = {
-  id: "unstable_node",
-  name: "Нестабильный узел",
+  id: "unstable_charge",
+  name: "Нестабильный заряд",
   aspectId: "arcane",
   status: "черновик",
-  icon: "unstable_node.png",
+  icon: "unstable_charge.png",
   hook: "цель: 22 аркана + нестабильный урон 8/с на 5 с (DoT Аркана, слот школы)",
   description:
-    "В выбранного врага вшивается мерцающий узел сырой магии. Он вспыхивает при касании и дальше рвёт цель нестабильным уроном аркана.",
+    "В выбранного врага вшивается мерцающий заряд сырой магии. Он вспыхивает при касании и дальше рвёт цель нестабильным уроном аркана.",
   cooldown: 6,
   manaCost: 28,
   castTime: null,

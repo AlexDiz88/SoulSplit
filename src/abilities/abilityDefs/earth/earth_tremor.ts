@@ -1,11 +1,11 @@
 import type { AbilityCatalogDef } from "../types";
 
 const def: AbilityCatalogDef = {
-  id: "quake_heart",
-  name: "Сердце толчка",
+  id: "earth_tremor",
+  name: "Сотрясение",
   aspectId: "earth",
   status: "черновик",
-  icon: "quake_heart.png",
+  icon: "earth_tremor.png",
   hook: "каст 2.5 с, кд 14 с: 15 урона земли всем + оглушение 1.4 с",
   description:
     "Герой вдавливает ладонь в грунт, и под всем полем пробегает сотрясение. Враги получают удар и на миг теряют равновесие.",
