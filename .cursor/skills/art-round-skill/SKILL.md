@@ -5,18 +5,21 @@ description: >-
   (circular frame by default; diamond/rhombus frame for passives; thick black
   ink, jagged aspect-colored aura, painterly fill). Before drafting, fully reads
   the ability catalog def (INDEX + full abilityDefs TypeScript) so the
-  subject matches description, application type, zone, and effect. Passive
-  abilities (user said "пассивное", or def/combat marks пассив / targetMode
-  passive) must be drawn for a diamond medallion, not a circle. Aspect comes
-  from the catalog def when the ability already exists - the user only needs
-  the ability name (optional aspect override; optional parentheses = required
-  visual motif that must not appear in Negatives). Enemy / враги abilities
-  default to neutral accents from no_image.png, unless the ability name clearly
-  shows an element (shadow, fire, cold, poison, etc.) - then use that element's
-  palette. Use when the user invokes /art-round-skill or art-round-skill
-  (e.g. /art-round-skill Приказ (тычок пальцем), /art-round-skill За спинами
-  пассивное), or asks for round/circular/medallion/diamond skill icons - not
-  the thin white sticker ability-icon canon from gemini-art-prompts.
+  subject matches description, application type, zone, and effect. Palette HARD:
+  always Read+attach assets/art/aspects/{aspectId}.png and 1-3 existing
+  same-aspect skill PNGs (approved or draft) - never paint from UI ASPECT_HEX
+  alone when those files exist. Passive abilities (user said "пассивное", or
+  def/combat marks пассив / targetMode passive) must be drawn for a diamond
+  medallion, not a circle. Aspect comes from the catalog def when the ability
+  already exists - the user only needs the ability name (optional aspect
+  override; optional parentheses = required visual motif that must not appear
+  in Negatives). Enemy / враги abilities default to neutral accents from
+  no_image.png, unless the ability name clearly shows an element (shadow, fire,
+  cold, poison, etc.) - then use that element's palette. Use when the user
+  invokes /art-round-skill or art-round-skill (e.g. /art-round-skill Приказ
+  (тычок пальцем), /art-round-skill За спинами пассивное), or asks for
+  round/circular/medallion/diamond skill icons - not the thin white sticker
+  ability-icon canon from gemini-art-prompts.
 disable-model-invocation: true
 ---
 
@@ -134,9 +137,13 @@ When `passive = true`:
 
 ## Aspect → accent colors (LOCKED primary per school)
 
-Use these for jagged outer aura, effect core, and medallion accents.
-**Rich but not neon.** Hex hints match UI `ASPECT_HEX` / `--aspect` - bake the
-English color words into the prompt, not the hex digits as readable text.
+**Pixels win over this table.** Real palette = `assets/art/aspects/{aspectId}.png`
++ existing `assets/art/skills/*.png` of that school (see Aspect Palette Lock).
+The table is a **text fallback** when those files are missing, and a short
+English hint for the prompt. Hex values often match UI `ASPECT_HEX` / `--aspect`
+(list chips) - **UI list hex is NOT an icon lock** when art files exist (example:
+necromancy UI `#8aaa78` olive vs purple skull chip). Bake English color words
+from what you **saw** in the attached images, not hex digits as readable text.
 
 | Aspect (RU / aliases / id) | Primary accent (must unify the aspect) |
 |----------------------------|----------------------------------------|
@@ -156,7 +163,7 @@ English color words into the prompt, not the hex digits as readable text.
 | иллюзия, illusion | pale mist blue (`#8eb8d4`) |
 | колдовство, witchcraft | muted violet (`#a57ad4`) |
 | механика, mechanics | steel / iron / aluminum cool metal (`#a8b0bc`) - gunmetal, silver-grey plate, brushed steel; **not** brass-gold / bronze / warm amber |
-| некромантия, necromancy, некро | pale bone green / sickly olive (`#8aaa78`) |
+| некромантия, necromancy, некро | **deep violet / royal purple** aura + cream bone - **must match** `assets/art/aspects/necromancy.png` and skills like `bone_servant` / `life_siphon` / `grave_dust`. UI list `#8aaa78` olive is **NOT** the icon lock - never paint sickly olive/bone-green as primary |
 | разум, mind | soft rose / psychic pink (`#e0a0c4`) |
 | мощь, might | parchment / warm steel beige (`#c9b896`) |
 | скрытность, stealth | muted violet / shadow purple (`#9b7bb8`) |
@@ -167,40 +174,58 @@ English color words into the prompt, not the hex digits as readable text.
 
 Icons of the **same aspect** must read as one family in the grimoire list.
 
-1. **One primary hue family per aspect** (default). Every icon of that school
-   shares the same main accent (table above). Saturation and value stay
-   in-family with already **одобрено** icons of that aspect when any exist.
+**Source of truth order (HARD - do this before GenerateImage):**
+
+1. **`assets/art/aspects/{aspectId}.png`** (aspect chip) - **always** exists for
+   hero aspects (`src/art/aspectIcons.ts`). **Read** the image (vision) and
+   **attach** it as the **primary palette master**. Describe the hues you
+   actually see (e.g. necromancy = dark purple mist + cream skull, not the UI
+   olive hex).
+2. **Existing skill icons** of the same `aspectId` under `assets/art/skills/` -
+   **any status** (`одобрено`, `черновик`, `под вопросом`), as long as the file
+   is real art (not byte-identical `no_image.png`). Prefer `"одобрено"` when
+   present; if none approved yet, **still** use 1-3 draft icons of that school.
+   **Read** them and **attach** them. They already lock the family look in the
+   grimoire - matching only the hex table while drafts exist is a **failure**.
+3. **Table row / UI hex** - **last resort only** when the aspect chip is missing
+   **and** there are no real skill icons. Never let hex override pixels you can
+   open.
+
+If an old skill icon fights the aspect chip, **the aspect chip wins** for the
+primary aura family. If skills already match the chip (usual case), match that
+shared family.
+
+Further rules:
+
+1. **One primary hue family per aspect** (default). Saturation/value stay
+   in-family with the chip + attached skills.
 2. **Exception - Алхимия (`alchemy`):** cohesion is **craft language**, not one
    acid-green hue. Icons may (and should) use **different reagent / potion /
    material colors** per ability - oils, tinctures, salts, mercury, powders,
    catalysts. Do **not** force toxic olive / poison green on every alchemy
    icon. Keep shared framing (medallion, ink, glass/cork/reaction props) and
-   Scale Lock; vary the liquid/material color to fit the card.
+   Scale Lock; vary the liquid/material color to fit the card. Still **Read +
+   attach** `aspects/alchemy.png` + existing alchemy skills for scale/craft.
 3. **Secondary colors** (for mono-hue aspects): minority accents for motif
    (dust, blood flecks, leaf, ember spark). They must **not** steal the
    aspect primary. For alchemy, multiple reagent colors are the point - still
    avoid neon candy overload and keep one readable dominant color **per icon**.
-4. **Never invent a brighter / more neon sibling** of a locked mono-hue aspect
-   (e.g. electric cyan for air when approved icons are silver-grey-blue;
-   neon gold for light when approved icons are cream / honey).
-5. **Before drafting (NON-NEGOTIABLE):** **always attach**
-   `assets/art/aspects/{aspectId}.png` (aspect chip) as the **primary palette
-   master** when it exists. Then also **open and look at** (Read) 1-3
-   **одобрено** skill icons of the same `aspectId` under `assets/art/skills/`
-   for medallion format / scale - but if a skill icon's hue fights the aspect
-   chip, **the aspect chip wins**. Do **not** invent a neon sibling from the
-   hex table alone. **Attach** aspect chip + skill refs + 
-   `ability_icon_round_example_01.png` in GenerateImage. For alchemy, attach
-   approved alchemy icons for **scale / glass craft**, not to copy one green
-   onto every new icon.
-6. If the aspect has **no** approved icons yet, use the table row + the round
-   example only - still keep saturation restrained (rich, not neon).
-7. Bake into Subject: `aspect palette lock: match attached approved {aspect}
-   icons PIXEL-FOR-FAMILY - same soft cyan/cream/crimson as those files, not
-   a brighter neon cousin; secondary motif colors minority only`
+4. **Never invent a brighter / more neon sibling** of the locked family
+   (e.g. electric cyan for air; neon gold for light; sickly olive for
+   necromancy when chip/skills are purple).
+5. **Before drafting (NON-NEGOTIABLE checklist):**
+   - `Read` `assets/art/aspects/{aspectId}.png`
+   - `Read` 1-3 existing same-aspect skill PNGs (одобрено if any, else черновик)
+   - Attach in GenerateImage: aspect chip + those skills +
+     `ability_icon_round_example_01.png` (frame/ink)
+   - Prompt colors = what you saw in those files, not a hex guess
+6. Bake into Subject: `aspect palette lock: match attached aspect chip AND
+   attached same-aspect skill icons PIXEL-FOR-FAMILY - same primary accents as
+   those files, not a brighter neon cousin or a different hue from the UI hex
+   table; secondary motif colors minority only`
    (alchemy: `alchemy craft lock: shared glass/reaction framing + scale;
    reagent color chosen for THIS ability, not mono acid-green`).
-8. **Ice canon refs (одобрено):** `frostbolt.png`, `frost_shield.png`,
+7. **Ice canon refs (одобрено):** `frostbolt.png`, `frost_shield.png`,
    `avalanche.png`, `frost_breath.png`, `frost_armor.png`, `crystal_cage.png`
    - soft pale cyan / ice-blue + white highlights on dark charcoal disc;
    **not** electric neon cyan, not purple-blue glow.
@@ -211,6 +236,10 @@ energy blobs, not brown-as-primary dust.
 
 Light example (canon ref pattern: `hammer_throw.png`): cream / honey-gold /
 beige / charcoal - not neon yellow.
+
+Necromancy example (chip `aspects/necromancy.png` + drafts `bone_servant` /
+`life_siphon` / `grave_dust`): deep violet / royal purple energy + cream bone -
+**not** sickly olive / bone-green from UI `#8aaa78`.
 
 Alchemy: mixture of materials and potions - amber oil, crimson tincture,
 mercury silver shell, cobalt salt, pale aqua elixir - not "everything is acid
@@ -395,7 +424,7 @@ Setting: medieval fantasy dark-magic game world; pure magical effect only - no s
 Default (no hand/finger motif):
 
 ```
-Style lock - ROUND MEDALLION ABILITY ICON CANON (must match the look of attached master reference ability_icon_round_example.png AND attached approved same-aspect icons for palette + scale): stylized 2D dark-fantasy game SKILL ICONS as CIRCULAR medallions - thick dark circular frame ring, thin jagged sketchy aspect-colored energy/aura strokes outside the ring matching the LOCKED aspect primary accents, central magical effect LARGE and readable but with consistent breathing margin (subject ~55-70% of interior, NOT edge-to-edge) with HEAVY variable-width BLACK ink outlines (chunky comic ink OK here), painterly textured dark fill inside the circle with subtle brush grain and soft radial vignette (NOT flat empty solid, NOT busy scene), RICH in-family aspect-accent color with bright luminous core/highlights ON that same family (no neon sibling hues, secondary motif colors minority only), high contrast for ~64px readability - no thin white sticker outline, no full character, no full face, no hands, no text, no watermark, no UI, no neon candy glow, no steampunk gears or brass machinery, no 3D render. Match circular framing, medallion diameter, subject padding, ink weight, jagged outer aura language, painterly medallion fill, and punch of ability_icon_round_example.png plus approved aspect masters; only the ability subject changes.
+Style lock - ROUND MEDALLION ABILITY ICON CANON (must match attached ability_icon_round_example.png for frame/ink, attached assets/art/aspects/{aspectId}.png for primary palette, AND attached same-aspect skill icons - approved or draft - for palette + scale): stylized 2D dark-fantasy game SKILL ICONS as CIRCULAR medallions - thick dark circular frame ring, thin jagged sketchy aspect-colored energy/aura strokes outside the ring matching the LOCKED aspect primary accents from those attached files (not UI hex alone), central magical effect LARGE and readable but with consistent breathing margin (subject ~55-70% of interior, NOT edge-to-edge) with HEAVY variable-width BLACK ink outlines (chunky comic ink OK here), painterly textured dark fill inside the circle with subtle brush grain and soft radial vignette (NOT flat empty solid, NOT busy scene), RICH in-family aspect-accent color with bright luminous core/highlights ON that same family (no neon sibling hues, secondary motif colors minority only), high contrast for ~64px readability - no thin white sticker outline, no full character, no full face, no hands, no text, no watermark, no UI, no neon candy glow, no steampunk gears or brass machinery, no 3D render. Match circular framing, medallion diameter, subject padding, ink weight, jagged outer aura language, painterly medallion fill, and punch of the attached masters; only the ability subject changes.
 ```
 
 ## Diamond Style Lock (passives — `passive = true`)
@@ -403,7 +432,7 @@ Style lock - ROUND MEDALLION ABILITY ICON CANON (must match the look of attached
 Default (no hand/finger motif):
 
 ```
-Style lock - DIAMOND MEDALLION PASSIVE ABILITY ICON CANON (same ink / aura / fill language as attached master reference ability_icon_round_example.png AND attached approved same-aspect icons for palette + scale, but OUTER SHAPE IS A DIAMOND / RHOMBUS, NOT A CIRCLE): stylized 2D dark-fantasy game SKILL ICONS as DIAMOND medallions (rhombus, point UP) - thick dark diamond frame ring, thin jagged sketchy aspect-colored energy/aura strokes outside the diamond edges matching the LOCKED aspect primary accents, central magical effect LARGE and readable INSIDE the diamond with consistent breathing margin (subject ~55-70% of interior, NOT edge-to-edge) with HEAVY variable-width BLACK ink outlines (chunky comic ink OK here), keep silhouette clear of the four sharp corners, painterly textured dark fill inside the diamond with subtle brush grain and soft radial vignette (NOT flat empty solid, NOT busy scene), RICH in-family aspect-accent color with bright luminous core/highlights ON that same family (no neon sibling hues, secondary motif colors minority only), high contrast for ~64px readability - no circular medallion, no round frame, no thin white sticker outline, no full character, no full face, no hands, no text, no watermark, no UI, no neon candy glow, no steampunk gears or brass machinery, no 3D render. Match ink weight, subject padding, jagged outer aura language, painterly medallion fill, and punch of ability_icon_round_example.png plus approved aspect masters; change only the frame to diamond and the ability subject.
+Style lock - DIAMOND MEDALLION PASSIVE ABILITY ICON CANON (same ink / aura / fill language as attached ability_icon_round_example.png, attached assets/art/aspects/{aspectId}.png for primary palette, AND attached same-aspect skill icons - approved or draft - for palette + scale, but OUTER SHAPE IS A DIAMOND / RHOMBUS, NOT A CIRCLE): stylized 2D dark-fantasy game SKILL ICONS as DIAMOND medallions (rhombus, point UP) - thick dark diamond frame ring, thin jagged sketchy aspect-colored energy/aura strokes outside the diamond edges matching the LOCKED aspect primary accents from those attached files (not UI hex alone), central magical effect LARGE and readable INSIDE the diamond with consistent breathing margin (subject ~55-70% of interior, NOT edge-to-edge) with HEAVY variable-width BLACK ink outlines (chunky comic ink OK here), keep silhouette clear of the four sharp corners, painterly textured dark fill inside the diamond with subtle brush grain and soft radial vignette (NOT flat empty solid, NOT busy scene), RICH in-family aspect-accent color with bright luminous core/highlights ON that same family (no neon sibling hues, secondary motif colors minority only), high contrast for ~64px readability - no circular medallion, no round frame, no thin white sticker outline, no full character, no full face, no hands, no text, no watermark, no UI, no neon candy glow, no steampunk gears or brass machinery, no 3D render. Match ink weight, subject padding, jagged outer aura language, painterly medallion fill, and punch of the attached masters; change only the frame to diamond and the ability subject.
 ```
 
 When motif requires a hand / finger / similar prop, use the same lock (round or
@@ -467,7 +496,7 @@ Setting: medieval fantasy dark-magic game world; pure magical effect only - no s
 
 {Framing Lock — circle or diamond by passive; motif-adjusted if needed}
 
-Subject / theme: {English name from card} - {1 short clause from Описание + Тип эффекта + visual metaphor from Тип применения / Зона}{; REQUIRED motif: … if parentheses were set}; same spell/effect in every panel; aspect {card aspect} with accents {mapped colors} for jagged ring aura and effect; aspect palette lock: match attached approved {aspect} icons - same primary accents, secondary motif colors minority only; scale lock: same medallion size and subject padding as attached approved icons - subject ~55-70% of interior, not edge-to-edge; silhouette inside the {circular|diamond} medallion{; PASSIVE diamond frame if passive}.
+Subject / theme: {English name from card} - {1 short clause from Описание + Тип эффекта + visual metaphor from Тип применения / Зона}{; REQUIRED motif: … if parentheses were set}; same spell/effect in every panel; aspect {card aspect} with accents {colors seen on attached aspect chip + same-aspect skills} for jagged ring aura and effect; aspect palette lock: match attached aspect chip AND attached same-aspect skill icons PIXEL-FOR-FAMILY - same primary accents as those files (not UI hex alone), secondary motif colors minority only; scale lock: same medallion size and subject padding as attached same-aspect icons - subject ~55-70% of interior, not edge-to-edge; silhouette inside the {circular|diamond} medallion{; PASSIVE diamond frame if passive}.
 
 {Diversity Lock}
 
@@ -512,14 +541,16 @@ Negatives: photorealistic, semi-realistic, 3d, cgi, soft airbrush anime, circula
   **Aspect Palette Lock** primary family. Secondary motif colors minority only.
   For enemy skills: element-from-name if clear, else neutral `no_image.png`.
 - Enforce **Scale / Format Lock**: same medallion size and subject padding as
-  attached approved same-aspect icons.
+  attached same-aspect skill icons.
 - Prefer verbs and nouns from **Описание** / **Тип эффекта**; skip mana, cooldown, and numeric values in the prompt.
 - For passives, say diamond / rhombus medallion in Subject and Panel brief; keep
   the effect readable inside the diamond (not a round icon awaiting crop).
 - After the user picks a panel: crop to square PNG → `assets/art/skills/{icon from card}.png` and wire via `src/art/abilityIcons.ts` if needed.
-- Workflow note (NOT in the reply): attach `ability_icon_round_example.png` **and**
-  1-3 approved same-aspect icons as palette/scale masters; for enemy skills on
-  the neutral path also attach `no_image.png`; bake references into the prompt.
+- Workflow note (NOT in the reply): **Read + attach** `assets/art/aspects/{aspectId}.png`
+  (palette master), 1-3 existing same-aspect skill icons (одобрено if any, else
+  черновики), and `ability_icon_round_example.png` (frame/ink). Do **not** skip
+  chip/skills and paint from UI hex alone. For enemy skills on the neutral path
+  also attach `no_image.png`; bake references into the prompt.
 
 ## After user approves / corrects style
 

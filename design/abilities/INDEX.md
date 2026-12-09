@@ -122,6 +122,11 @@
 | grave_dust | necromancy | Погребальная пыль | Некромантия | зона | клик пустой, шахматный узор: разложение 8/с на 4 с на четырёх клетках вокруг | черновик | `src/abilities/abilityDefs/necromancy/grave_dust.ts` |
 | grave_whisper | necromancy | Шёпот могилы | Некромантия | все враги | каст 2.5 с, кд 14 с: 14 урона смерти всем + урон атаки всех врагов -30% на 4 с | черновик | `src/abilities/abilityDefs/necromancy/grave_whisper.ts` |
 | devour_minion | necromancy | Пожирание слуги | Некромантия | на себя | поглощает вашего прислужника: лечение 45 + щит 40 на 5 с, без урона врагам | черновик | `src/abilities/abilityDefs/necromancy/devour_minion.ts` |
+| taint_brand | necromancy | Клеймо тлена | Некромантия | цель | цель: без урона, клеймо 6 с: усиливает Жнеца душ / Столб праха по цели; при смерти цели лечение 25 | черновик | `src/abilities/abilityDefs/necromancy/taint_brand.ts` |
+| ash_pillar | necromancy | Столб праха | Некромантия | зона | зона: столбец через клик; через 1.8 с 28/18/18/18 смерти; по Клейму тлена +12 и снятие | черновик | `src/abilities/abilityDefs/necromancy/ash_pillar.ts` |
+| soul_reaper | necromancy | Жнец душ | Некромантия | цель | цель: 28 смерти; с Клеймом тлена 54 + разложение 8/с 3 с и снятие; иначе при HP цели ≤35% - 48 | черновик | `src/abilities/abilityDefs/necromancy/soul_reaper.ts` |
+| bone_retort | necromancy | Костяной отпор | Некромантия | на себя | на себя 5 с: щит 55; каждый удар по герою - атакующий получает 14 смерти | черновик | `src/abilities/abilityDefs/necromancy/bone_retort.ts` |
+| rot_command | necromancy | Приказ гнили | Некромантия | на себя | каст 1.5 с: прислужники +40% урона атаки 6 с, удары вешают разложение 6/с 3 с | черновик | `src/abilities/abilityDefs/necromancy/rot_command.ts` |
 | blood_tithe | blood | Дань крови | Кровь | на себя | жертва 12% текущего HP: урон Крови +25% и вампиризм 20% на 6 с | черновик | `src/abilities/abilityDefs/blood/blood_tithe.ts` |
 | open_vein | blood | Вскрытие жилы | Кровь | цель | 36 урона крови + кровотечение 10/с на 5 с | черновик | `src/abilities/abilityDefs/blood/open_vein.ts` |
 | crimson_spray | blood | Багровый веер | Кровь | зона | клик + клин к герою 38/26/26 + кровотечение 8/с 3 с | черновик | `src/abilities/abilityDefs/blood/crimson_spray.ts` |
