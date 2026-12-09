@@ -49,6 +49,14 @@
 | martyr_oath | light | Клятва мученика | Свет | на себя | на себя: 5 с лечение 12/с; входящий урон повышен на 15% (один пакет) | черновик | `src/abilities/abilityDefs/light/martyr_oath.ts` |
 | titan_might | might | Мощь титана | Сила | на себя | урон атаки +35% на 5 с, без урона по врагам | одобрено | `src/abilities/abilityDefs/might/titan_might.ts` |
 | demoralizing_shout | might | Деморализующий крик | Сила | все враги | без урона, урон атаки всех врагов -30% на 5 с | одобрено | `src/abilities/abilityDefs/might/demoralizing_shout.ts` |
+| crushing_blow | might | Сокрушающий удар | Сила | цель | цель: 44 физич. + оглушение 1.8 с; только ближний ряд | черновик | `src/abilities/abilityDefs/might/crushing_blow.ts` |
+| shoulder_charge | might | Рывок плечом | Сила | цель | цель: 30 физич. + сдвиг цели на 1 шаг ближе к герою | черновик | `src/abilities/abilityDefs/might/shoulder_charge.ts` |
+| titan_stomp | might | Топот титана | Сила | зона | зона: ряд из 3 через клик; 24 физич. + оглушение 1.2 с в клике, по 18 на соседях | черновик | `src/abilities/abilityDefs/might/titan_stomp.ts` |
+| wound_suppress | might | Подавление ран | Сила | цель | цель: 20 физич. + получаемое лечение цели снижено на 50% на 6 с | черновик | `src/abilities/abilityDefs/might/wound_suppress.ts` |
+| iron_bastion | might | Глухой бастион | Сила | на себя | на себя: 6 с входящий урон -25%, шанс блока повышен на 25% | черновик | `src/abilities/abilityDefs/might/iron_bastion.ts` |
+| steel_mirror | might | Зеркало стали | Сила | на себя | на себя: 6 с; первая способность врага по герою: урон -40% и ответ 22 физич. | черновик | `src/abilities/abilityDefs/might/steel_mirror.ts` |
+| stunning_roar | might | Оглушающий рёв | Сила | все враги | все враги: каст 2.5 с, кд 14 с: 14 физич. всем + оглушение 1.2 с | черновик | `src/abilities/abilityDefs/might/stunning_roar.ts` |
+| line_break | might | Раскол строя | Сила | зона | зона: диагональ 3 клетки через клик; 32 физич. + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/might/line_break.ts` |
 | sever_artery | stealth | Вскрыть артерию | Скрытность | цель | 18 урона + кровотечение 12/с на 5 с | одобрено | `src/abilities/abilityDefs/stealth/sever_artery.ts` |
 | shadow_strike | stealth | Теневой удар | Скрытность | цель | 55 урона + неуязвимость на время удара | одобрено | `src/abilities/abilityDefs/stealth/shadow_strike.ts` |
 | wind_gust | air | Порыв ветра | Воздух | цель | 44 урона воздуха + отброс на 1 клетку дальше от героя | одобрено | `src/abilities/abilityDefs/air/wind_gust.ts` |
