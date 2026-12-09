@@ -64,6 +64,13 @@
 | rejuvenation | nature | Омоложение | Природа | на себя | без урона, регенерация 10/с на 5 с | одобрено | `src/abilities/abilityDefs/nature/rejuvenation.ts` |
 | root_grasp | nature | Хватка корней | Природа | цель | без мгновенного урона, удержание 5 с (блок перемещения, каст ок), 8/с природы на 5 с, скорость атаки -50% на 5 с | одобрено | `src/abilities/abilityDefs/nature/root_grasp.ts` |
 | poison_bush | nature | Ядовитый куст | Природа | зона | клик пустой, яд 8/с на 4 с на 4 диагоналях | одобрено | `src/abilities/abilityDefs/nature/poison_bush.ts` |
+| briar_sting | nature | Укол терновника | Природа | цель | цель: 36 природы + яд 7/с на 4 с | черновик | `src/abilities/abilityDefs/nature/briar_sting.ts` |
+| grove_totem | nature | Тотем рощи | Природа | зона | зона: тотем на клетке клика 6 с; каждые 1.5 с 12 природы на клике и 4 ортогоналях | черновик | `src/abilities/abilityDefs/nature/grove_totem.ts` |
+| living_palisade | nature | Живой частокол | Природа | зона | зона: столбец 3 клетки через клик; без урона, удержание на клетке 2.2 с | черновик | `src/abilities/abilityDefs/nature/living_palisade.ts` |
+| thorn_swarm | nature | Рой шипов | Природа | все враги | все враги: каст 2.5 с, кд 14 с: 13 природы всем; с ядом +8 и удержание 1.5 с | черновик | `src/abilities/abilityDefs/nature/thorn_swarm.ts` |
+| briar_growth | nature | Колючая поросль | Природа | зона | зона: клик пустой, шахматный узор 4 клеток; поле 6 природы/с на 4 с + скорость атаки -25% на 3 с | черновик | `src/abilities/abilityDefs/nature/briar_growth.ts` |
+| grove_gift | nature | Дар рощи | Природа | на себя | на себя: мгновенное лечение 48 + снимает один дебафф, без урона врагам | черновик | `src/abilities/abilityDefs/nature/grove_gift.ts` |
+| grove_warden | nature | Страж поросли | Природа | на себя | на себя: призыв стража поросли в свободный слот слева/справа от героя, кд 14 с | черновик | `src/abilities/abilityDefs/nature/grove_warden.ts` |
 | thunder_strike | lightning | Громовой удар | Молния | цель | 40 урона молнии + 1 стак шока (любая Молния +15%/стак, до 3), 5 с | черновик | `src/abilities/abilityDefs/lightning/thunder_strike.ts` |
 | overload | lightning | Перегрузка | Молния | на себя | без урона, следующая молния с уроном +50%, 6 с, один каст | черновик | `src/abilities/abilityDefs/lightning/overload.ts` |
 | arc_split | lightning | Дуговой раскол | Молния | зона | 40/28/28 + 1 стак шока на каждую цель; раскол вдаль, на 4-м ряду - к герою | черновик | `src/abilities/abilityDefs/lightning/arc_split.ts` |
