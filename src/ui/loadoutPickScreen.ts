@@ -1,7 +1,8 @@
 import { approvedAbilitiesForAspect } from "../abilities/catalog";
 import { ALL_ASPECTS, ASPECT_HEX, ASPECT_LABEL } from "../abilities/aspects";
-import { ABILITIES, describeAbility, zoneSecondaryDamage } from "../abilities/definitions";
+import { ABILITIES } from "../abilities/definitions";
 import { ABILITY_ICON_URLS, EMPTY_SKILL_ICON_URL } from "../art/abilityIcons";
+import { abilityTooltipBodyHtml } from "./abilityTooltip";
 import { hasPendingLoadoutPicks, type PendingLoadoutPick } from "../meta/abilityProgression";
 import type { HeroProfile } from "../meta/heroProfile";
 import {
@@ -92,24 +93,9 @@ export function mountLoadoutPickScreen(
   const showAbilityTip = (btn: HTMLElement, id: AbilityId): void => {
     const def = ABILITIES[id];
     if (!def) return;
-    const reachLabel = def.reach <= 0 ? "на себя" : `${def.reach}`;
-    const damageLabel =
-      def.damage > 0
-        ? def.targetMode === "zone"
-          ? `${def.damage} / выше ${zoneSecondaryDamage(def)}`
-          : String(def.damage)
-        : "-";
     tip.className = `skill-tooltip loadout-pick-tip aspect-${def.aspect}`;
     tip.style.setProperty("--aspect-color", ASPECT_HEX[def.aspect]);
-    tip.innerHTML = `
-      <div class="tt-name">${def.name}</div>
-      <div class="tt-desc">${describeAbility(def)}</div>
-      <div class="tt-stats">
-        <div class="tt-stat"><span>Урон</span><b>${damageLabel}</b></div>
-        <div class="tt-stat"><span>Кулдаун</span><b>${def.cooldown.toFixed(1)} с</b></div>
-        <div class="tt-stat"><span>Радиус</span><b>${reachLabel}</b></div>
-      </div>
-    `;
+    tip.innerHTML = abilityTooltipBodyHtml(def);
     tip.dataset.tipId = id;
     tip.hidden = false;
     tip.style.position = "fixed";

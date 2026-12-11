@@ -5,7 +5,11 @@ import {
   isPassiveAbilityRef,
   type AbilityCard,
 } from "../abilities/catalog";
-import { ABILITIES, ASPECT_HEX, describeAbility, zoneSecondaryDamage } from "../abilities/definitions";
+import { ABILITIES, ASPECT_HEX } from "../abilities/definitions";
+import {
+  abilityCardTooltipBodyHtml,
+  abilityTooltipBodyHtml,
+} from "./abilityTooltip";
 import { mountCharacterSheet } from "./characterSheet";
 import { mountInventoryWindow } from "./inventoryWindow";
 import { mountItemGenerator } from "./itemGenerator";
@@ -259,27 +263,9 @@ export function createBattleHud(onSelectAbility: (id: AbilityId) => void): Battl
 
   const showTooltip = (btn: HTMLElement, id: AbilityId): void => {
     const def = ABILITIES[id];
-    const reachLabel = def.reach <= 0 ? "на себя" : `${def.reach}`;
-    const damageLabel =
-      def.damage > 0
-        ? def.targetMode === "zone"
-          ? `${def.damage} / выше ${zoneSecondaryDamage(def)}`
-          : String(def.damage)
-        : "-";
-    const passive = def.targetMode === "passive";
-
     tooltip.className = `skill-tooltip aspect-${def.aspect}`;
     tooltip.style.setProperty("--aspect-color", ASPECT_HEX[def.aspect]);
-    tooltip.innerHTML = `
-      <div class="tt-name">${def.name}</div>
-      ${passiveLabelHtml(passive)}
-      <div class="tt-desc">${describeAbility(def)}</div>
-      <div class="tt-stats">
-        <div class="tt-stat"><span>Урон</span><b>${damageLabel}</b></div>
-        <div class="tt-stat"><span>Кулдаун</span><b>${def.cooldown.toFixed(1)} с</b></div>
-        <div class="tt-stat"><span>Радиус</span><b>${reachLabel}</b></div>
-      </div>
-    `;
+    tooltip.innerHTML = abilityTooltipBodyHtml(def);
     tooltip.hidden = false;
     placeTooltip(btn);
   };
@@ -287,17 +273,9 @@ export function createBattleHud(onSelectAbility: (id: AbilityId) => void): Battl
   const showCardTooltip = (anchor: HTMLElement, card: AbilityCard): void => {
     const aspectColor =
       ASPECT_HEX[card.aspectId as keyof typeof ASPECT_HEX] ?? "#c45a4a";
-    const cd = card.cooldown?.trim() || "-";
     tooltip.className = `skill-tooltip aspect-${card.aspectId || "enemies"}`;
     tooltip.style.setProperty("--aspect-color", aspectColor);
-    tooltip.innerHTML = `
-      <div class="tt-name">${card.name}</div>
-      ${passiveLabelHtml(isPassiveAbilityRef(card.id))}
-      <div class="tt-desc">${card.description || "-"}</div>
-      <div class="tt-stats">
-        <div class="tt-stat"><span>Кулдаун</span><b>${cd}</b></div>
-      </div>
-    `;
+    tooltip.innerHTML = abilityCardTooltipBodyHtml(card);
     tooltip.hidden = false;
     placeTooltip(anchor);
   };

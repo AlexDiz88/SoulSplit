@@ -1,4 +1,4 @@
-import { ABILITIES, ASPECT_HEX, ASPECT_LABEL, describeAbility } from "../abilities/definitions";
+import { ABILITIES, ASPECT_HEX, ASPECT_LABEL } from "../abilities/definitions";
 import { ABILITY_ICON_URLS } from "../art/abilityIcons";
 import { resolveTavernRoomUrl } from "../art/menuBackground";
 import type { Unit } from "../combat/Unit";
@@ -36,6 +36,7 @@ import {
 } from "../meta/tavern";
 import { formatWorldClock, phaseFromHour, phaseLabelRu } from "../meta/worldTime";
 import type { AbilityId, Aspect } from "../types";
+import { abilityTooltipBodyHtml } from "./abilityTooltip";
 import { createAspectIconImg } from "./aspectIcon";
 import { goldAmountNode } from "./goldIcon";
 import "./tavernScreen.css";
@@ -195,10 +196,7 @@ export function mountTavernScreen(handlers: TavernScreenHandlers): TavernScreenA
     if (!def) return;
     skillTip.className = `skill-tooltip tavern-skill-tip aspect-${def.aspect}`;
     skillTip.style.setProperty("--aspect-color", ASPECT_HEX[def.aspect]);
-    skillTip.innerHTML = `
-      <div class="tt-name">${def.name}</div>
-      <div class="tt-desc">${describeAbility(def)}</div>
-    `;
+    skillTip.innerHTML = abilityTooltipBodyHtml(def);
     skillTip.dataset.tipId = id;
     skillTip.hidden = false;
     const winRect = win.getBoundingClientRect();
