@@ -123,7 +123,7 @@ import {
   packageTooltipTitle,
   resolveStatusIconUrl,
 } from "../effects/combatStatusMeta";
-import { SKILL_HOTKEY_CODES, type BattleHudApi } from "../ui/BattleHud";
+import { SKILL_HOTKEY_CODES, type BattleHudApi, type SkillBarState } from "../ui/BattleHud";
 
 type AutoHand = "mainhand" | "offhand";
 
@@ -1326,11 +1326,17 @@ export class Battle {
     this.config.onComplete(result);
   }
 
-  private skillBarState(): { selectedAbility: AbilityId | null; gcdRemaining: number; gcdDuration: number } {
+  private skillBarState(): SkillBarState {
+    const manaShort = new Set<AbilityId>();
+    for (const id of this.hero.abilities) {
+      if (!id) continue;
+      if (!this.canPayMana(ABILITIES[id])) manaShort.add(id);
+    }
     return {
       selectedAbility: this.selectedAbility,
       gcdRemaining: this.gcdRemaining,
       gcdDuration: ABILITY_GCD,
+      manaShort,
     };
   }
 

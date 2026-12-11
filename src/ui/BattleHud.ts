@@ -58,6 +58,8 @@ export interface SkillBarState {
   gcdRemaining: number;
   /** Длительность ГКД (для визуала). */
   gcdDuration: number;
+  /** Способности, на которые сейчас не хватает маны. */
+  manaShort: ReadonlySet<AbilityId>;
 }
 
 export interface PotionBarState {
@@ -413,13 +415,15 @@ export function createBattleHud(onSelectAbility: (id: AbilityId) => void): Battl
     const cd = unit.abilityCd[id] ?? 0;
     const onCd = cd > 0.05;
     const onGcd = state.gcdRemaining > 0.02;
-    const unavailable = !unit.alive || onCd || onGcd;
+    const noMana = state.manaShort.has(id);
+    const unavailable = !unit.alive || onCd || onGcd || noMana;
     btn.setAttribute("aria-disabled", unavailable ? "true" : "false");
     // opacity.locked только для мёртвого героя - иначе цифра CD тоже тускнеет
     btn.classList.toggle("locked", !unit.alive);
     btn.classList.toggle("on-cd", onCd);
     btn.classList.toggle("selected", state.selectedAbility === id);
     btn.classList.toggle("on-gcd", onGcd);
+    btn.classList.toggle("no-mana", noMana);
 
     let gcdOverlay = btn.querySelector<HTMLElement>(".gcd-overlay");
     if (onGcd) {
@@ -841,7 +845,12 @@ export function createBattleHud(onSelectAbility: (id: AbilityId) => void): Battl
       potionBar.hidden = !battle;
       if (!battle) {
         setBattleBanner("hidden");
-        renderSkills(null, { selectedAbility: null, gcdRemaining: 0, gcdDuration: 1 });
+        renderSkills(null, {
+          selectedAbility: null,
+          gcdRemaining: 0,
+          gcdDuration: 1,
+          manaShort: new Set(),
+        });
         renderPotions(null);
       }
     },

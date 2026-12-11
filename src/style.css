@@ -548,9 +548,34 @@ textarea,
   opacity: 0.35;
 }
 
+/* Нехватка маны: лёгкая бледно-синяя заливка иконки (как в классических RPG). */
+.skill-btn.no-mana:not(.empty)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(150, 185, 235, 0.5);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.skill-btn.has-art.no-mana::after {
+  border-radius: 50%;
+}
+
+.skill-btn.has-art.skill-passive.no-mana::after {
+  border-radius: 0;
+}
+
+.skill-btn.no-mana:not(.on-cd):not(.locked) .skill-icon,
+.skill-btn.no-mana:not(.on-cd):not(.locked) .glyph {
+  opacity: 0.78;
+}
+
 .skill-btn.locked,
 .skill-btn.on-cd,
-.skill-btn.on-gcd {
+.skill-btn.on-gcd,
+.skill-btn.no-mana {
   cursor: var(--cur-default);
 }
 
