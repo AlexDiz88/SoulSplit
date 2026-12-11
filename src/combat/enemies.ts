@@ -6,10 +6,7 @@ import type { AbilityId, Aspect, WeaponKind } from "../types";
 
 export const ENEMY_LEVEL_MIN = 1;
 export const ENEMY_LEVEL_MAX = 20;
-/** Оффсет уровня при спавне относительно baseLevel. */
-export const ENEMY_LEVEL_OFFSET_MIN = -2;
-export const ENEMY_LEVEL_OFFSET_MAX = 2;
-/** Доля HP за каждый уровень относительно baseLevel. */
+/** Доля HP за каждый уровень относительно baseLevel (если уровень всё же отличается, напр. призыв). */
 export const ENEMY_HP_PER_LEVEL = 0.12;
 /** Доля атаки за каждый уровень относительно baseLevel. */
 export const ENEMY_ATK_PER_LEVEL = 0.1;
@@ -26,11 +23,11 @@ export interface EnemyKind {
   short: string;
   aspect: Aspect;
   weapon: WeaponKind;
-  /** Базовый уровень в бестиарии. В бою может сдвинуться на -2…+2. */
+  /** Уровень в бестиарии и в бою (без случайного сдвига). Элита не меняет уровень. */
   baseLevel: number;
   /**
    * Базовая угроза для бюджета пачки. По умолчанию = baseLevel.
-   * Итоговая стоимость: `(threat ?? baseLevel) * (threatMult ?? 1) * eliteMult + (level - baseLevel)`.
+   * Итоговая стоимость: `(threat ?? baseLevel) * (threatMult ?? 1) * eliteMult`.
    */
   threat?: number;
   /** Множитель угрозы (босс / мини-босс), напр. 1.5 у главаря. */
@@ -100,9 +97,9 @@ export interface SpawnedEnemy {
   kind: EnemyKind;
   col: number;
   row: number;
-  /** Итоговый уровень после оффсета (1-20). */
+  /** Уровень юнита в этом бою (= baseLevel из бестиария). */
   level: number;
-  /** Уже смасштабированные статы под level. */
+  /** Статы каталога; у элиты уже с множителями. */
   hp: number;
   atk: number;
   elite?: boolean;
@@ -137,14 +134,16 @@ export function clampEnemyLevel(level: number): number {
   return Math.max(ENEMY_LEVEL_MIN, Math.min(ENEMY_LEVEL_MAX, Math.round(level)));
 }
 
-/** Случайный уровень: baseLevel + [-2…+2], кап 1-20. */
-export function rollEnemyLevel(baseLevel: number, rng: () => number = Math.random): number {
-  const span = ENEMY_LEVEL_OFFSET_MAX - ENEMY_LEVEL_OFFSET_MIN + 1;
-  const offset = ENEMY_LEVEL_OFFSET_MIN + Math.floor(rng() * span);
-  return clampEnemyLevel(baseLevel + offset);
+/** Уровень спавна = baseLevel бестиария (кап 1-20). */
+export function rollEnemyLevel(baseLevel: number, _rng?: () => number): number {
+  return clampEnemyLevel(baseLevel);
 }
 
-/** Статы каталога на baseLevel; при оффсете уровня растут/падают. */
+/**
+ * Статы каталога на baseLevel.
+ * Элита даёт множители HP/атаки без смены уровня.
+ * Если передан другой level (редкий призыв и т.п.) - статы ещё масштабируются от дельты.
+ */
 export function scaleEnemyStats(
   kind: EnemyKind,
   level: number,
@@ -172,19 +171,18 @@ export function baseThreat(kind: EnemyKind): number {
   return (kind.threat ?? kind.baseLevel) * (kind.threatMult ?? 1);
 }
 
-/** Стоимость юнита в бюджете угрозы. */
-export function enemyThreatCost(kind: EnemyKind, level: number, elite = false): number {
+/** Стоимость юнита в бюджете угрозы (уровень фиксирован на baseLevel). */
+export function enemyThreatCost(kind: EnemyKind, _level: number, elite = false): number {
   const eliteMult = elite ? ELITE_THREAT_MULT : 1;
-  return baseThreat(kind) * eliteMult + (clampEnemyLevel(level) - kind.baseLevel);
+  return baseThreat(kind) * eliteMult;
 }
 
-/** Минимальная стоимость при самом низком допустимом уровне. */
+/** Стоимость юнита при baseLevel (единственный допустимый уровень спавна). */
 export function minEnemyThreatCost(kind: EnemyKind, elite = false): number {
-  const minLevel = clampEnemyLevel(kind.baseLevel + ENEMY_LEVEL_OFFSET_MIN);
-  return enemyThreatCost(kind, minLevel, elite);
+  return enemyThreatCost(kind, kind.baseLevel, elite);
 }
 
-/** Диапазон уровней UI: min/max base±2 по списку id. */
+/** Диапазон уровней UI: min/max baseLevel по списку id. */
 export function enemyLevelRangeForIds(ids: string[]): [number, number] {
   let lvlMin = ENEMY_LEVEL_MAX;
   let lvlMax = ENEMY_LEVEL_MIN;
@@ -193,8 +191,9 @@ export function enemyLevelRangeForIds(ids: string[]): [number, number] {
     const kind = getEnemyKind(id);
     if (!kind) continue;
     any = true;
-    lvlMin = Math.min(lvlMin, clampEnemyLevel(kind.baseLevel + ENEMY_LEVEL_OFFSET_MIN));
-    lvlMax = Math.max(lvlMax, clampEnemyLevel(kind.baseLevel + ENEMY_LEVEL_OFFSET_MAX));
+    const lvl = clampEnemyLevel(kind.baseLevel);
+    lvlMin = Math.min(lvlMin, lvl);
+    lvlMax = Math.max(lvlMax, lvl);
   }
   if (!any) return [1, 1];
   return [lvlMin, lvlMax];
@@ -313,25 +312,14 @@ function pushDraft(
 }
 
 /**
- * Подогнать уровень под потолок бюджета (после ролла).
- * Возвращает null, если даже мин. уровень не влезает.
+ * Проверить, влезает ли юнит на своём baseLevel в остаток бюджета.
+ * Уровень не снижаем: элиту при нехватке места можно снять снаружи.
  */
-function fitLevelToBudget(
-  kind: EnemyKind,
-  rolledLevel: number,
-  elite: boolean,
-  room: number,
-): number | null {
-  const minLevel = clampEnemyLevel(kind.baseLevel + ENEMY_LEVEL_OFFSET_MIN);
-  let level = clampEnemyLevel(rolledLevel);
-  while (level > minLevel && enemyThreatCost(kind, level, elite) > room) {
-    level -= 1;
-  }
-  if (enemyThreatCost(kind, level, elite) > room) return null;
-  return level;
+function fitsBudget(kind: EnemyKind, elite: boolean, room: number): boolean {
+  return enemyThreatCost(kind, kind.baseLevel, elite) <= room;
 }
 
-/** Пачка по бюджету угрозы; формация по reach / рядам; уровень = base ±2. */
+/** Пачка по бюджету угрозы; формация по reach / рядам; уровень = baseLevel; элита - множители статов. */
 export function rollEncounter(opts: RollEncounterOptions): SpawnedEnemy[] {
   const rng = opts.rng ?? Math.random;
   const eliteChance = Math.max(0, opts.eliteChance ?? 0);
@@ -349,7 +337,7 @@ export function rollEncounter(opts: RollEncounterOptions): SpawnedEnemy[] {
     for (let i = 0; i < n; i++) {
       if (drafts.length >= GRID_CELLS) break;
       const elite = eliteChance > 0 && rng() < eliteChance;
-      const level = rollEnemyLevel(kind.baseLevel, rng);
+      const level = rollEnemyLevel(kind.baseLevel);
       spent += pushDraft(drafts, kind, level, elite, rng);
     }
   }
@@ -362,19 +350,14 @@ export function rollEncounter(opts: RollEncounterOptions): SpawnedEnemy[] {
 
     const kind = candidates[Math.floor(rng() * candidates.length)]!;
     let elite = eliteChance > 0 && rng() < eliteChance;
-    const rolled = rollEnemyLevel(kind.baseLevel, rng);
-    let level = fitLevelToBudget(kind, rolled, elite, room);
-    if (level === null && elite) {
-      elite = false;
-      level = fitLevelToBudget(kind, rolled, false, room);
-    }
-    if (level === null) {
+    if (elite && !fitsBudget(kind, true, room)) elite = false;
+    if (!fitsBudget(kind, elite, room)) {
       fillFails += 1;
       if (fillFails >= 16) break;
       continue;
     }
     fillFails = 0;
-    spent += pushDraft(drafts, kind, level, elite, rng);
+    spent += pushDraft(drafts, kind, rollEnemyLevel(kind.baseLevel), elite, rng);
   }
 
   drafts.sort((a, b) => {

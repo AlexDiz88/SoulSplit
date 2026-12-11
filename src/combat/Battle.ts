@@ -6945,9 +6945,8 @@ export class Battle {
         break;
       }
       case "living_bones": {
-        const level = caster.level > 0 ? caster.level : 1;
-        this.spawnEnemyMidFight("skeleton_guard", [1], level);
-        this.spawnEnemyMidFight("skeleton_archer", [2, 3], level);
+        this.spawnEnemyMidFight("skeleton_guard", [1]);
+        this.spawnEnemyMidFight("skeleton_archer", [2, 3]);
         this.vfx.floatingText(caster.center.x, caster.center.y - 36, "ЖИВЫЕ КОСТИ", 0xc8b89a);
         break;
       }
@@ -6963,10 +6962,10 @@ export class Battle {
   private spawnEnemyMidFight(
     kindId: string,
     preferredRows: number[],
-    level: number,
   ): Unit | null {
     const kind = getEnemyKind(kindId);
     if (!kind) return null;
+    const level = kind.baseLevel;
 
     const taken = new Set<string>();
     for (const u of this.units) {
