@@ -1366,10 +1366,7 @@ export class Battle {
       return;
     }
     if (!this.hero.alive) return;
-    if (this.gcdRemaining > 0) {
-      this.hud.showToast("Глобальная перезарядка");
-      return;
-    }
+    if (this.gcdRemaining > 0) return;
     if ((this.hero.abilityCd[id] ?? 0) > 0) {
       this.hud.showToast("Способность на перезарядке");
       return;
@@ -1801,10 +1798,7 @@ export class Battle {
       this.hud.setHint(`Ожидание: ${def.name}…`);
       return;
     }
-    if (this.gcdRemaining > 0) {
-      this.hud.showToast("Глобальная перезарядка");
-      return;
-    }
+    if (this.gcdRemaining > 0) return;
     if (!this.canPayMana(def)) {
       this.hud.showToast("Недостаточно маны");
       return;

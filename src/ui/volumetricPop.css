@@ -1,0 +1,70 @@
+/* Объёмный текст-попап (эталон: чернила). Без рамки и панели. */
+
+.vol-pop {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  z-index: 130;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 36px);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font);
+  font-size: clamp(1.2rem, 3.4vw, 1.85rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  transform: translate(-50%, calc(-50% - 10px)) scale(0.96);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.34s ease,
+    transform 0.34s ease,
+    visibility 0s linear 0.34s;
+}
+
+.vol-pop.vol-pop--show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    opacity 0.28s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.vol-pop[hidden] {
+  display: none !important;
+}
+
+.vol-pop-text {
+  display: inline-block;
+  paint-order: stroke fill;
+  color: #f4ebdc;
+  -webkit-text-stroke: 2px #0a0a0c;
+  text-shadow:
+    0 0 1px #000,
+    1px 0 0 #000,
+    -1px 0 0 #000,
+    0 1px 0 #000,
+    0 -1px 0 #000,
+    2px 2px 0 #000,
+    3px 3px 0 #1a120c,
+    4px 5px 0 #0a0806,
+    5px 8px 14px rgba(0, 0, 0, 0.78),
+    0 0 18px rgba(255, 236, 200, 0.22);
+}
+
+@media (max-width: 520px) {
+  .vol-pop {
+    font-size: clamp(1.05rem, 4.6vw, 1.4rem);
+    max-width: calc(100vw - 24px);
+  }
+}

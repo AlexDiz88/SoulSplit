@@ -27,6 +27,7 @@ import { ABILITY_ICON_URLS } from "../art/abilityIcons";
 import { isHubPhoneUi } from "../art/menuBackground";
 import type { Unit } from "../combat/Unit";
 import type { AbilityId } from "../types";
+import "./volumetricPop.css";
 
 /** Число ячеек панели способностей (2 ряда по 5). */
 export const SKILL_BAR_SLOTS = 10;
@@ -79,6 +80,7 @@ export interface BattleHudApi {
   syncPotions(state: PotionBarState): void;
   setOnUsePotion(fn: ((id: PotionId) => void) | null): void;
   setHint(text: string): void;
+  /** Всплывающий текст (объёмный стиль «чернила», без рамки). */
   showToast(text: string): void;
   /** Модальный алерт с одной кнопкой (например нехватка зелий после боя). */
   showAlert(title: string, message: string): void;
@@ -138,7 +140,8 @@ export function createBattleHud(onSelectAbility: (id: AbilityId) => void): Battl
   const potionBar = document.getElementById("potion-bar")!;
   const potionHpBtn = document.getElementById("potion-hp") as HTMLButtonElement;
   const potionManaBtn = document.getElementById("potion-mana") as HTMLButtonElement;
-  const toast = document.getElementById("toast")!;
+  const volPop = document.getElementById("vol-pop")!;
+  const volPopText = volPop.querySelector(".vol-pop-text") as HTMLElement;
   let hubActionLocked = false;
   const btnPause = document.getElementById("btn-pause")!;
   const btnSpeed = document.getElementById("btn-speed")!;
@@ -149,6 +152,7 @@ export function createBattleHud(onSelectAbility: (id: AbilityId) => void): Battl
   const sideMenu = document.getElementById("side-menu")!;
   const hudRoot = document.getElementById("hud")!;
   let toastTimer = 0;
+  let toastHidePhase = 0;
   let startHandler: (() => void) | null = null;
   let onUsePotion: ((id: PotionId) => void) | null = null;
 
@@ -517,24 +521,23 @@ export function createBattleHud(onSelectAbility: (id: AbilityId) => void): Battl
     sideMenu.hidden = true;
     menuBtn.setAttribute("aria-expanded", "false");
   };
-  const TOAST_HOLD_MS = 1700;
-  const TOAST_FADE_MS = 320;
-  let toastHidePhase = 0;
+  const TOAST_HOLD_MS = 1900;
+  const TOAST_FADE_MS = 340;
 
   const pushToast = (text: string): void => {
     window.clearTimeout(toastTimer);
     window.clearTimeout(toastHidePhase);
-    toast.textContent = text;
-    toast.hidden = false;
-    toast.classList.remove("toast--show");
+    volPopText.textContent = text;
+    volPop.hidden = false;
+    volPop.classList.remove("vol-pop--show");
     // Перезапуск fade-in при повторном вызове подряд.
-    void toast.offsetWidth;
-    toast.classList.add("toast--show");
+    void volPop.offsetWidth;
+    volPop.classList.add("vol-pop--show");
     toastTimer = window.setTimeout(() => {
-      toast.classList.remove("toast--show");
+      volPop.classList.remove("vol-pop--show");
       toastHidePhase = window.setTimeout(() => {
-        toast.hidden = true;
-        toast.textContent = "";
+        volPop.hidden = true;
+        volPopText.textContent = "";
       }, TOAST_FADE_MS);
     }, TOAST_HOLD_MS);
   };

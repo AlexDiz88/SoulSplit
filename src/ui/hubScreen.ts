@@ -267,6 +267,7 @@ export function mountHubScreen(handlers: HubScreenHandlers): HubScreenApi {
   btnSlots.type = "button";
   const btnExit = el("button", "hub-menu-item hub-menu-item-danger", "Главное меню");
   btnExit.type = "button";
+
   menu.append(btnItemGen, menuSep, btnSave, btnSettings, btnSlots, btnExit);
   menuWrap.append(menuBtn, menu);
 

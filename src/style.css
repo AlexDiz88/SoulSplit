@@ -841,62 +841,6 @@ textarea,
   pointer-events: none;
 }
 
-.toast {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 120;
-  box-sizing: border-box;
-  width: max-content;
-  max-width: calc(100vw - 28px);
-  margin: 0;
-  padding: 11px 26px;
-  border: 1px solid rgba(196, 163, 90, 0.55);
-  border-radius: 4px;
-  background:
-    linear-gradient(180deg, rgba(36, 34, 30, 0.97), rgba(12, 12, 14, 0.98));
-  box-shadow:
-    inset 0 0 0 1px rgba(10, 10, 12, 0.9),
-    inset 0 1px 0 rgba(232, 217, 168, 0.14),
-    0 10px 28px rgba(0, 0, 0, 0.55),
-    0 0 22px rgba(196, 163, 90, 0.12);
-  color: #e8d9a8;
-  font-family: var(--font);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: clip;
-  text-align: center;
-  text-shadow:
-    0 1px 0 rgba(0, 0, 0, 0.85),
-    0 0 14px rgba(196, 163, 90, 0.28);
-  pointer-events: none;
-  transform: translate(-50%, calc(-50% - 8px));
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.32s ease,
-    transform 0.32s ease,
-    visibility 0s linear 0.32s;
-}
-
-.toast.toast--show {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, -50%);
-  transition:
-    opacity 0.28s ease,
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 0s;
-}
-
-.toast[hidden] {
-  display: none !important;
-}
-
 .bestiary-overlay {
   position: absolute;
   inset: 0;
@@ -1636,13 +1580,6 @@ textarea,
     min-width: 0;
   }
 
-  .toast {
-    max-width: calc(100vw - 20px);
-    padding: 9px 16px;
-    font-size: 0.95rem;
-    letter-spacing: 0.03em;
-  }
-
   .bestiary-overlay {
     position: fixed;
     inset: 0;
@@ -1836,12 +1773,6 @@ textarea,
 
   .skill-tooltip {
     max-width: 70vw;
-  }
-
-  .toast {
-    max-width: calc(100vw - 32px);
-    padding: 10px 20px;
-    font-size: 1rem;
   }
 
   .grimoire-overlay {
