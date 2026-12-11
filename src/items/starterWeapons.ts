@@ -42,8 +42,8 @@ function toStarterDef(typeId: StarterWeaponId): StarterWeaponDef {
 }
 
 /**
- * Баланс: ближний бой сильнее по DPS; лук (reach 3) и жезл/посох (reach 4)
- * слабее за счёт дальности. Разброс min-max разный по типам.
+ * Баланс (база из WEAPON_TYPES): ближний бой ~9.5-10 DPS; лук ~8;
+ * жезл/посох ~7 за счёт дальности. Разброс min-max разный по типам.
  */
 export const STARTER_WEAPONS: readonly StarterWeaponDef[] = (
   [

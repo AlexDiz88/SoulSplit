@@ -63,8 +63,8 @@ export interface WeaponTypeDef {
 }
 
 /**
- * База ilvl 1 / common.
- * DPS падает с reach: 1H ~16.5, 2H ~18.5, spear(2) ~14.5, bow(3) ~12.5, reach 4 ~11-11.5.
+ * База ilvl 1 / common (и стартовое оружие).
+ * DPS падает с reach: 1H ~9.5, 2H ~10, spear(2) ~8.5, bow(3) ~8, reach 4 ~7.
  * Разброс min-max: малый (кинжал/меч/жезл), средний (топор/булава/копье/лук/посох),
  * большой (2H меч/топор/булава, арбалет).
  */
@@ -78,8 +78,8 @@ export const WEAPON_TYPES: readonly WeaponTypeDef[] = [
     grip: "either",
     reach: 1,
     baseCd: 1.2,
-    damageMin: 17,
-    damageMax: 22,
+    damageMin: 10,
+    damageMax: 13,
   },
   {
     id: "sword",
@@ -90,8 +90,8 @@ export const WEAPON_TYPES: readonly WeaponTypeDef[] = [
     grip: "either",
     reach: 1,
     baseCd: 1.6,
-    damageMin: 23,
-    damageMax: 30,
+    damageMin: 13,
+    damageMax: 17,
   },
   {
     id: "mace",
@@ -102,8 +102,8 @@ export const WEAPON_TYPES: readonly WeaponTypeDef[] = [
     grip: "either",
     reach: 1,
     baseCd: 1.8,
-    damageMin: 22,
-    damageMax: 37,
+    damageMin: 13,
+    damageMax: 21,
   },
   {
     id: "axe",
@@ -114,8 +114,8 @@ export const WEAPON_TYPES: readonly WeaponTypeDef[] = [
     grip: "either",
     reach: 1,
     baseCd: 1.7,
-    damageMin: 21,
-    damageMax: 35,
+    damageMin: 12,
+    damageMax: 20,
   },
   {
     id: "wand",
@@ -126,8 +126,8 @@ export const WEAPON_TYPES: readonly WeaponTypeDef[] = [
     grip: "either",
     reach: 4,
     baseCd: 1.5,
-    damageMin: 14,
-    damageMax: 19,
+    damageMin: 9,
+    damageMax: 12,
   },
   {
     id: "bow",
@@ -138,8 +138,8 @@ export const WEAPON_TYPES: readonly WeaponTypeDef[] = [
     grip: "mainhand",
     reach: 3,
     baseCd: 2.5,
-    damageMin: 24,
-    damageMax: 38,
+    damageMin: 15,
+    damageMax: 25,
   },
   {
     id: "crossbow",
@@ -150,8 +150,8 @@ export const WEAPON_TYPES: readonly WeaponTypeDef[] = [
     grip: "mainhand",
     reach: 4,
     baseCd: 2.8,
-    damageMin: 20,
-    damageMax: 42,
+    damageMin: 13,
+    damageMax: 27,
   },
   {
     id: "2H_sword",
@@ -162,8 +162,8 @@ export const WEAPON_TYPES: readonly WeaponTypeDef[] = [
     grip: "twoHand",
     reach: 1,
     baseCd: 2.1,
-    damageMin: 26,
-    damageMax: 52,
+    damageMin: 14,
+    damageMax: 28,
   },
   {
     id: "2H_mace",
@@ -174,8 +174,8 @@ export const WEAPON_TYPES: readonly WeaponTypeDef[] = [
     grip: "twoHand",
     reach: 1,
     baseCd: 2.3,
-    damageMin: 28,
-    damageMax: 57,
+    damageMin: 15,
+    damageMax: 31,
   },
   {
     id: "2H_axe",
@@ -186,8 +186,8 @@ export const WEAPON_TYPES: readonly WeaponTypeDef[] = [
     grip: "twoHand",
     reach: 1,
     baseCd: 2.2,
-    damageMin: 26,
-    damageMax: 54,
+    damageMin: 14,
+    damageMax: 30,
   },
   {
     id: "staff",
@@ -198,8 +198,8 @@ export const WEAPON_TYPES: readonly WeaponTypeDef[] = [
     grip: "twoHand",
     reach: 4,
     baseCd: 2.0,
-    damageMin: 17,
-    damageMax: 29,
+    damageMin: 10,
+    damageMax: 18,
   },
   {
     id: "spear",
@@ -210,8 +210,8 @@ export const WEAPON_TYPES: readonly WeaponTypeDef[] = [
     grip: "twoHand",
     reach: 2,
     baseCd: 1.9,
-    damageMin: 21,
-    damageMax: 34,
+    damageMin: 12,
+    damageMax: 20,
   },
 ];
 

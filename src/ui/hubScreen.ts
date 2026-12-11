@@ -271,7 +271,7 @@ export function mountHubScreen(handlers: HubScreenHandlers): HubScreenApi {
   menuWrap.append(menuBtn, menu);
 
   tools.append(clockLabel, timeBtn, addGoldBtn, addXpBtn, fsBtn, menuWrap);
-  root.append(tools);
+  tools.hidden = true;
 
   /* ---- Сумка + журнал: правый нижний угол ---- */
   const bagDock = el("div", "hub-bag-dock");
@@ -288,7 +288,7 @@ export function mountHubScreen(handlers: HubScreenHandlers): HubScreenApi {
 
   const hud = document.getElementById("hud");
   if (!hud) throw new Error("#hud not found");
-  hud.append(root, heroStack, xpTip);
+  hud.append(root, tools, heroStack, xpTip);
 
   const hideXpTip = (): void => {
     xpTip.hidden = true;
@@ -602,6 +602,7 @@ export function mountHubScreen(handlers: HubScreenHandlers): HubScreenApi {
       // Меню закрываем только при входе в город, не при каждом refresh (реген HP/маны).
       if (opening) closeMenu();
       root.hidden = false;
+      tools.hidden = false;
       applyHeroDock(state);
       schedulePhoneChromeLayout();
       scheduleLayout();
@@ -617,6 +618,7 @@ export function mountHubScreen(handlers: HubScreenHandlers): HubScreenApi {
       closeMenu();
       hideXpTip();
       root.hidden = true;
+      tools.hidden = true;
       heroStack.hidden = true;
       schedulePhoneChromeLayout();
     },
@@ -640,6 +642,7 @@ export function mountHubScreen(handlers: HubScreenHandlers): HubScreenApi {
       hideXpTip();
       xpTip.remove();
       heroStack.remove();
+      tools.remove();
       root.remove();
     },
   };
